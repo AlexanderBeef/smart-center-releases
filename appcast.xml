@@ -3,6 +3,37 @@
     <channel>
         <title>Smart Center</title>
         <item>
+            <title>1.2.0</title>
+            <pubDate>Thu, 03 Dec 2026 17:35:26 +0100</pubDate>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description xml:lang="en"><![CDATA[<h2>Smart Center 1.2</h2>
+<ul>
+  <li><b>System Stats</b>: keep an eye on your Mac from the menu bar. Choose what to show and how, and click to see the details.</li>
+  <li><b>System Stats</b>: from the menu, see the apps that are running and how much memory they use, and force them to quit.</li>
+  <li><b>Scroll Direction</b>: reverse scrolling for the mouse and keep the trackpad as it is.</li>
+  <li><b>Keyboard Shortcuts</b>: shortcuts now turn on or off for each module. The page is organized by module.</li>
+  <li><b>Quit on Close</b>: hold to close a window, so you don’t close it by accident. Turn it on in the settings.</li>
+  <li><b>Menu Bar Management</b>: stats stay in the menu bar unless you choose to hide them.</li>
+  <li>Other fixes and improvements.</li>
+</ul>
+]]></description>
+            <description xml:lang="it"><![CDATA[<h2>Smart Center 1.2</h2>
+<ul>
+  <li><b>Statistiche di sistema</b>: tieni d’occhio il tuo Mac dalla barra dei menu. Scegli che cosa mostrare e come, e fai clic per vedere i dettagli.</li>
+  <li><b>Statistiche di sistema</b>: dal menu vedi le app in esecuzione e quanta memoria usano, e puoi forzarne l’uscita.</li>
+  <li><b>Direzione di scorrimento</b>: inverti lo scorrimento del mouse e lascia il trackpad com’è.</li>
+  <li><b>Scorciatoie da tastiera</b>: ora si attivano o disattivano modulo per modulo. La pagina è organizzata per modulo.</li>
+  <li><b>Esci alla chiusura</b>: tieni premuto per chiudere una finestra, così non la chiudi per sbaglio. Si attiva dalle impostazioni.</li>
+  <li><b>Gestione barra dei menu</b>: le statistiche restano nella barra dei menu finché non scegli di nasconderle.</li>
+  <li>Altre correzioni e miglioramenti.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.2.0/Smart-Center-1.2.0.zip" length="3284451" type="application/octet-stream" sparkle:edSignature="CLA8cy5GG7mdc4i1VQZkT1GWFkjSXdTKFRS/HdGWuNapK3ZYb3B9OuL7WbKcHY6fzs8D1GAVCALoreHsZg0bDg=="/>
+        </item>
+        <item>
             <title>1.1.4</title>
             <pubDate>Mon, 23 Nov 2026 23:40:01 +0100</pubDate>
             <sparkle:version>11</sparkle:version>
@@ -59,37 +90,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.1.3/Smart-Center-1.1.3.zip" length="3030759" type="application/octet-stream" sparkle:edSignature="SJLiNU9vipK1vpEjA/5DYE7hJMFBXMSUKG12IkH6Wa7KbPzNWgdIDBtxe6QhLQVBW3RJL6a5OYfIvzlM7kt0Dg=="/>
-        </item>
-        <item>
-            <title>1.1.2</title>
-            <pubDate>Wed, 18 Nov 2026 19:53:59 +0100</pubDate>
-            <sparkle:version>9</sparkle:version>
-            <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description xml:lang="en"><![CDATA[<h2>Smart Center 1.1.2</h2>
-<ul>
-  <li><b>Menu Bar Management</b>: move between hidden icons with the keyboard, Control-click one to keep it in the menu bar or quit its app, and see macOS icons as they really look. Icons keep their order after a restart.</li>
-  <li><b>Window Tiling</b>: double-clicking a window’s title bar can fill the screen, center the window, or minimize it.</li>
-  <li><b>Fill Screen on Click</b> now works with the green button.</li>
-  <li><b>Drag Shelf</b>: items follow their files when you move or rename them, and you can share them from their menu.</li>
-  <li><b>Display Corners</b>: screen corners have the same curve as the windows.</li>
-  <li>Menus show icons on macOS 26 and later.</li>
-  <li>Other fixes and improvements.</li>
-</ul>
-]]></description>
-            <description xml:lang="it"><![CDATA[<h2>Smart Center 1.1.2</h2>
-<ul>
-  <li><b>Gestione barra dei menu</b>: spostati tra le icone nascoste con la tastiera, fai clic con Ctrl su un’icona per tenerla nella barra dei menu o uscire dalla sua app, e vedi le icone di macOS come sono davvero. Le icone mantengono il loro ordine dopo un riavvio.</li>
-  <li><b>Affiancamento finestre</b>: il doppio clic sulla barra del titolo di una finestra può riempire lo schermo, portare la finestra al centro o contrarla.</li>
-  <li><b>Riempi schermo al clic</b> ora funziona con il pulsante verde.</li>
-  <li><b>Mensola</b>: gli elementi seguono i loro file quando li sposti o li rinomini, e puoi condividerli dal loro menu.</li>
-  <li><b>Angoli arrotondati</b>: gli angoli dello schermo hanno la stessa curva delle finestre.</li>
-  <li>Da macOS 26 i menu mostrano le icone.</li>
-  <li>Altre correzioni e miglioramenti.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.1.2/Smart-Center-1.1.2.zip" length="3028801" type="application/octet-stream" sparkle:edSignature="0Q0XHU0C8R1pglWxbPlsv5oyw4nXVzDREayzOAqvzv7zVSSGjWJ40ouyFffvmOGP8Bo6ZWhVGddBf+ayA0tuDA=="/>
         </item>
     </channel>
 </rss>
