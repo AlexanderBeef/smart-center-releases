@@ -3,6 +3,33 @@
     <channel>
         <title>Smart Center</title>
         <item>
+            <title>1.2.1</title>
+            <pubDate>Thu, 10 Dec 2026 22:11:44 +0100</pubDate>
+            <sparkle:version>13</sparkle:version>
+            <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description xml:lang="en"><![CDATA[<h2>Smart Center 1.2.1</h2>
+<ul>
+  <li>A downloaded update is installed when you’re not using the app, instead of waiting until you quit it.</li>
+  <li>A notification tells you when a new version is available, and you choose in About whether new versions are installed automatically.</li>
+  <li><b>Window Tiling</b>: windows stay where you leave them when you drag them to another desktop.</li>
+  <li><b>Menu Bar Management</b>: the icons you keep in the menu bar stay in view, and icons are arranged when you’re not using the mouse.</li>
+  <li><b>Menu Bar Management</b>: when you choose a Smart Center icon from the hidden icons, its menu opens right there.</li>
+</ul>
+]]></description>
+            <description xml:lang="it"><![CDATA[<h2>Smart Center 1.2.1</h2>
+<ul>
+  <li>Un aggiornamento scaricato viene installato quando non stai usando l’app, senza aspettare che tu esca.</li>
+  <li>Una notifica ti avvisa quando è disponibile una nuova versione, e scegli in Informazioni se installare automaticamente le nuove versioni.</li>
+  <li><b>Affiancamento finestre</b>: le finestre restano dove le lasci quando le trascini in un’altra scrivania.</li>
+  <li><b>Gestione barra dei menu</b>: le icone che tieni nella barra dei menu restano a vista, e le icone vengono riordinate quando non stai usando il mouse.</li>
+  <li><b>Gestione barra dei menu</b>: quando scegli un’icona di Smart Center tra le icone nascoste, il suo menu si apre lì.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.2.1/Smart-Center-1.2.1.zip" length="3320467" type="application/octet-stream" sparkle:edSignature="SHCW9TArtxqvsaI3eGY/eKq2JZ428k5AfQsCbbuzztqqYOdpaElB6OjeDYcGeXdjZnzkUIGkbBWB6zuBIiVlDg=="/>
+        </item>
+        <item>
             <title>1.2.0</title>
             <pubDate>Thu, 03 Dec 2026 17:35:26 +0100</pubDate>
             <sparkle:version>12</sparkle:version>
@@ -63,33 +90,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.1.4/Smart-Center-1.1.4.zip" length="3156009" type="application/octet-stream" sparkle:edSignature="RObeur47Voelb+tcTp3XMz6gHe1sUMLD9ETG51Dd8c5UcOStO2VJOdrKvZPqdnHRnpGikrXS/mQEq2WXuL2hAg=="/>
-        </item>
-        <item>
-            <title>1.1.3</title>
-            <pubDate>Fri, 20 Nov 2026 11:25:47 +0100</pubDate>
-            <sparkle:version>10</sparkle:version>
-            <sparkle:shortVersionString>1.1.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description xml:lang="en"><![CDATA[<h2>Smart Center 1.1.3</h2>
-<ul>
-  <li>The settings window is as wide as System Settings, with descriptions that are easier to read.</li>
-  <li><b>Fill Screen on Click</b> and <b>Window Tiling</b>: windows fill the screen more reliably.</li>
-  <li><b>Keep Awake</b>: the menu bar icon shows when your Mac is kept awake, even by a schedule or an app.</li>
-  <li>Menu icons appear on macOS 27.</li>
-  <li>Other fixes and improvements.</li>
-</ul>
-]]></description>
-            <description xml:lang="it"><![CDATA[<h2>Smart Center 1.1.3</h2>
-<ul>
-  <li>La finestra delle impostazioni è larga quanto Impostazioni di Sistema, con descrizioni più facili da leggere.</li>
-  <li><b>Riempi schermo al clic</b> e <b>Affiancamento finestre</b>: le finestre riempiono lo schermo in modo più affidabile.</li>
-  <li><b>Mantieni attivo</b>: l’icona nella barra dei menu mostra quando il Mac è tenuto attivo, anche da un orario o da un’app.</li>
-  <li>Le icone dei menu compaiono anche su macOS 27.</li>
-  <li>Altre correzioni e miglioramenti.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.1.3/Smart-Center-1.1.3.zip" length="3030759" type="application/octet-stream" sparkle:edSignature="SJLiNU9vipK1vpEjA/5DYE7hJMFBXMSUKG12IkH6Wa7KbPzNWgdIDBtxe6QhLQVBW3RJL6a5OYfIvzlM7kt0Dg=="/>
         </item>
     </channel>
 </rss>
