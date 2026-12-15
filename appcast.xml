@@ -3,6 +3,41 @@
     <channel>
         <title>Smart Center</title>
         <item>
+            <title>1.2.2</title>
+            <pubDate>Tue, 15 Dec 2026 20:08:45 +0100</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description xml:lang="en"><![CDATA[<h2>Smart Center 1.2.2</h2>
+<ul>
+  <li>Search in the settings window: find a module by its name or by what it does.</li>
+  <li>A notification tells you when a module turns off because it can no longer use a permission.</li>
+  <li><b>System Stats</b>: a notification tells you when one of your Mac’s stats passes the limit you choose.</li>
+  <li><b>System Stats</b>: on supported Mac models, see how hot the chip is, right in the menu bar.</li>
+  <li><b>System Stats</b>: apps that stay in the menu bar are now listed in Running Apps too.</li>
+  <li><b>Scratchpad</b>: add titles, bulleted lists and checklists to your notes. Text you paste in Markdown appears formatted.</li>
+  <li><b>Fill Screen on Click</b>: windows can return to the size they had on each display when you move them in Mission Control. Turn this on in the settings.</li>
+  <li><b>Fill Screen on Click</b>: also works on a window you’ve just moved to another desktop.</li>
+  <li><b>Keep Awake</b>: a notification tells you when your Mac is no longer kept awake because the battery is low.</li>
+</ul>
+]]></description>
+            <description xml:lang="it"><![CDATA[<h2>Smart Center 1.2.2</h2>
+<ul>
+  <li>Cerca nella finestra delle impostazioni: trova un modulo dal nome o da quello che fa.</li>
+  <li>Una notifica ti avvisa quando un modulo si disattiva perché non può più usare un permesso.</li>
+  <li><b>Statistiche di sistema</b>: una notifica ti avvisa quando una delle statistiche del Mac supera il limite che scegli.</li>
+  <li><b>Statistiche di sistema</b>: sui Mac supportati, vedi quanto è caldo il chip direttamente nella barra dei menu.</li>
+  <li><b>Statistiche di sistema</b>: in App in esecuzione ora sono elencate anche le app che restano nella barra dei menu.</li>
+  <li><b>Taccuino</b>: aggiungi alle tue note titoli, elenchi puntati ed elenchi di controllo. Il testo in Markdown che incolli appare formattato.</li>
+  <li><b>Riempi schermo al clic</b>: le finestre possono tornare alle dimensioni che avevano su ogni schermo quando le sposti con Mission Control. Attiva l’opzione nelle impostazioni.</li>
+  <li><b>Riempi schermo al clic</b>: funziona anche su una finestra appena spostata su un’altra scrivania.</li>
+  <li><b>Mantieni attivo</b>: una notifica ti avvisa quando il Mac non viene più tenuto attivo perché la batteria è quasi scarica.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.2.2/Smart-Center-1.2.2.zip" length="3579417" type="application/octet-stream" sparkle:edSignature="VaUt4fb+bhdzyVOvLdv81zOE/dAFT927Rjca0ZIAM4BnggMDAumPvwIs74J3a2XWIkEcZpoYqOgwFIiufY+CDQ=="/>
+        </item>
+        <item>
             <title>1.2.1</title>
             <pubDate>Thu, 10 Dec 2026 22:11:44 +0100</pubDate>
             <sparkle:version>13</sparkle:version>
@@ -59,37 +94,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.2.0/Smart-Center-1.2.0.zip" length="3284451" type="application/octet-stream" sparkle:edSignature="CLA8cy5GG7mdc4i1VQZkT1GWFkjSXdTKFRS/HdGWuNapK3ZYb3B9OuL7WbKcHY6fzs8D1GAVCALoreHsZg0bDg=="/>
-        </item>
-        <item>
-            <title>1.1.4</title>
-            <pubDate>Mon, 23 Nov 2026 23:40:01 +0100</pubDate>
-            <sparkle:version>11</sparkle:version>
-            <sparkle:shortVersionString>1.1.4</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description xml:lang="en"><![CDATA[<h2>Smart Center 1.1.4</h2>
-<ul>
-  <li><b>Clipboard History</b>: images and files you copy appear in the history with a preview, and text keeps its formatting.</li>
-  <li><b>Clipboard History</b>: press the Space bar to see an item in full, or drag it into an app or a folder. In the settings, choose what’s kept.</li>
-  <li><b>Fill Screen on Click</b> and <b>Window Tiling</b>: when the Dock hides automatically, windows use all the space. The preview that shows where a window will go is lighter.</li>
-  <li><b>Quit on Close</b>: apps quit more reliably when you close their last window.</li>
-  <li><b>Menu Bar Management</b>: among the hidden icons, the modules that are turned on stand out.</li>
-  <li>Module windows open on the display you’re using.</li>
-  <li>Other fixes and improvements.</li>
-</ul>
-]]></description>
-            <description xml:lang="it"><![CDATA[<h2>Smart Center 1.1.4</h2>
-<ul>
-  <li><b>Cronologia appunti</b>: le immagini e i file che copi compaiono nella cronologia con un’anteprima, e il testo mantiene la formattazione.</li>
-  <li><b>Cronologia appunti</b>: premi la barra spaziatrice per vedere un elemento per intero, oppure trascinalo in un’app o in una cartella. Nelle impostazioni scegli che cosa conservare.</li>
-  <li><b>Riempi schermo al clic</b> e <b>Affiancamento finestre</b>: quando il Dock si nasconde automaticamente, le finestre usano tutto lo spazio. L’anteprima che mostra dove andrà una finestra è più leggera.</li>
-  <li><b>Esci alla chiusura</b>: le app escono in modo più affidabile quando ne chiudi l’ultima finestra.</li>
-  <li><b>Gestione barra dei menu</b>: tra le icone nascoste, i moduli attivi risaltano.</li>
-  <li>Le finestre dei moduli si aprono sullo schermo che stai usando.</li>
-  <li>Altre correzioni e miglioramenti.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.1.4/Smart-Center-1.1.4.zip" length="3156009" type="application/octet-stream" sparkle:edSignature="RObeur47Voelb+tcTp3XMz6gHe1sUMLD9ETG51Dd8c5UcOStO2VJOdrKvZPqdnHRnpGikrXS/mQEq2WXuL2hAg=="/>
         </item>
     </channel>
 </rss>
