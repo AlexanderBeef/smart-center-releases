@@ -484,6 +484,33 @@
   .wheel.n7 .seglab { font-size: 9.5px; }
   .wheel.n7 .seglab .sym { font-size: 16px; }
 
+  /* ================= Telefono: meno scorrimento verticale ================= */
+  @media (max-width: 600px) {
+    /* Moduli: restano righe separate, solo un po' più vicine */
+    .mcols { gap: 28px; margin-top: 36px; }
+    .mgroup { gap: 8px; }
+
+    /* Prossimamente, novità e privacy: strisce da scorrere di lato, con la scheda dopo che si intravede */
+    .stiles, .news, .fcards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+              margin-left: -22px; margin-right: -22px; padding: 4px 22px 14px; scroll-padding-inline: 22px; scrollbar-width: none; }
+    .stiles::-webkit-scrollbar, .news::-webkit-scrollbar, .fcards::-webkit-scrollbar { display: none; }
+    .stiles > *, .news > *, .fcards > * { flex: 0 0 auto; scroll-snap-align: start; }
+    .soon { margin-top: 28px; }
+    .stile { width: 64%; }
+    .nstage { margin-top: 40px; }
+    .cd { padding-bottom: 72px; }
+    .ntile { width: 72%; }
+    .fcards { margin-top: 36px; text-align: left; }
+    .fcard { width: 78%; padding: 22px 20px 24px; border-radius: 20px; }
+    .fsym { margin-bottom: 14px; }
+    .fcard h3 { font-size: 17px; }
+    .fcard p { font-size: 14px; }
+
+    /* Hero: i tre chip più leggeri */
+    .hchips { gap: 6px; }
+    .hchips li { font-size: 13px; padding: 5px 11px; }
+  }
+
   .wheel .s6-0 { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20208%20208%27%3E%3Cpath%20d%3D%27M71.78%2023.19A87.0%2087.0%200%200%201%20136.22%2023.19L104.00%2079.00Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2720%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/100% 100%; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20208%20208%27%3E%3Cpath%20d%3D%27M71.78%2023.19A87.0%2087.0%200%200%201%20136.22%2023.19L104.00%2079.00Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2720%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/100% 100%; }
   .wheel .r6-0 { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20208%20208%27%3E%3Cpath%20d%3D%27M71.78%2023.19A87.0%2087.0%200%200%201%20136.22%2023.19L104.00%2079.00Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2720%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/100% 100%, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20208%20208%27%3E%3Cpath%20d%3D%27M71.78%2023.19A87.0%2087.0%200%200%201%20136.22%2023.19L104.00%2079.00Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2717%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/100% 100%; -webkit-mask-composite: xor; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20208%20208%27%3E%3Cpath%20d%3D%27M71.78%2023.19A87.0%2087.0%200%200%201%20136.22%2023.19L104.00%2079.00Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2720%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/100% 100%, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20208%20208%27%3E%3Cpath%20d%3D%27M71.78%2023.19A87.0%2087.0%200%200%201%20136.22%2023.19L104.00%2079.00Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2717%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/100% 100%; mask-composite: exclude; }
   .wheel .s6-1 { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20208%20208%27%3E%3Cpath%20d%3D%27M157.87%2035.69A87.0%2087.0%200%200%201%20190.10%2091.50L125.65%2091.50A25.0%2025.0%200%200%200%20125.65%2091.50Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2720%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/100% 100%; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20208%20208%27%3E%3Cpath%20d%3D%27M157.87%2035.69A87.0%2087.0%200%200%201%20190.10%2091.50L125.65%2091.50A25.0%2025.0%200%200%200%20125.65%2091.50Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2720%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/100% 100%; }
