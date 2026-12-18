@@ -352,10 +352,20 @@
   .mrow p { font-size: 14px; line-height: 1.4; color: var(--text-2); margin: 2px 0 0; letter-spacing: -0.012em; }
 
   /* ================= Rilascio continuo: le ultime novità ================= */
-  .nstage { position: relative; margin: 56px auto 0; max-width: 880px; height: 470px; border-radius: 32px;
-            background: radial-gradient(70% 80% at 10% 10%, #ffc3d2, transparent 60%), radial-gradient(70% 80% at 95% 95%, #c4d2ff, transparent 60%), #f0edf3; }
+  .nstage { position: relative; margin: 56px auto 0; max-width: 880px; height: 470px; border-radius: 32px; isolation: isolate; overflow: visible;
+            background: #f3eff6; }
+  /* Colori pieni sotto le novità: il vetro delle schede li riprende */
+  .nstage::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; filter: blur(20px);
+            background:
+              radial-gradient(38% 46% at 12% 22%, rgba(255, 45, 85, 0.7), transparent 72%),
+              radial-gradient(34% 42% at 46% 30%, rgba(255, 159, 10, 0.6), transparent 72%),
+              radial-gradient(36% 46% at 86% 24%, rgba(175, 82, 222, 0.6), transparent 72%),
+              radial-gradient(38% 48% at 22% 82%, rgba(48, 209, 160, 0.55), transparent 72%),
+              radial-gradient(40% 48% at 62% 78%, rgba(10, 132, 255, 0.6), transparent 72%),
+              radial-gradient(34% 40% at 92% 86%, rgba(94, 92, 230, 0.65), transparent 72%); }
   @media (prefers-color-scheme: dark) {
-    .nstage { background: radial-gradient(70% 80% at 10% 10%, #5c1a2c, transparent 60%), radial-gradient(70% 80% at 95% 95%, #1f2c63, transparent 60%), #151417; }
+    .nstage { background: #141317; }
+    .nstage::before { opacity: 0.85; filter: blur(22px) saturate(140%); }
   }
   .subh { position: absolute; left: 32px; top: 26px; font-size: 21px; font-weight: 700; margin: 0; letter-spacing: 0.011em; }
   .news { position: absolute; inset: 0; }
