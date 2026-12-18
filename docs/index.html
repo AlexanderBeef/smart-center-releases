@@ -366,10 +366,11 @@
   .mrow p { font-size: 14px; line-height: 1.4; color: var(--text-2); margin: 2px 0 0; letter-spacing: -0.012em; }
 
   /* ================= Rilascio continuo: le ultime novità ================= */
-  .nstage { position: relative; margin: 56px auto 0; max-width: 880px; height: 470px; border-radius: 32px; isolation: isolate; overflow: visible;
-            background: #f3eff6; }
+  /* Niente riquadro: i colori fanno parte della sezione e sfumano nello sfondo */
+  .cd { padding-bottom: 130px; overflow: clip; }
+  .nstage { position: relative; margin: 56px auto 0; max-width: 880px; height: 470px; isolation: isolate; }
   /* Colori pieni sotto le novità: il vetro delle schede li riprende */
-  .nstage::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; filter: blur(20px);
+  .nstage::before { content: ""; position: absolute; inset: -60px -140px -10px; z-index: -1; filter: blur(40px);
             background:
               radial-gradient(38% 46% at 12% 22%, rgba(255, 45, 85, 0.7), transparent 72%),
               radial-gradient(34% 42% at 46% 30%, rgba(255, 159, 10, 0.6), transparent 72%),
@@ -378,10 +379,9 @@
               radial-gradient(40% 48% at 62% 78%, rgba(10, 132, 255, 0.6), transparent 72%),
               radial-gradient(34% 40% at 92% 86%, rgba(94, 92, 230, 0.65), transparent 72%); }
   @media (prefers-color-scheme: dark) {
-    .nstage { background: #141317; }
-    .nstage::before { opacity: 0.85; filter: blur(22px) saturate(140%); }
+    .nstage::before { opacity: 0.8; filter: blur(40px) saturate(140%); }
   }
-  .subh { position: absolute; left: 32px; top: 26px; font-size: 21px; font-weight: 700; margin: 0; letter-spacing: 0.011em; }
+  .subh { position: absolute; left: 4px; top: 0; font-size: 21px; font-weight: 700; margin: 0; letter-spacing: 0.011em; }
   .news { position: absolute; inset: 0; }
   .ntile { position: absolute; width: 262px; border-radius: 22px; padding: 18px 20px 20px; }
   .ntile:nth-child(1) { left: -28px; top: 78px; }
@@ -395,7 +395,7 @@
   .ntile h4 { font-size: 16px; line-height: 1.25; font-weight: 600; margin: 14px 0 4px; letter-spacing: -0.02em; }
   .ntile p { font-size: 13.5px; line-height: 1.42; color: var(--text-2); margin: 0; }
   @media (max-width: 900px) {
-    .nstage { height: auto; padding: 72px 18px 22px; }
+    .nstage { height: auto; padding: 48px 0 0; }
     .news { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .ntile { position: relative; width: auto; left: auto !important; right: auto !important; top: auto !important; }
   }
