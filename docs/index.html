@@ -513,7 +513,10 @@
     .stile { width: 64%; }
     .nstage { margin-top: 40px; }
     .cd { padding-bottom: 72px; }
-    .ntile { width: 72%; }
+    /* Dentro una striscia che scorre il vetro sfocato vede solo la striscia e disegna una fascia netta:
+       qui le schede sono solo semitrasparenti, ferme e allineate */
+    .ntile { width: 72%; animation: none; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255, 255, 255, 0.62); }
+    @media (prefers-color-scheme: dark) { .ntile { background: rgba(44, 44, 48, 0.62); } }
     .fcards { margin-top: 36px; text-align: left; }
     .fcard { width: 78%; padding: 22px 20px 24px; border-radius: 20px; }
     .fsym { margin-bottom: 14px; }
