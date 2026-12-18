@@ -167,7 +167,7 @@
   .card .copy p { font-size: 15px; line-height: 1.47; color: var(--text-2); margin: 8px 0 0; letter-spacing: -0.01em; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); letter-spacing: -0.008em; }
-  .chip img { width: 20px; height: 20px; }
+  .chip img { width: 26px; height: 26px; margin: -3px; }
   /* Il "palcoscenico": uno sfondo morbido come una scrivania, dove stanno le parti dell'app */
   .stage { position: relative; margin: 26px -32px 0; height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden;
            color: var(--m-label); font-size: 13px; letter-spacing: -0.008em; }
@@ -287,7 +287,8 @@
   .group h3 { font-size: 13px; font-weight: 700; color: var(--text); margin: 0 0 8px 12px; letter-spacing: -0.008em; }
   .list { background: var(--m-box); border-radius: 12px; overflow: hidden; }
   .row { display: flex; align-items: center; gap: 10px; padding: 0 12px; }
-  .row img { width: 26px; height: 26px; flex: none; }
+  /* Le icone esportate dall'app hanno 4 punti di margine per l'ombra: immagine 34 per un riquadro di 26 */
+  .row img { width: 34px; height: 34px; margin: -4px; flex: none; }
   .row .text { flex: 1; padding: 9px 0; border-bottom: 1px solid var(--m-sep); min-width: 0; }
   .row:last-child .text { border-bottom: 0; }
   .row h4 { font-size: 14px; line-height: 1.3; font-weight: 400; margin: 0; letter-spacing: -0.01em; }
@@ -461,40 +462,40 @@
       <div class="group">
         <h3>Sempre attivi</h3>
         <div class="list">
-          <div class="row"><img src="../assets/modules/radius-corner.png" alt="" width="26" height="26"><div class="text"><h4>Angoli arrotondati</h4><p>Angoli arrotondati per i tuoi schermi.</p></div></div>
-          <div class="row"><img src="../assets/modules/window-layout.png" alt="" width="26" height="26"><div class="text"><h4>Affiancamento finestre</h4><p>Trascina una finestra verso un bordo per disporla a mosaico.</p></div></div>
-          <div class="row"><img src="../assets/modules/quit-on-close.png" alt="" width="26" height="26"><div class="text"><h4>Esci alla chiusura</h4><p>Le app si chiudono quando chiudi la loro ultima finestra.</p></div></div>
-          <div class="row"><img src="../assets/modules/dock-click.png" alt="" width="26" height="26"><div class="text"><h4>Riduci dal Dock</h4><p>Fai clic sull’icona di un’app nel Dock per ridurla.</p></div></div>
-          <div class="row"><img src="../assets/modules/window-maximize.png" alt="" width="26" height="26"><div class="text"><h4>Riempi schermo al clic</h4><p>Il pulsante verde riempie lo schermo.</p></div></div>
-          <div class="row"><img src="../assets/modules/compact-menu-bar.png" alt="" width="26" height="26"><div class="text"><h4>Gestione barra dei menu</h4><p>Nascondi le icone della barra dei menu che non ti servono.</p></div></div>
-          <div class="row"><img src="../assets/modules/system-stats.png" alt="" width="26" height="26"><div class="text"><h4>Statistiche di sistema</h4><p>Guarda come sta lavorando il Mac.</p></div></div>
-          <div class="row"><img src="../assets/modules/file-converter.png" alt="" width="26" height="26"><div class="text"><h4>Ruote dei file</h4><p>Converti i file mentre li trascini.</p></div></div>
-          <div class="row"><img src="../assets/modules/scroll-direction.png" alt="" width="26" height="26"><div class="text"><h4>Direzione di scorrimento</h4><p>Inverti lo scorrimento solo per il mouse.</p></div></div>
+          <div class="row"><img src="../assets/modules/radius-corner.png" alt="" width="34" height="34"><div class="text"><h4>Angoli arrotondati</h4><p>Angoli arrotondati per i tuoi schermi.</p></div></div>
+          <div class="row"><img src="../assets/modules/window-layout.png" alt="" width="34" height="34"><div class="text"><h4>Affiancamento finestre</h4><p>Trascina una finestra verso un bordo per disporla a mosaico.</p></div></div>
+          <div class="row"><img src="../assets/modules/quit-on-close.png" alt="" width="34" height="34"><div class="text"><h4>Esci alla chiusura</h4><p>Le app si chiudono quando chiudi la loro ultima finestra.</p></div></div>
+          <div class="row"><img src="../assets/modules/dock-click.png" alt="" width="34" height="34"><div class="text"><h4>Riduci dal Dock</h4><p>Fai clic sull’icona di un’app nel Dock per ridurla.</p></div></div>
+          <div class="row"><img src="../assets/modules/window-maximize.png" alt="" width="34" height="34"><div class="text"><h4>Riempi schermo al clic</h4><p>Il pulsante verde riempie lo schermo.</p></div></div>
+          <div class="row"><img src="../assets/modules/compact-menu-bar.png" alt="" width="34" height="34"><div class="text"><h4>Gestione barra dei menu</h4><p>Nascondi le icone della barra dei menu che non ti servono.</p></div></div>
+          <div class="row"><img src="../assets/modules/system-stats.png" alt="" width="34" height="34"><div class="text"><h4>Statistiche di sistema</h4><p>Guarda come sta lavorando il Mac.</p></div></div>
+          <div class="row"><img src="../assets/modules/file-converter.png" alt="" width="34" height="34"><div class="text"><h4>Ruote dei file</h4><p>Converti i file mentre li trascini.</p></div></div>
+          <div class="row"><img src="../assets/modules/scroll-direction.png" alt="" width="34" height="34"><div class="text"><h4>Direzione di scorrimento</h4><p>Inverti lo scorrimento solo per il mouse.</p></div></div>
         </div>
       </div>
       <div class="group">
         <h3>Strumenti</h3>
         <div class="list">
-          <div class="row"><img src="../assets/modules/color-picker.png" alt="" width="26" height="26"><div class="text"><h4>Selettore colore</h4><p>Preleva qualsiasi colore sullo schermo.</p></div></div>
-          <div class="row"><img src="../assets/modules/keyboard-cleaning.png" alt="" width="26" height="26"><div class="text"><h4>Pulizia tastiera</h4><p>Blocca la tastiera mentre la pulisci.</p></div></div>
-          <div class="row"><img src="../assets/modules/keep-awake.png" alt="" width="26" height="26"><div class="text"><h4>Mantieni attivo</h4><p>Impedisci al Mac di andare in stop.</p></div></div>
-          <div class="row"><img src="../assets/modules/scratchpad.png" alt="" width="26" height="26"><div class="text"><h4>Note adesive</h4><p>Note di carta sempre in primo piano.</p></div></div>
-          <div class="row"><img src="../assets/modules/microphone-mute.png" alt="" width="26" height="26"><div class="text"><h4>Gestione microfono</h4><p>Disattiva tutti i microfoni in una volta.</p></div></div>
-          <div class="row"><img src="../assets/modules/camera-preview.png" alt="" width="26" height="26"><div class="text"><h4>Anteprima videocamera</h4><p>Controlla la fotocamera prima di una chiamata.</p></div></div>
-          <div class="row"><img src="../assets/modules/text-capture.png" alt="" width="26" height="26"><div class="text"><h4>Cattura testo</h4><p>Copia il testo da qualsiasi punto dello schermo.</p></div></div>
-          <div class="row"><img src="../assets/modules/clipboard-history.png" alt="" width="26" height="26"><div class="text"><h4>Cronologia appunti</h4><p>Incolla di nuovo ciò che hai copiato.</p></div></div>
-          <div class="row"><img src="../assets/modules/shelf.png" alt="" width="26" height="26"><div class="text"><h4>Mensola</h4><p>Tieni ciò che trascini e rilascialo dopo.</p></div></div>
-          <div class="row"><img src="../assets/modules/keyboard-shortcuts.png" alt="" width="26" height="26"><div class="text"><h4>Scorciatoie da tastiera</h4><p>Scorciatoie per ogni modulo.</p></div></div>
+          <div class="row"><img src="../assets/modules/color-picker.png" alt="" width="34" height="34"><div class="text"><h4>Selettore colore</h4><p>Preleva qualsiasi colore sullo schermo.</p></div></div>
+          <div class="row"><img src="../assets/modules/keyboard-cleaning.png" alt="" width="34" height="34"><div class="text"><h4>Pulizia tastiera</h4><p>Blocca la tastiera mentre la pulisci.</p></div></div>
+          <div class="row"><img src="../assets/modules/keep-awake.png" alt="" width="34" height="34"><div class="text"><h4>Mantieni attivo</h4><p>Impedisci al Mac di andare in stop.</p></div></div>
+          <div class="row"><img src="../assets/modules/scratchpad.png" alt="" width="34" height="34"><div class="text"><h4>Note adesive</h4><p>Note di carta sempre in primo piano.</p></div></div>
+          <div class="row"><img src="../assets/modules/microphone-mute.png" alt="" width="34" height="34"><div class="text"><h4>Gestione microfono</h4><p>Disattiva tutti i microfoni in una volta.</p></div></div>
+          <div class="row"><img src="../assets/modules/camera-preview.png" alt="" width="34" height="34"><div class="text"><h4>Anteprima videocamera</h4><p>Controlla la fotocamera prima di una chiamata.</p></div></div>
+          <div class="row"><img src="../assets/modules/text-capture.png" alt="" width="34" height="34"><div class="text"><h4>Cattura testo</h4><p>Copia il testo da qualsiasi punto dello schermo.</p></div></div>
+          <div class="row"><img src="../assets/modules/clipboard-history.png" alt="" width="34" height="34"><div class="text"><h4>Cronologia appunti</h4><p>Incolla di nuovo ciò che hai copiato.</p></div></div>
+          <div class="row"><img src="../assets/modules/shelf.png" alt="" width="34" height="34"><div class="text"><h4>Mensola</h4><p>Tieni ciò che trascini e rilascialo dopo.</p></div></div>
+          <div class="row"><img src="../assets/modules/keyboard-shortcuts.png" alt="" width="34" height="34"><div class="text"><h4>Scorciatoie da tastiera</h4><p>Scorciatoie per ogni modulo.</p></div></div>
         </div>
       </div>
     </div>
     <div class="group soon">
       <h3>Prossimamente</h3>
       <div class="list two">
-          <div class="row"><img src="../assets/modules/display-control.png" alt="" width="26" height="26"><div class="text"><span class="badge">In arrivo</span><h4>Controllo monitor</h4><p>La luminosità di ogni monitor.</p></div></div>
-          <div class="row"><img src="../assets/modules/window-switcher.png" alt="" width="26" height="26"><div class="text"><span class="badge">In arrivo</span><h4>Selettore finestre</h4><p>Passa da una finestra all’altra.</p></div></div>
-          <div class="row"><img src="../assets/modules/dock-preview.png" alt="" width="26" height="26"><div class="text"><span class="badge">In arrivo</span><h4>Anteprima Dock</h4><p>Vedi le finestre dal Dock.</p></div></div>
-          <div class="row"><img src="../assets/modules/dynamic-island.png" alt="" width="26" height="26"><div class="text"><span class="badge">In arrivo</span><h4>Dynamic Notch</h4><p>Rendi utile il notch.</p></div></div>
+          <div class="row"><img src="../assets/modules/display-control.png" alt="" width="34" height="34"><div class="text"><span class="badge">In arrivo</span><h4>Controllo monitor</h4><p>La luminosità di ogni monitor.</p></div></div>
+          <div class="row"><img src="../assets/modules/window-switcher.png" alt="" width="34" height="34"><div class="text"><span class="badge">In arrivo</span><h4>Selettore finestre</h4><p>Passa da una finestra all’altra.</p></div></div>
+          <div class="row"><img src="../assets/modules/dock-preview.png" alt="" width="34" height="34"><div class="text"><span class="badge">In arrivo</span><h4>Anteprima Dock</h4><p>Vedi le finestre dal Dock.</p></div></div>
+          <div class="row"><img src="../assets/modules/dynamic-island.png" alt="" width="34" height="34"><div class="text"><span class="badge">In arrivo</span><h4>Dynamic Notch</h4><p>Rendi utile il notch.</p></div></div>
       </div>
     </div>
   </div>

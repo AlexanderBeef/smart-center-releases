@@ -176,7 +176,7 @@
   .card .copy p { font-size: 15px; line-height: 1.47; color: var(--text-2); margin: 8px 0 0; letter-spacing: -0.01em; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); letter-spacing: -0.008em; }
-  .chip img { width: 20px; height: 20px; }
+  .chip img { width: 26px; height: 26px; margin: -3px; }
   /* Il "palcoscenico": uno sfondo morbido come una scrivania, dove stanno le parti dell'app */
   .stage { position: relative; margin: 26px -32px 0; height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden;
            color: var(--m-label); font-size: 13px; letter-spacing: -0.008em; }
@@ -296,7 +296,8 @@
   .group h3 { font-size: 13px; font-weight: 700; color: var(--text); margin: 0 0 8px 12px; letter-spacing: -0.008em; }
   .list { background: var(--m-box); border-radius: 12px; overflow: hidden; }
   .row { display: flex; align-items: center; gap: 10px; padding: 0 12px; }
-  .row img { width: 26px; height: 26px; flex: none; }
+  /* Le icone esportate dall'app hanno 4 punti di margine per l'ombra: immagine 34 per un riquadro di 26 */
+  .row img { width: 34px; height: 34px; margin: -4px; flex: none; }
   .row .text { flex: 1; padding: 9px 0; border-bottom: 1px solid var(--m-sep); min-width: 0; }
   .row:last-child .text { border-bottom: 0; }
   .row h4 { font-size: 14px; line-height: 1.3; font-weight: 400; margin: 0; letter-spacing: -0.01em; }
@@ -470,40 +471,40 @@
       <div class="group">
         <h3>Always on</h3>
         <div class="list">
-          <div class="row"><img src="assets/modules/radius-corner.png" alt="" width="26" height="26"><div class="text"><h4>Display Corners</h4><p>Rounded corners for your displays.</p></div></div>
-          <div class="row"><img src="assets/modules/window-layout.png" alt="" width="26" height="26"><div class="text"><h4>Window Tiling</h4><p>Drag a window to an edge to tile it.</p></div></div>
-          <div class="row"><img src="assets/modules/quit-on-close.png" alt="" width="26" height="26"><div class="text"><h4>Quit on Close</h4><p>Apps quit when you close their last window.</p></div></div>
-          <div class="row"><img src="assets/modules/dock-click.png" alt="" width="26" height="26"><div class="text"><h4>Minimize from Dock</h4><p>Click an app’s Dock icon to minimize it.</p></div></div>
-          <div class="row"><img src="assets/modules/window-maximize.png" alt="" width="26" height="26"><div class="text"><h4>Fill Screen on Click</h4><p>The green button fills the screen.</p></div></div>
-          <div class="row"><img src="assets/modules/compact-menu-bar.png" alt="" width="26" height="26"><div class="text"><h4>Menu Bar Management</h4><p>Hide the menu bar icons you don’t need.</p></div></div>
-          <div class="row"><img src="assets/modules/system-stats.png" alt="" width="26" height="26"><div class="text"><h4>System Stats</h4><p>See how your Mac is doing.</p></div></div>
-          <div class="row"><img src="assets/modules/file-converter.png" alt="" width="26" height="26"><div class="text"><h4>File Wheels</h4><p>Convert files while you drag them.</p></div></div>
-          <div class="row"><img src="assets/modules/scroll-direction.png" alt="" width="26" height="26"><div class="text"><h4>Scroll Direction</h4><p>Reverse scrolling for the mouse only.</p></div></div>
+          <div class="row"><img src="assets/modules/radius-corner.png" alt="" width="34" height="34"><div class="text"><h4>Display Corners</h4><p>Rounded corners for your displays.</p></div></div>
+          <div class="row"><img src="assets/modules/window-layout.png" alt="" width="34" height="34"><div class="text"><h4>Window Tiling</h4><p>Drag a window to an edge to tile it.</p></div></div>
+          <div class="row"><img src="assets/modules/quit-on-close.png" alt="" width="34" height="34"><div class="text"><h4>Quit on Close</h4><p>Apps quit when you close their last window.</p></div></div>
+          <div class="row"><img src="assets/modules/dock-click.png" alt="" width="34" height="34"><div class="text"><h4>Minimize from Dock</h4><p>Click an app’s Dock icon to minimize it.</p></div></div>
+          <div class="row"><img src="assets/modules/window-maximize.png" alt="" width="34" height="34"><div class="text"><h4>Fill Screen on Click</h4><p>The green button fills the screen.</p></div></div>
+          <div class="row"><img src="assets/modules/compact-menu-bar.png" alt="" width="34" height="34"><div class="text"><h4>Menu Bar Management</h4><p>Hide the menu bar icons you don’t need.</p></div></div>
+          <div class="row"><img src="assets/modules/system-stats.png" alt="" width="34" height="34"><div class="text"><h4>System Stats</h4><p>See how your Mac is doing.</p></div></div>
+          <div class="row"><img src="assets/modules/file-converter.png" alt="" width="34" height="34"><div class="text"><h4>File Wheels</h4><p>Convert files while you drag them.</p></div></div>
+          <div class="row"><img src="assets/modules/scroll-direction.png" alt="" width="34" height="34"><div class="text"><h4>Scroll Direction</h4><p>Reverse scrolling for the mouse only.</p></div></div>
         </div>
       </div>
       <div class="group">
         <h3>Tools</h3>
         <div class="list">
-          <div class="row"><img src="assets/modules/color-picker.png" alt="" width="26" height="26"><div class="text"><h4>Color Picker</h4><p>Pick any color on your screen.</p></div></div>
-          <div class="row"><img src="assets/modules/keyboard-cleaning.png" alt="" width="26" height="26"><div class="text"><h4>Keyboard Cleaning</h4><p>Lock the keyboard while you clean it.</p></div></div>
-          <div class="row"><img src="assets/modules/keep-awake.png" alt="" width="26" height="26"><div class="text"><h4>Keep Awake</h4><p>Keep your Mac from going to sleep.</p></div></div>
-          <div class="row"><img src="assets/modules/scratchpad.png" alt="" width="26" height="26"><div class="text"><h4>Sticky Notes</h4><p>Paper notes that stay on top.</p></div></div>
-          <div class="row"><img src="assets/modules/microphone-mute.png" alt="" width="26" height="26"><div class="text"><h4>Microphone Management</h4><p>Turn off every microphone at once.</p></div></div>
-          <div class="row"><img src="assets/modules/camera-preview.png" alt="" width="26" height="26"><div class="text"><h4>Camera Preview</h4><p>Check your camera before a call.</p></div></div>
-          <div class="row"><img src="assets/modules/text-capture.png" alt="" width="26" height="26"><div class="text"><h4>Text Capture</h4><p>Copy text from anywhere on your screen.</p></div></div>
-          <div class="row"><img src="assets/modules/clipboard-history.png" alt="" width="26" height="26"><div class="text"><h4>Clipboard History</h4><p>Paste again what you copied.</p></div></div>
-          <div class="row"><img src="assets/modules/shelf.png" alt="" width="26" height="26"><div class="text"><h4>Drag Shelf</h4><p>Keep what you drag, drop it later.</p></div></div>
-          <div class="row"><img src="assets/modules/keyboard-shortcuts.png" alt="" width="26" height="26"><div class="text"><h4>Keyboard Shortcuts</h4><p>Shortcuts for every module.</p></div></div>
+          <div class="row"><img src="assets/modules/color-picker.png" alt="" width="34" height="34"><div class="text"><h4>Color Picker</h4><p>Pick any color on your screen.</p></div></div>
+          <div class="row"><img src="assets/modules/keyboard-cleaning.png" alt="" width="34" height="34"><div class="text"><h4>Keyboard Cleaning</h4><p>Lock the keyboard while you clean it.</p></div></div>
+          <div class="row"><img src="assets/modules/keep-awake.png" alt="" width="34" height="34"><div class="text"><h4>Keep Awake</h4><p>Keep your Mac from going to sleep.</p></div></div>
+          <div class="row"><img src="assets/modules/scratchpad.png" alt="" width="34" height="34"><div class="text"><h4>Sticky Notes</h4><p>Paper notes that stay on top.</p></div></div>
+          <div class="row"><img src="assets/modules/microphone-mute.png" alt="" width="34" height="34"><div class="text"><h4>Microphone Management</h4><p>Turn off every microphone at once.</p></div></div>
+          <div class="row"><img src="assets/modules/camera-preview.png" alt="" width="34" height="34"><div class="text"><h4>Camera Preview</h4><p>Check your camera before a call.</p></div></div>
+          <div class="row"><img src="assets/modules/text-capture.png" alt="" width="34" height="34"><div class="text"><h4>Text Capture</h4><p>Copy text from anywhere on your screen.</p></div></div>
+          <div class="row"><img src="assets/modules/clipboard-history.png" alt="" width="34" height="34"><div class="text"><h4>Clipboard History</h4><p>Paste again what you copied.</p></div></div>
+          <div class="row"><img src="assets/modules/shelf.png" alt="" width="34" height="34"><div class="text"><h4>Drag Shelf</h4><p>Keep what you drag, drop it later.</p></div></div>
+          <div class="row"><img src="assets/modules/keyboard-shortcuts.png" alt="" width="34" height="34"><div class="text"><h4>Keyboard Shortcuts</h4><p>Shortcuts for every module.</p></div></div>
         </div>
       </div>
     </div>
     <div class="group soon">
       <h3>Coming soon</h3>
       <div class="list two">
-          <div class="row"><img src="assets/modules/display-control.png" alt="" width="26" height="26"><div class="text"><span class="badge">Soon</span><h4>Display Control</h4><p>Brightness for every display.</p></div></div>
-          <div class="row"><img src="assets/modules/window-switcher.png" alt="" width="26" height="26"><div class="text"><span class="badge">Soon</span><h4>Window Switcher</h4><p>Switch between your windows.</p></div></div>
-          <div class="row"><img src="assets/modules/dock-preview.png" alt="" width="26" height="26"><div class="text"><span class="badge">Soon</span><h4>Dock Preview</h4><p>See windows from the Dock.</p></div></div>
-          <div class="row"><img src="assets/modules/dynamic-island.png" alt="" width="26" height="26"><div class="text"><span class="badge">Soon</span><h4>Dynamic Notch</h4><p>Make the notch useful.</p></div></div>
+          <div class="row"><img src="assets/modules/display-control.png" alt="" width="34" height="34"><div class="text"><span class="badge">Soon</span><h4>Display Control</h4><p>Brightness for every display.</p></div></div>
+          <div class="row"><img src="assets/modules/window-switcher.png" alt="" width="34" height="34"><div class="text"><span class="badge">Soon</span><h4>Window Switcher</h4><p>Switch between your windows.</p></div></div>
+          <div class="row"><img src="assets/modules/dock-preview.png" alt="" width="34" height="34"><div class="text"><span class="badge">Soon</span><h4>Dock Preview</h4><p>See windows from the Dock.</p></div></div>
+          <div class="row"><img src="assets/modules/dynamic-island.png" alt="" width="34" height="34"><div class="text"><span class="badge">Soon</span><h4>Dynamic Notch</h4><p>Make the notch useful.</p></div></div>
       </div>
     </div>
   </div>
