@@ -368,7 +368,7 @@
   /* ================= Rilascio continuo: le ultime novità ================= */
   /* Niente riquadro: i colori fanno parte della sezione e sfumano nello sfondo */
   .cd { padding-bottom: 130px; overflow: clip; }
-  .nstage { position: relative; margin: 56px auto 0; max-width: 880px; height: 470px; isolation: isolate; }
+  .nstage { position: relative; margin: 64px auto 0; max-width: 880px; height: 430px; isolation: isolate; }
   /* Colori pieni sotto le novità: il vetro delle schede li riprende */
   .nstage::before { content: ""; position: absolute; inset: -60px -140px -10px; z-index: -1; filter: blur(40px);
             background:
@@ -381,21 +381,20 @@
   @media (prefers-color-scheme: dark) {
     .nstage::before { opacity: 0.8; filter: blur(40px) saturate(140%); }
   }
-  .subh { position: absolute; left: 4px; top: 0; font-size: 21px; font-weight: 700; margin: 0; letter-spacing: 0.011em; }
   .news { position: absolute; inset: 0; }
   .ntile { position: absolute; width: 262px; border-radius: 22px; padding: 18px 20px 20px; }
-  .ntile:nth-child(1) { left: -28px; top: 78px; }
-  .ntile:nth-child(2) { left: 309px; top: 40px; animation-delay: -1.2s; }
-  .ntile:nth-child(3) { right: -30px; top: 92px; animation-delay: -2.4s; }
-  .ntile:nth-child(4) { left: 36px; top: 286px; animation-delay: -3.6s; }
-  .ntile:nth-child(5) { left: 332px; top: 262px; animation-delay: -4.8s; }
-  .ntile:nth-child(6) { right: 4px; top: 306px; animation-delay: -6s; }
+  .ntile:nth-child(1) { left: -28px; top: 38px; }
+  .ntile:nth-child(2) { left: 309px; top: 0; animation-delay: -1.2s; }
+  .ntile:nth-child(3) { right: -30px; top: 52px; animation-delay: -2.4s; }
+  .ntile:nth-child(4) { left: 36px; top: 246px; animation-delay: -3.6s; }
+  .ntile:nth-child(5) { left: 332px; top: 222px; animation-delay: -4.8s; }
+  .ntile:nth-child(6) { right: 4px; top: 266px; animation-delay: -6s; }
   .nhead { display: flex; justify-content: space-between; align-items: flex-start; }
   .nver { font-size: 12px; font-weight: 600; color: var(--text-2); background: var(--m-sep); padding: 3px 9px; border-radius: 980px; }
   .ntile h4 { font-size: 16px; line-height: 1.25; font-weight: 600; margin: 14px 0 4px; letter-spacing: -0.02em; }
   .ntile p { font-size: 13.5px; line-height: 1.42; color: var(--text-2); margin: 0; }
   @media (max-width: 900px) {
-    .nstage { height: auto; padding: 48px 0 0; }
+    .nstage { height: auto; }
     .news { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .ntile { position: relative; width: auto; left: auto !important; right: auto !important; top: auto !important; }
   }
@@ -531,7 +530,6 @@
     <h2 class="display">Always up to date.</h2>
     <p class="lead">New modules and improvements arrive all the time: in the first month, an update every two or three days.</p>
     <div class="nstage">
-      <h3 class="subh">Latest highlights</h3>
       <div class="news">
       <div class="ntile glass fl"><div class="nhead"><img class="mi" src="assets/modules/file-converter@s.png" alt="" width="48" height="48" loading="lazy" decoding="async"><span class="nver">1.3</span></div><h4>Convert files while you drag</h4><p>Drop a file on a format and get a converted copy right next to the original.</p></div>
       <div class="ntile glass fl"><div class="nhead"><img class="mi" src="assets/modules/scratchpad@s.png" alt="" width="48" height="48" loading="lazy" decoding="async"><span class="nver">1.3</span></div><h4>Notes that stay in view</h4><p>Tear a note off the pad and keep it above your windows.</p></div>
