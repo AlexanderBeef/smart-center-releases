@@ -435,22 +435,14 @@
   .bigtile.blue .sym { width: 0.82em; height: 0.82em; }
 
   /* ================= Fine e footer ================= */
-  /* Chiusura: una scheda orizzontale con i colori del carosello, diversa dall'hero */
-  .endcard { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px;
-             max-width: 880px; margin: 0 auto; padding: 36px 44px; border-radius: 32px; background: var(--card); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04); }
-  .endcard::before { content: ""; position: absolute; inset: -20%; z-index: -1; filter: blur(36px); opacity: 0.55;
-                     background: radial-gradient(30% 60% at 8% 50%, rgba(10, 132, 255, 0.8), transparent 70%),
-                                 radial-gradient(30% 60% at 45% 90%, rgba(175, 82, 222, 0.55), transparent 70%),
-                                 radial-gradient(30% 60% at 92% 30%, rgba(255, 149, 0, 0.55), transparent 70%); }
-  @media (prefers-color-scheme: dark) { .endcard { box-shadow: none; } .endcard::before { opacity: 0.45; } }
-  .endcard img { width: 96px; height: 96px; display: block; }
-  .endcard h2 { text-align: left; font-size: clamp(28px, 3.6vw, 36px); }
-  .endtext p { margin: 6px 0 0; font-size: 19px; color: var(--text-2); }
-  .endtext p.meta { font-size: 14px; margin-top: 8px; }
-  @media (max-width: 760px) {
-    .endcard { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 32px 24px; gap: 18px; }
-    .endcard h2 { text-align: center; }
-  }
+  /* Chiusura: le icone di tutti i moduli che fluttuano insieme, poi il prezzo e il pulsante */
+  .end { text-align: center; }
+  .cloud { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; max-width: 760px; margin: 0 auto 40px; }
+  .cloud .ci { width: 84px; height: 84px; margin: -10px -6px; }      /* riquadri da 64 con il margine per l'ombra */
+  .cloud .ci:nth-child(even) { translate: 0 14px; }
+  @keyframes floatc { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .cloud .ci.fl { animation-name: floatc; }
+  @media (max-width: 760px) { .cloud { max-width: 330px; gap: 2px 0; } .cloud .ci { width: 62px; height: 62px; margin: -4px -3px; } .cloud .ci:nth-child(even) { translate: 0 8px; } }
   footer { border-top: 1px solid var(--line); padding: 18px 0 36px; font-size: 12px; color: var(--text-2); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
   footer a { color: var(--text-2); }
@@ -631,13 +623,12 @@
 
 <section class="end alt">
   <div class="wrap">
-    <div class="endcard">
-      <img src="assets/icon.png" alt="" width="96" height="96" loading="lazy">
-      <div class="endtext">
-        <h2 class="display">Get Smart Center.</h2>
-        <p>Free for Mac computers with M1 or later.</p>
-        <p class="meta">Open the file and drag Smart Center to the Applications folder.</p>
-      </div>
+    <div class="cloud" aria-hidden="true">
+      <img class="ci fl" src="assets/modules/radius-corner@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-0.0s"><img class="ci fl" src="assets/modules/window-layout@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-0.9s"><img class="ci fl" src="assets/modules/quit-on-close@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-1.8s"><img class="ci fl" src="assets/modules/dock-click@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-2.7s"><img class="ci fl" src="assets/modules/window-maximize@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-3.6s"><img class="ci fl" src="assets/modules/compact-menu-bar@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-4.5s"><img class="ci fl" src="assets/modules/system-stats@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-5.4s"><img class="ci fl" src="assets/modules/file-converter@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-6.3s"><img class="ci fl" src="assets/modules/scroll-direction@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-7.2s"><img class="ci fl" src="assets/modules/color-picker@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-8.1s"><img class="ci fl" src="assets/modules/keyboard-cleaning@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-9.0s"><img class="ci fl" src="assets/modules/keep-awake@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-9.9s"><img class="ci fl" src="assets/modules/scratchpad@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-10.8s"><img class="ci fl" src="assets/modules/microphone-mute@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-11.7s"><img class="ci fl" src="assets/modules/camera-preview@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-12.6s"><img class="ci fl" src="assets/modules/text-capture@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-13.5s"><img class="ci fl" src="assets/modules/clipboard-history@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-14.4s"><img class="ci fl" src="assets/modules/shelf@s.png" alt="" width="64" height="64" loading="lazy" style="animation-delay:-15.3s">
+    </div>
+    <h2 class="display">All of this. Free.</h2>
+    <p class="lead">For Mac computers with M1 or later.</p>
+    <div class="cta">
       <a class="button" href="https://github.com/AlexanderBeef/smart-center-releases/releases/latest/download/Smart-Center.dmg">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
         Download for Mac
