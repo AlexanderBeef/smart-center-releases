@@ -506,10 +506,12 @@
 
     /* Prossimamente, novità e privacy: strisce da scorrere di lato, con la scheda dopo che si intravede */
     .stiles, .news, .fcards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-              margin-left: -22px; margin-right: -22px; padding: 4px 22px 14px; scroll-padding-inline: 22px; scrollbar-width: none; }
+              margin: -16px -22px -38px; padding: 20px 22px 52px; scroll-padding-inline: 22px; scrollbar-width: none; }
+    /* (la striscia taglia ciò che esce dai suoi bordi: il margine interno in basso lascia spazio all'ombra delle schede) */
     .stiles::-webkit-scrollbar, .news::-webkit-scrollbar, .fcards::-webkit-scrollbar { display: none; }
     .stiles > *, .news > *, .fcards > * { flex: 0 0 auto; scroll-snap-align: start; }
     .soon { margin-top: 28px; }
+    .soon h3, .soon > h3 { margin-bottom: 18px; }
     .stile { width: 64%; }
     .nstage { margin-top: 40px; }
     .cd { padding-bottom: 72px; }
