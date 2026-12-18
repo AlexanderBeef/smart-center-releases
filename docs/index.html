@@ -191,7 +191,7 @@
   .ucopy p { font-size: 15px; line-height: 1.47; color: var(--text-2); margin: 10px 0 0; letter-spacing: -0.01em; }
   .ushot { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; padding: 8px 0 18px; }
   /* Il bagliore è della scheda intera, centrato dietro l'illustrazione: nessun bordo tagliato */
-  .ucard::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(26px); }
+  .ucard::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(26px); will-change: transform; }   /* la sfocatura si calcola una volta, non a ogni passo dello scorrimento */
   /* Colori pieni dietro le parti dell'app: il vetro ha qualcosa da sfocare */
   .g-u1::before { background: radial-gradient(55% 34% at 30% 64%, rgba(255, 149, 0, 0.85), transparent 72%), radial-gradient(50% 34% at 74% 74%, rgba(52, 199, 89, 0.75), transparent 72%), radial-gradient(40% 26% at 70% 50%, rgba(255, 214, 10, 0.5), transparent 72%); }
   .g-u2::before { background: radial-gradient(52% 36% at 28% 64%, rgba(130, 90, 255, 0.85), transparent 72%), radial-gradient(50% 34% at 74% 72%, rgba(50, 150, 255, 0.8), transparent 72%), radial-gradient(40% 26% at 60% 52%, rgba(255, 120, 200, 0.45), transparent 72%); }
@@ -201,8 +201,10 @@
   .g-u6::before { background: radial-gradient(50% 34% at 32% 62%, rgba(255, 204, 0, 0.85), transparent 72%), radial-gradient(50% 36% at 70% 72%, rgba(255, 55, 120, 0.7), transparent 72%), radial-gradient(40% 26% at 56% 50%, rgba(255, 149, 0, 0.5), transparent 72%); }
   @media (prefers-color-scheme: dark) { .ucard::before { opacity: 0.8; filter: blur(30px) saturate(150%); } .ucard { box-shadow: none; } }
   /* Le parti che fluttuano piano; con "Riduci movimento" stanno ferme */
-  .fl { animation: float 7s ease-in-out infinite; }
-  @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+  /* Il galleggiamento usa transform e un livello suo: così gira sulla scheda grafica e non si ferma
+     mentre il carosello scorre (con la proprietà translate alcuni browser lo calcolano a ogni fotogramma) */
+  .fl { animation: float 7s ease-in-out infinite; will-change: transform; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
   /* Pallini: area di tocco di 24 punti, il segno disegnato dentro */
   .dots { display: flex; justify-content: center; margin-top: 4px; }
   .dots button { height: 24px; min-width: 24px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; border-radius: 12px; }
@@ -438,7 +440,7 @@
   /* Chiusura: le icone di tutti i moduli che fluttuano insieme, poi il prezzo e il pulsante */
   .end { text-align: center; }
   .cloud { position: relative; width: 760px; max-width: 100%; height: 280px; margin: 0 auto 36px; }
-  .cloud .ci { position: absolute; translate: -50% -50%; rotate: var(--r); animation: floatc 7s ease-in-out infinite; }
+  .cloud .ci { position: absolute; translate: -50% -50%; rotate: var(--r); animation: floatc 7s ease-in-out infinite; will-change: transform; }
   @keyframes floatc { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
   @media (prefers-reduced-motion: reduce) { .cloud .ci { animation: none; } }
   .end { overflow: clip; }
