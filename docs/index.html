@@ -25,9 +25,9 @@
     if (lang === 'it') location.replace(new URL('it/' + location.search + location.hash, location.href).href);
   })();
 </script>
-<title>Smart Center — Free Mac utilities for macOS: window tiling, keep awake, clipboard history</title>
-<meta name="description" content="Smart Center is a free menu bar app for macOS with the best Mac utilities in one place: window tiling, quit on close, keep awake, clipboard history, color picker, text capture, and more. Built for Apple silicon.">
-<meta name="keywords" content="Mac utilities, macOS utilities, Mac menu bar app, macOS app, Apple silicon, M1, window tiling, window manager, keep awake, clipboard history, color picker, text recognition, quit on close, free Mac app">
+<title>Smart Center — Free Mac utilities: window tiling, clipboard history, sticky notes</title>
+<meta name="description" content="Smart Center is a free menu bar app for macOS with the best Mac utilities in one place: window tiling, clipboard history, sticky notes, file conversion, microphone control, and more. Built for Apple silicon.">
+<meta name="keywords" content="Mac utilities, macOS utilities, Mac menu bar app, Apple silicon, window tiling, clipboard history, sticky notes, file converter, mute microphone, keep awake, system stats, free Mac app">
 <meta name="author" content="Alessandro Manzo">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://alexanderbeef.github.io/smart-center-releases/">
@@ -40,14 +40,14 @@
 <meta property="og:site_name" content="Smart Center">
 <meta property="og:url" content="https://alexanderbeef.github.io/smart-center-releases/">
 <meta property="og:title" content="Smart Center — The best utilities for your Mac">
-<meta property="og:description" content="A free macOS menu bar app with window tiling, keep awake, clipboard history, and more. Built for Apple silicon.">
+<meta property="og:description" content="A free macOS menu bar app with window tiling, clipboard history, sticky notes, file conversion, and more. Built for Apple silicon.">
 <meta property="og:image" content="https://alexanderbeef.github.io/smart-center-releases/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Smart Center: the best utilities for your Mac, in one place. Built for Apple silicon.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Smart Center — The best utilities for your Mac">
-<meta name="twitter:description" content="A free macOS menu bar app with window tiling, keep awake, clipboard history, and more. Built for Apple silicon.">
+<meta name="twitter:description" content="A free macOS menu bar app with window tiling, clipboard history, sticky notes, file conversion, and more. Built for Apple silicon.">
 <meta name="twitter:image" content="https://alexanderbeef.github.io/smart-center-releases/assets/share.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
@@ -56,15 +56,14 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Smart Center",
-  "description": "A free menu bar app for macOS that brings together the best Mac utilities: window tiling, quit on close, minimize from Dock, menu bar management, keep awake, clipboard history, color picker, text capture, scratchpad, camera preview, keyboard cleaning, drag shelf, and keyboard shortcuts.",
+  "description": "A free menu bar app for macOS that brings together the best Mac utilities: window tiling, quit on close, minimize from Dock, fill screen on click, menu bar management, system stats, file conversion while you drag, scroll direction, color picker, keyboard cleaning, keep awake, sticky notes, microphone management, camera preview, text capture, clipboard history, drag shelf, and keyboard shortcuts.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "macOS 14 or later",
   "processorRequirements": "Apple silicon (M1 or later)",
-  "softwareVersion": "1.2.2",
+  "softwareVersion": "1.3.0",
   "url": "https://alexanderbeef.github.io/smart-center-releases/",
   "downloadUrl": "https://github.com/AlexanderBeef/smart-center-releases/releases/latest/download/Smart-Center.dmg",
   "image": "https://alexanderbeef.github.io/smart-center-releases/assets/icon.png",
-  "screenshot": "https://alexanderbeef.github.io/smart-center-releases/assets/screens/1-general.png",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "author": { "@type": "Person", "name": "Alessandro Manzo" }
 }
@@ -81,8 +80,19 @@
     --blue: #0071e3;
     --blue-hover: #0077ed;
     --link: #0066cc;
-    --dot: rgba(0, 0, 0, 0.24);
-    --dot-on: rgba(0, 0, 0, 0.8);
+    /* Colori di sistema di macOS (chiaro), come le tinte dei moduli nell'app */
+    --sys-blue: #007aff; --sys-orange: #ff9500; --sys-green: #34c759; --sys-brown: #a2845e;
+    --sys-pink: #ff2d55; --sys-gray: #8e8e93; --sys-red: #ff3b30; --sys-yellow: #ffcc00;
+    /* Interfaccia dell'app: modulo grigio di Impostazioni di Sistema, finestre, vetro */
+    --m-box: #f5f5f7;
+    --m-window: #ffffff;
+    --m-label: #1d1d1f;
+    --m-sec: rgba(0, 0, 0, 0.5);
+    --m-sep: rgba(0, 0, 0, 0.08);
+    --glass: rgba(255, 255, 255, 0.58);
+    --glass-edge: rgba(255, 255, 255, 0.75);
+    --glass-line: rgba(0, 0, 0, 0.08);
+    --m-shadow: 0 10px 30px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.08);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -96,8 +106,17 @@
       --blue: #0a84ff;
       --blue-hover: #409cff;
       --link: #2997ff;
-      --dot: rgba(255, 255, 255, 0.28);
-      --dot-on: rgba(255, 255, 255, 0.85);
+      --sys-blue: #0a84ff; --sys-orange: #ff9f0a; --sys-green: #30d158; --sys-brown: #ac8e68;
+      --sys-pink: #ff375f; --sys-gray: #98989d; --sys-red: #ff453a; --sys-yellow: #ffd60a;
+      --m-box: #1c1c1e;
+      --m-window: #2a2a2c;
+      --m-label: #f5f5f7;
+      --m-sec: rgba(255, 255, 255, 0.55);
+      --m-sep: rgba(255, 255, 255, 0.1);
+      --glass: rgba(44, 44, 46, 0.55);
+      --glass-edge: rgba(255, 255, 255, 0.14);
+      --glass-line: rgba(0, 0, 0, 0.3);
+      --m-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
     }
   }
   * { box-sizing: border-box; }
@@ -118,8 +137,7 @@
   .display { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; }
 
   /* Hero */
-  /* Solo il margine in alto: quelli laterali sono di .wrap */
-  .hero { text-align: center; padding-top: 80px; }
+  .hero { text-align: center; padding-top: 80px; padding-bottom: 80px; }
   .hero img.icon { width: 120px; height: 120px; display: block; margin: 0 auto 18px; }
   .hero h1 { font-size: clamp(44px, 7.5vw, 72px); line-height: 1.05; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
   .hero .tagline { font-size: clamp(21px, 3vw, 28px); line-height: 1.2; font-weight: 500; color: var(--text-2); margin: 12px 0 0; letter-spacing: 0.004em; text-wrap: balance; }
@@ -140,60 +158,188 @@
   /* Adesivi "Built for Apple silicon" (immagini fatte da Alessandro): verticale in alto, orizzontale nella sezione */
   .sv { width: 168px; height: auto; margin-top: 10px; }
 
-  /* Carousel */
-  .gallery { padding: 44px 0 72px; }
-  .track {
-    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-    scrollbar-width: none; -ms-overflow-style: none;
-  }
-  .track::-webkit-scrollbar { display: none; }
-  .slide { flex: 0 0 100%; scroll-snap-align: center; text-align: center; padding: 0 22px; }
-  .slide img { width: 100%; max-width: 860px; height: auto; display: block; margin: 0 auto; }
-  .dots { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
-  .dots button {
-    width: 8px; height: 8px; padding: 0; border: 0; border-radius: 980px;
-    background: var(--dot); cursor: pointer; transition: width 0.35s ease, background 0.35s ease;
-  }
-  .dots button[aria-current="true"] { width: 28px; background: var(--dot-on); }
-
-  /* Sections */
+  /* Sezioni */
   section { padding: 80px 0; }
   section.alt { background: var(--bg-alt); }
-  h2 { font-size: clamp(32px, 4.8vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -0.003em; text-align: center; margin: 0; }
-  .lead { text-align: center; color: var(--text-2); font-size: clamp(19px, 2.4vw, 21px); line-height: 1.38; margin: 14px auto 0; max-width: 620px; letter-spacing: 0.011em; }
+  h2 { font-size: clamp(32px, 4.8vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -0.003em; text-align: center; margin: 0; text-wrap: balance; }
+  .lead { text-align: center; color: var(--text-2); font-size: clamp(19px, 2.4vw, 21px); line-height: 1.38; margin: 14px auto 0; max-width: 640px; letter-spacing: 0.011em; text-wrap: balance; }
+  .eyebrow { text-align: center; font-size: 17px; font-weight: 600; color: var(--sys-pink); margin: 0 0 8px; }
 
-  /* Module lists, like grouped lists in System Settings */
+  /* Simboli dei mock-up: maschere che prendono il colore del testo */
+  .sym { display: inline-block; width: 1em; height: 1em; flex: none; background: currentColor;
+         -webkit-mask: var(--s) center / contain no-repeat; mask: var(--s) center / contain no-repeat; }
+
+  /* ---------------- Casi d'uso ---------------- */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
+  .card { background: var(--card); border-radius: 28px; padding: 32px 32px 0; display: flex; flex-direction: column; overflow: hidden; }
+  .card h3 { font-size: 24px; line-height: 1.17; font-weight: 700; margin: 0; letter-spacing: 0.009em; }
+  .card .copy p { font-size: 15px; line-height: 1.47; color: var(--text-2); margin: 8px 0 0; letter-spacing: -0.01em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); letter-spacing: -0.008em; }
+  .chip img { width: 20px; height: 20px; }
+  /* Il "palcoscenico": uno sfondo morbido come una scrivania, dove stanno le parti dell'app */
+  .stage { position: relative; margin: 26px -32px 0; height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+           color: var(--m-label); font-size: 13px; letter-spacing: -0.008em; }
+  .st-1 { background: radial-gradient(120% 90% at 20% 10%, #ffd9a8, transparent 60%), radial-gradient(100% 90% at 90% 100%, #a8e6c1, transparent 60%), #f2efe9; }
+  .st-2 { background: radial-gradient(120% 100% at 0% 0%, #d7c8ff, transparent 60%), radial-gradient(90% 90% at 100% 100%, #b9dcff, transparent 60%), #eceaf4; }
+  .st-3 { background: radial-gradient(110% 90% at 100% 0%, #ffd0b5, transparent 60%), radial-gradient(110% 100% at 0% 100%, #c9d8ff, transparent 60%), #efeef0; }
+  .st-4 { background: radial-gradient(120% 100% at 50% 0%, #b8d4ff, transparent 65%), radial-gradient(90% 80% at 100% 100%, #e3c9ff, transparent 60%), #e9ecf4;
+          align-items: flex-start; }
+  .st-5 { background: radial-gradient(100% 90% at 0% 0%, #ffe2a6, transparent 60%), radial-gradient(100% 100% at 100% 100%, #ffb9a6, transparent 60%), #f3ece6;
+          flex-direction: column; gap: 8px; }
+  .st-6 { background: radial-gradient(120% 100% at 100% 0%, #c6f0e0, transparent 60%), radial-gradient(100% 100% at 0% 100%, #d9d2ff, transparent 60%), #edf0ee; }
+  @media (prefers-color-scheme: dark) {
+    .st-1 { background: radial-gradient(120% 90% at 20% 10%, #5a3a17, transparent 60%), radial-gradient(100% 90% at 90% 100%, #13432b, transparent 60%), #17181a; }
+    .st-2 { background: radial-gradient(120% 100% at 0% 0%, #3b2a6b, transparent 60%), radial-gradient(90% 90% at 100% 100%, #173a63, transparent 60%), #141519; }
+    .st-3 { background: radial-gradient(110% 90% at 100% 0%, #5e2e17, transparent 60%), radial-gradient(110% 100% at 0% 100%, #1e2f63, transparent 60%), #16161a; }
+    .st-4 { background: radial-gradient(120% 100% at 50% 0%, #1b3c6e, transparent 65%), radial-gradient(90% 80% at 100% 100%, #3d2466, transparent 60%), #131519; }
+    .st-5 { background: radial-gradient(100% 90% at 0% 0%, #5e4413, transparent 60%), radial-gradient(100% 100% at 100% 100%, #5c2618, transparent 60%), #18161a; }
+    .st-6 { background: radial-gradient(120% 100% at 100% 0%, #124536, transparent 60%), radial-gradient(100% 100% at 0% 100%, #2e2563, transparent 60%), #141618; }
+  }
+  /* Vetro (Liquid Glass): sfocatura dello sfondo, bordo chiaro, ombra morbida */
+  .glass { background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+           box-shadow: inset 0 0 0 0.5px var(--glass-edge), 0 0 0 0.5px var(--glass-line), var(--m-shadow); }
+
+  /* 1. Centro di Controllo: tre controlli attivi */
+  .cc { display: flex; gap: 22px; padding: 20px 24px 16px; border-radius: 26px; }
+  .ctl { display: flex; flex-direction: column; align-items: center; width: 92px; text-align: center; }
+  .ctl .btn { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 24px; margin-bottom: 8px; }
+  .t-orange { background: var(--sys-orange); } .t-green { background: var(--sys-green); } .t-brown { background: var(--sys-brown); }
+  .ctl b { font-size: 12px; font-weight: 600; line-height: 1.25; }
+  .ctl small { font-size: 11px; color: var(--m-sec); line-height: 1.3; }
+
+  /* 2. Finestre affiancate, con il margine che lascia l'app */
+  .desk { position: absolute; inset: 22px 22px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .win { background: var(--m-window); border-radius: 14px 14px 0 0; box-shadow: var(--m-shadow); overflow: hidden; }
+  .win .bar { height: 30px; display: flex; gap: 7px; align-items: center; padding: 0 12px; }
+  .win .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+  .win .bar i:nth-child(2) { background: #febc2e; } .win .bar i:nth-child(3) { background: #28c840; }
+  .win .body { padding: 6px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .win .body span { height: 9px; border-radius: 5px; background: var(--m-sep); width: 90%; }
+  .win .body span.s { width: 55%; }
+  .win .body.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .win .body.grid span { height: 64px; width: auto; border-radius: 10px; }
+
+  /* 3. Cronologia appunti: il pannello come nell'app (righe da 56 punti, riquadri da 32) */
+  .panel { width: 360px; border-radius: 22px; padding: 0 0 8px; }
+  .ptitle { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; }
+  .ptitle .close { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .ptitle .name { flex: 1; display: flex; align-items: center; gap: 7px; justify-content: center; font-weight: 600; color: var(--m-sec); }
+  .ptitle .name .sym { font-size: 15px; }
+  .ptitle .tool { font-size: 14px; color: var(--m-sec); }
+  .search { margin: 0 10px 6px; height: 28px; border-radius: 14px; background: var(--m-sep); display: flex; align-items: center; gap: 6px; padding: 0 10px; color: var(--m-sec); }
+  .search .sym { font-size: 13px; }
+  .items { display: flex; flex-direction: column; }
+  .item { display: flex; align-items: center; gap: 10px; min-height: 56px; margin: 0 6px; padding: 0 10px; border-radius: 8px; }
+  .item.sel { background: var(--sys-blue); color: #fff; }
+  .item .tl { width: 32px; height: 32px; border-radius: 7.4px; display: grid; place-items: center; color: #fff; font-size: 16px; flex: none; }
+  .tl.gray { background: var(--sys-gray); } .tl.blue { background: var(--sys-blue); } .tl.orange { background: var(--sys-orange); }
+  .tl.swatch { background: #ff9500; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.2); }
+  .item .it { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .item .it b { font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .it small { font-size: 11px; color: var(--m-sec); display: flex; align-items: center; gap: 4px; }
+  .item.sel .it small, .item.sel kbd { color: rgba(255, 255, 255, 0.85); }
+  .item .pin { color: var(--sys-orange); font-size: 11px; }
+  .item .thumb { width: 40px; height: 40px; border-radius: 8px; flex: none; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.15);
+                 background: linear-gradient(160deg, #7cc6ff 0%, #3b82f6 45%, #f6b26b 46%, #e07a3b 100%); }
+  .item kbd { font: inherit; font-size: 12px; color: var(--m-sec); }
+
+  /* 4. Barra dei menu con le statistiche e le icone nascoste */
+  .menubar { position: absolute; top: 0; left: 0; right: 0; height: 30px; display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 0 16px;
+             background: rgba(255, 255, 255, 0.45); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: #1d1d1f; font-weight: 500; }
+  @media (prefers-color-scheme: dark) { .menubar { background: rgba(0, 0, 0, 0.35); color: #f5f5f7; } }
+  .menubar .stat { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+  .menubar .stat small { font-size: 7px; font-weight: 600; letter-spacing: 0.02em; }
+  .menubar .stat b { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .menubar .mbi { font-size: 14px; }
+  .menubar .mbi.wide { width: 1.6em; }
+  .menubar .clock { font-size: 13px; }
+  .hidden-grid { position: absolute; top: 46px; right: 92px; display: grid; grid-template-columns: repeat(5, 44px); gap: 8px; padding: 10px; border-radius: 26px; }
+  .hidden-grid .dot { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; color: var(--m-label); }
+
+  /* 5. La ruota di conversione: base di vetro da 208, spicchi da 15 a 97 */
+  .wheel { position: relative; width: 208px; height: 208px; }
+  .wheel .base { position: absolute; inset: 0; border-radius: 50%; }
+  .wheel-svg { position: absolute; inset: 0; }
+  .wheel-svg .seg { fill: var(--glass); stroke: var(--glass); }
+  .wheel-svg .seg.hot { fill: var(--sys-orange); stroke: var(--sys-orange); }
+  .seglab { height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--m-label); font-weight: 600; }
+  .seglab .s15 { font-size: 15px; }
+  .seglab span { font-size: 10.5px; line-height: 1.1; }
+  .seglab.hot { color: #fff; }
+  .hint { font-size: 12px; font-weight: 500; padding: 7px 12px; border-radius: 14px; }
+
+  /* 6. Note adesive: carta (uguale in chiaro e in scuro), blocchetto, comandi in vetro trasparente */
+  .paper { width: 168px; height: 168px; padding: 16px; border-radius: 16px; font-size: 14px; line-height: 1.4; color: #1d1d1f; text-align: left;
+           box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16); }
+  .paper.yellow { background: linear-gradient(#fbe88a, #ffef9f); }
+  .paper.pink { background: linear-gradient(#f8c7d6, #ffd3e0); }
+  .paper.green { background: linear-gradient(#c7e7a6, #d2f1b3); }
+  .pad { position: absolute; left: 13%; top: 74px; width: 168px; z-index: 1; }
+  .pad .sheets i { position: absolute; left: 0; right: 0; height: 168px; border-radius: 16px; background: #e8d77e; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.15); }
+  .pad .sheets i:nth-child(1) { top: 3px; filter: brightness(0.96); }
+  .pad .sheets i:nth-child(2) { top: 6px; filter: brightness(0.92); }
+  .pad .sheets i:nth-child(3) { top: 9px; filter: brightness(0.88); }
+  .pad .sheets i:nth-child(4) { top: 12px; filter: brightness(0.84); box-shadow: 0 8px 18px rgba(0,0,0,0.16); }
+  .pad .paper { position: relative; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.17); }
+  .controls { position: absolute; top: -32px; left: 0; right: 0; display: flex; justify-content: space-between; z-index: 2; }
+  .controls .x, .controls .pill { height: 24px; border-radius: 12px; display: flex; align-items: center; color: #1d1d1f;
+             background: rgba(255,255,255,0.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.8), 0 2px 8px rgba(0,0,0,0.12); }
+  .controls .x { width: 24px; justify-content: center; font-size: 10px; }
+  .controls .pill { padding: 0 2px; }
+  .controls .pill .sym { width: 26px; font-size: 12px; }
+  .torn { position: absolute; right: 9%; top: 34px; transform: rotate(2.5deg); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16); z-index: 2; }
+  .torn2 { position: absolute; right: 22%; bottom: -70px; transform: rotate(-2deg); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16); z-index: 3; }
+
+  /* ---------------- Tutti i moduli: elenchi come i moduli raggruppati di Impostazioni di Sistema ---------------- */
   .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; align-items: start; }
-  .group h3 { font-size: 13px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.02em; margin: 0 0 8px 16px; }
-  .list { background: var(--card); border-radius: 14px; overflow: hidden; }
-  .row { display: flex; align-items: center; gap: 12px; padding: 0 16px; }
-  .row img { width: 36px; height: 36px; flex: none; }
-  .row .text { flex: 1; padding: 11px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+  .group h3 { font-size: 13px; font-weight: 700; color: var(--text); margin: 0 0 8px 12px; letter-spacing: -0.008em; }
+  .list { background: var(--m-box); border-radius: 12px; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+  .row img { width: 26px; height: 26px; flex: none; }
+  .row .text { flex: 1; padding: 9px 0; border-bottom: 1px solid var(--m-sep); min-width: 0; }
   .row:last-child .text { border-bottom: 0; }
-  .row h4 { font-size: 15px; line-height: 1.33; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
-  .row p { font-size: 13px; line-height: 1.38; color: var(--text-2); margin: 1px 0 0; letter-spacing: -0.008em; }
+  .row h4 { font-size: 14px; line-height: 1.3; font-weight: 400; margin: 0; letter-spacing: -0.01em; }
+  .row p { font-size: 12.5px; line-height: 1.35; color: var(--text-2); margin: 1px 0 0; letter-spacing: -0.006em; }
+  .badge { float: right; font-size: 12px; color: var(--text-3); margin-left: 8px; line-height: 1.6; }
+  .soon { margin-top: 32px; }
+  .list.two { display: grid; grid-template-columns: 1fr 1fr; }
+  .list.two .row .text { border-bottom: 1px solid var(--m-sep); }
+  .list.two .row:nth-last-child(-n+2) .text { border-bottom: 0; }
 
-  /* Coming soon */
-  .soon { margin-top: 56px; }
-  .soon h3 { font-size: 13px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.02em; text-align: center; margin: 0 0 14px; }
-  /* Righe compatte su due colonne (una sul telefono): icona a sinistra, nome e descrizione accanto */
-  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  @media (max-width: 600px) { .tiles { grid-template-columns: 1fr; } }
-  .tile { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 12px; padding: 12px 16px; text-align: left; }
-  .tile img { width: 36px; height: 36px; flex: none; }
-  /* Nome come negli elenchi dei moduli disponibili, più una riga che dice a cosa serve */
-  .tile h4 { font-size: 15px; line-height: 1.33; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
-  .tile p { font-size: 13px; line-height: 1.38; color: var(--text-2); margin: 1px 0 0; letter-spacing: -0.008em; }
+  /* ---------------- Continuous delivery: la finestra delle novità ---------------- */
+  .wn-stage { margin: 48px auto 0; padding: 40px 20px; border-radius: 28px; display: flex; justify-content: center; max-width: 760px;
+              background: radial-gradient(100% 90% at 0% 0%, #ffd1dc, transparent 60%), radial-gradient(100% 100% at 100% 100%, #cfd9ff, transparent 60%), #f1eef2; }
+  @media (prefers-color-scheme: dark) {
+    .wn-stage { background: radial-gradient(100% 90% at 0% 0%, #5c1a2c, transparent 60%), radial-gradient(100% 100% at 100% 100%, #1f2c63, transparent 60%), #151417; }
+  }
+  .wn { width: 100%; max-width: 520px; background: var(--m-window); border-radius: 26px; box-shadow: var(--m-shadow); padding: 14px 0 28px; text-align: center; color: var(--m-label); }
+  .wbar { display: flex; gap: 7px; padding: 0 16px; }
+  .wbar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .wbar i.off { background: var(--m-sep); }
+  .bigtile { width: 64px; height: 64px; border-radius: 15px; display: inline-grid; place-items: center; color: #fff; font-size: 34px; margin-top: 18px;
+             box-shadow: 0 2px 3px rgba(0, 0, 0, 0.22); }
+  .bigtile.pink { background: linear-gradient(#ff5f7e, #ff2d55); }
+  .wn h3 { font-size: 26px; line-height: 1.15; font-weight: 700; margin: 14px 32px 0; letter-spacing: 0.004em; text-wrap: balance; }
+  .wn ul { list-style: none; padding: 0 44px; margin: 26px 0 0; display: flex; flex-direction: column; gap: 18px; text-align: left; }
+  .wn li { display: flex; gap: 16px; align-items: flex-start; }
+  .wsym { width: 38px; flex: none; display: flex; justify-content: center; color: var(--sys-pink); font-size: 26px; padding-top: 2px; }
+  .wn li b { font-size: 14px; font-weight: 600; display: block; }
+  .wn li p { font-size: 13px; line-height: 1.4; color: var(--m-sec); margin: 2px 0 0; }
+  .wbtns { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
+  .wbtn { min-width: 140px; padding: 8px 18px; border-radius: 980px; font-size: 14px; background: var(--m-sep); }
+  .wbtn.primary { background: var(--sys-blue); color: #fff; }
+  .stat-line { text-align: center; font-size: 21px; font-weight: 600; margin: 40px 0 0; }
 
   /* Apple silicon */
   .sh { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto 36px; }
 
-  /* Privacy */
+  /* Fatti (privacy e aggiornamenti) */
   .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
   .fact h4 { font-size: 17px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.022em; }
   .fact p { font-size: 14px; line-height: 1.43; color: var(--text-2); margin: 0; letter-spacing: -0.016em; }
 
-  /* End and footer */
+  /* Fine e footer */
   .end { text-align: center; }
   .end img { width: 80px; height: 80px; display: block; margin: 0 auto 16px; }
   footer { border-top: 1px solid var(--line); padding: 18px 0 36px; font-size: 12px; color: var(--text-3); }
@@ -202,19 +348,35 @@
   /* Selettore della lingua: la lingua attuale è testo, l'altra è un link */
   footer .lang { margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--line); white-space: nowrap; }
 
+  @media (max-width: 860px) {
+    .cards { grid-template-columns: 1fr; }
+  }
   @media (max-width: 760px) {
     .groups { grid-template-columns: 1fr; }
-    /* Con gli elenchi in colonna, anche "Coming soon" va a sinistra come i loro titoli */
-    .soon h3 { text-align: left; margin: 0 0 8px 16px; }
+    .list.two { grid-template-columns: 1fr; }
+    .list.two .row:nth-last-child(2) .text { border-bottom: 1px solid var(--m-sep); }
     .facts { grid-template-columns: 1fr; gap: 24px; }
     section { padding: 60px 0; }
-    .hero { padding-top: 56px; }
+    .hero { padding-top: 56px; padding-bottom: 60px; }
     .hero img.icon { width: 100px; height: 100px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .track { scroll-behavior: auto; }
-    .dots button { transition: none; }
+  @media (max-width: 480px) {
+    .card { padding: 26px 22px 0; border-radius: 24px; }
+    .stage { margin: 22px -22px 0; }
+    .cc { gap: 10px; padding: 16px 14px 12px; }
+    .ctl { width: 84px; }
+    .panel { width: 310px; }
+    .hidden-grid { right: 50%; transform: translateX(50%); grid-template-columns: repeat(4, 44px); }
+    .menubar { gap: 10px; padding: 0 10px; }
+    .menubar .clock { display: none; }
+    .pad { left: 22px; }
+    .torn { right: 14px; top: 110px; }
+    .torn2 { display: none; }
+    .wn ul { padding: 0 24px; }
+    .wn h3 { font-size: 22px; margin: 12px 20px 0; }
+    .wbtn { min-width: 0; }
   }
+
 </style>
 </head>
 <body>
@@ -228,77 +390,175 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
       Download for Mac
     </a>
-    <p class="meta">Free · Version 1.2.2<span class="sep"> · </span><br class="brk">macOS 14 or later (Apple silicon only)</p>
-    <img class="sv" src="assets/badge-vertical.png" alt="Built for Apple silicon" width="408" height="510">
+    <p class="meta">Free · Version 1.3.0<span class="sep"> · </span><br class="brk">macOS 14 or later (Apple silicon only)</p>
+    <img class="sv" src="assets/badge-vertical.png" alt="Built for Apple silicon" lang="en" width="408" height="510">
   </div>
 </header>
 
-<div class="gallery" aria-roledescription="carousel" aria-label="Screenshots">
-  <div class="track" id="track">
-    <figure class="slide" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/1-general-dark.png"><img src="assets/screens/1-general.png" alt="General settings" width="1600" height="1332"></picture></figure>
-    <figure class="slide" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/2-display-corners-dark.png"><img src="assets/screens/2-display-corners.png" alt="Display Corners settings" width="1600" height="1332" loading="lazy"></picture></figure>
-    <figure class="slide" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/3-window-tiling-dark.png"><img src="assets/screens/3-window-tiling.png" alt="Window Tiling settings" width="1600" height="1332" loading="lazy"></picture></figure>
-    <figure class="slide" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/4-quit-on-close-dark.png"><img src="assets/screens/4-quit-on-close.png" alt="Quit on Close settings" width="1600" height="1332" loading="lazy"></picture></figure>
-    <figure class="slide" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/5-menu-bar-management-dark.png"><img src="assets/screens/5-menu-bar-management.png" alt="Menu Bar Management settings" width="1600" height="1332" loading="lazy"></picture></figure>
-    <figure class="slide" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/6-keep-awake-dark.png"><img src="assets/screens/6-keep-awake.png" alt="Keep Awake settings" width="1600" height="1332" loading="lazy"></picture></figure>
-    <figure class="slide" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/7-color-picker-dark.png"><img src="assets/screens/7-color-picker.png" alt="Color Picker settings" width="1600" height="1332" loading="lazy"></picture></figure>
-    <figure class="slide" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/8-clipboard-history-dark.png"><img src="assets/screens/8-clipboard-history.png" alt="Clipboard History settings" width="1600" height="1332" loading="lazy"></picture></figure>
-    <figure class="slide" style="margin:0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/9-updates-dark.png"><img src="assets/screens/9-updates.png" alt="About and updates" width="1600" height="1332" loading="lazy"></picture></figure>
-  </div>
-  <div class="dots" id="dots" role="tablist"></div>
-</div>
+<section class="uses alt">
+  <div class="wrap">
+    <h2 class="display">Made for everyday moments.</h2>
+    <p class="lead">Turn on the modules you want, and use them from the menu bar, Control Center, or a keyboard shortcut.</p>
+    <div class="cards">
 
-<section class="alt">
+      <article class="card">
+        <div class="copy"><h3>Ready for every call.</h3><p>Check how you look before you join, turn off the microphone for every app at once, and keep your Mac awake while you talk.</p><div class="chips"><span class="chip"><img src="assets/modules/camera-preview.png" alt="" width="20" height="20">Camera Preview</span><span class="chip"><img src="assets/modules/microphone-mute.png" alt="" width="20" height="20">Microphone Management</span><span class="chip"><img src="assets/modules/keep-awake.png" alt="" width="20" height="20">Keep Awake</span></div></div>
+        <div class="stage st-1" aria-hidden="true">
+          <div class="cc glass">
+            <div class="ctl"><span class="btn on t-orange"><i class="sym" style="--s:url(assets/ui/mic.slash.fill.png)" aria-hidden="true"></i></span><b>Microphone</b><small>Microphone Off</small></div>
+            <div class="ctl"><span class="btn on t-green"><i class="sym" style="--s:url(assets/ui/person.crop.rectangle.fill.png)" aria-hidden="true"></i></span><b>Camera Preview</b><small>Open</small></div>
+            <div class="ctl"><span class="btn on t-brown"><i class="sym" style="--s:url(assets/ui/cup.and.saucer.fill.png)" aria-hidden="true"></i></span><b>Keep Awake</b><small>On</small></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="copy"><h3>Windows where you want them.</h3><p>Drag a window to an edge to tile it. The green button fills the screen, a click on the Dock icon minimizes the app, and apps quit with their last window.</p><div class="chips"><span class="chip"><img src="assets/modules/window-layout.png" alt="" width="20" height="20">Window Tiling</span><span class="chip"><img src="assets/modules/window-maximize.png" alt="" width="20" height="20">Fill Screen on Click</span><span class="chip"><img src="assets/modules/dock-click.png" alt="" width="20" height="20">Minimize from Dock</span><span class="chip"><img src="assets/modules/quit-on-close.png" alt="" width="20" height="20">Quit on Close</span></div></div>
+        <div class="stage st-2" aria-hidden="true">
+          <div class="desk">
+            <div class="win w-left"><div class="bar"><i></i><i></i><i></i></div><div class="body"><span></span><span></span><span class="s"></span><span></span></div></div>
+            <div class="win w-right"><div class="bar"><i></i><i></i><i></i></div><div class="body grid"><span></span><span></span><span></span><span></span></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="copy"><h3>Copy once. Paste anytime.</h3><p>Clipboard History keeps the text, images, and files you copy. Text Capture copies text you see on screen, and Color Picker the code of any color.</p><div class="chips"><span class="chip"><img src="assets/modules/clipboard-history.png" alt="" width="20" height="20">Clipboard History</span><span class="chip"><img src="assets/modules/text-capture.png" alt="" width="20" height="20">Text Capture</span><span class="chip"><img src="assets/modules/color-picker.png" alt="" width="20" height="20">Color Picker</span></div></div>
+        <div class="stage st-3" aria-hidden="true">
+          <div class="panel glass clip">
+            <div class="ptitle"><i class="close"></i><span class="name"><i class="sym" style="--s:url(assets/ui/tray.full.fill.png)" aria-hidden="true"></i>Clipboard History</span><i class="sym tool" style="--s:url(assets/ui/trash.png)" aria-hidden="true"></i></div>
+            <div class="search"><i class="sym" style="--s:url(assets/ui/magnifyingglass.png)" aria-hidden="true"></i><span>Search</span></div>
+            <div class="items">
+              <div class="item sel"><span class="tl gray"><i class="sym" style="--s:url(assets/ui/text.alignleft.png)" aria-hidden="true"></i></span><div class="it"><b>Agenda for Thursday’s call: budget, timeline, next steps</b><small>Just now</small></div><kbd>⌘1</kbd></div>
+              <div class="item"><span class="tl blue"><i class="sym" style="--s:url(assets/ui/link.png)" aria-hidden="true"></i></span><div class="it"><b>en.wikipedia.org/wiki/Pavia</b><small>2 minutes ago</small></div><kbd>⌘2</kbd></div>
+              <div class="item"><span class="tl orange"><i class="sym" style="--s:url(assets/ui/photo.png)" aria-hidden="true"></i></span><div class="it"><b>Image</b><small>1920 × 1080 · 5 minutes ago</small></div><span class="thumb"></span><kbd>⌘3</kbd></div>
+              <div class="item"><span class="tl swatch"></span><div class="it"><b>#FF9500</b><small><i class="sym pin" style="--s:url(assets/ui/pin.fill.png)" aria-hidden="true"></i>Yesterday</small></div><kbd>⌘4</kbd></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="copy"><h3>A tidy menu bar.</h3><p>Hide the icons you don’t need and bring them back whenever you want. System Stats shows how your Mac is doing, right in the menu bar.</p><div class="chips"><span class="chip"><img src="assets/modules/compact-menu-bar.png" alt="" width="20" height="20">Menu Bar Management</span><span class="chip"><img src="assets/modules/system-stats.png" alt="" width="20" height="20">System Stats</span></div></div>
+        <div class="stage st-4" aria-hidden="true">
+          <div class="menubar">
+            <span class="stat"><small>CPU</small><b>7%</b></span>
+            <span class="stat"><small>RAM</small><b>58%</b></span>
+            <i class="sym mbi" style="--s:url(assets/ui/circle.grid.2x2.png)" aria-hidden="true"></i><i class="sym mbi" style="--s:url(assets/ui/wifi.png)" aria-hidden="true"></i><i class="sym mbi wide" style="--s:url(assets/ui/battery.75percent.png)" aria-hidden="true"></i><i class="sym mbi" style="--s:url(assets/ui/switch.2.png)" aria-hidden="true"></i>
+            <span class="clock">Thu 18 Dec 9:41</span>
+          </div>
+          <div class="hidden-grid">
+            <span class="dot glass"><i class="sym" style="--s:url(assets/ui/cloud.fill.png)" aria-hidden="true"></i></span><span class="dot glass"><i class="sym" style="--s:url(assets/ui/music.note.png)" aria-hidden="true"></i></span><span class="dot glass"><i class="sym" style="--s:url(assets/ui/bolt.fill.png)" aria-hidden="true"></i></span><span class="dot glass"><i class="sym" style="--s:url(assets/ui/lock.fill.png)" aria-hidden="true"></i></span><span class="dot glass"><i class="sym" style="--s:url(assets/ui/paperplane.fill.png)" aria-hidden="true"></i></span><span class="dot glass"><i class="sym" style="--s:url(assets/ui/wifi.png)" aria-hidden="true"></i></span><span class="dot glass"><i class="sym" style="--s:url(assets/ui/mic.fill.png)" aria-hidden="true"></i></span><span class="dot glass"><i class="sym" style="--s:url(assets/ui/photo.png)" aria-hidden="true"></i></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="copy"><h3>Files, without detours.</h3><p>While you drag files, press a key: File Wheels converts them, or runs tools and file actions. Drag Shelf holds what you drag until you drop it.</p><div class="chips"><span class="chip"><img src="assets/modules/file-converter.png" alt="" width="20" height="20">File Wheels</span><span class="chip"><img src="assets/modules/shelf.png" alt="" width="20" height="20">Drag Shelf</span></div></div>
+        <div class="stage st-5" aria-hidden="true">
+          <div class="wheel">
+            <div class="base glass"></div>
+            <svg class="wheel-svg" viewBox="0 0 208 208" width="208" height="208" aria-hidden="true"><path class="seg" d="M64.65 20.84 A92 92 0 0 1 143.35 20.84 L106.78 84.19 A20 20 0 0 0 101.22 84.19 Z" stroke-width="10" stroke-linejoin="round"/><foreignObject x="74.0" y="24.0" width="60" height="44"><div class="seglab"><i class="sym s15" style="--s:url(assets/ui/photo.png)" aria-hidden="true"></i><span>JPEG</span></div></foreignObject><path class="seg" d="M156.34 28.34 A92 92 0 0 1 195.69 96.50 L122.54 96.50 A20 20 0 0 0 119.77 91.69 Z" stroke-width="10" stroke-linejoin="round"/><foreignObject x="124.2" y="53.0" width="60" height="44"><div class="seglab"><i class="sym s15" style="--s:url(assets/ui/photo.png)" aria-hidden="true"></i><span>PNG</span></div></foreignObject><path class="seg" d="M195.69 111.50 A92 92 0 0 1 156.34 179.66 L119.77 116.31 A20 20 0 0 0 122.54 111.50 Z" stroke-width="10" stroke-linejoin="round"/><foreignObject x="124.2" y="111.0" width="60" height="44"><div class="seglab"><i class="sym s15" style="--s:url(assets/ui/photo.png)" aria-hidden="true"></i><span>HEIC</span></div></foreignObject><path class="seg hot" d="M143.35 187.16 A92 92 0 0 1 64.65 187.16 L101.22 123.81 A20 20 0 0 0 106.78 123.81 Z" stroke-width="10" stroke-linejoin="round"/><foreignObject x="74.0" y="140.0" width="60" height="44"><div class="seglab hot"><i class="sym s15" style="--s:url(assets/ui/doc.richtext.png)" aria-hidden="true"></i><span>PDF</span></div></foreignObject><path class="seg" d="M51.66 179.66 A92 92 0 0 1 12.31 111.50 L85.46 111.50 A20 20 0 0 0 88.23 116.31 Z" stroke-width="10" stroke-linejoin="round"/><foreignObject x="23.8" y="111.0" width="60" height="44"><div class="seglab"><i class="sym s15" style="--s:url(assets/ui/photo.png)" aria-hidden="true"></i><span>AVIF</span></div></foreignObject><path class="seg" d="M12.31 96.50 A92 92 0 0 1 51.66 28.34 L88.23 91.69 A20 20 0 0 0 85.46 96.50 Z" stroke-width="10" stroke-linejoin="round"/><foreignObject x="23.8" y="53.0" width="60" height="44"><div class="seglab"><i class="sym s15" style="--s:url(assets/ui/photo.png)" aria-hidden="true"></i><span>TIFF</span></div></foreignObject></svg>
+          </div>
+          <div class="hint glass">Press Shift to Convert</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="copy"><h3>Notes that stay in sight.</h3><p>Write on a pad of paper notes and tear one off to keep it on screen, even on every desktop. Everything is saved automatically.</p><div class="chips"><span class="chip"><img src="assets/modules/scratchpad.png" alt="" width="20" height="20">Sticky Notes</span></div></div>
+        <div class="stage st-6" aria-hidden="true">
+          <div class="pad">
+            <div class="controls"><span class="x glass"><i class="sym" style="--s:url(assets/ui/xmark.png)" aria-hidden="true"></i></span><span class="pill glass"><i class="sym" style="--s:url(assets/ui/textformat.png)" aria-hidden="true"></i><i class="sym" style="--s:url(assets/ui/paintpalette.png)" aria-hidden="true"></i><i class="sym" style="--s:url(assets/ui/arrow.up.left.and.arrow.down.right.png)" aria-hidden="true"></i><i class="sym" style="--s:url(assets/ui/square.and.arrow.up.png)" aria-hidden="true"></i><i class="sym" style="--s:url(assets/ui/pin.fill.png)" aria-hidden="true"></i></span></div>
+            <div class="sheets"><i></i><i></i><i></i><i></i></div>
+            <div class="paper yellow"><b>Groceries</b><br>☐ Coffee<br>☐ Lemons<br>☑ Bread</div>
+          </div>
+          <div class="paper pink torn">Call Marco at 3</div>
+          <div class="paper green torn2">Ideas for the weekend</div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="wrap">
     <h2 class="display">Everything you need.<br>Nothing you don’t.</h2>
-    <p class="lead">Turn on the modules you want, and use them from the menu bar or Control Center.</p>
-
+    <p class="lead">Each module does one thing well. Turn on only the ones you need.</p>
     <div class="groups">
       <div class="group">
         <h3>Always on</h3>
         <div class="list">
-          <div class="row"><img src="assets/modules/radius-corner.png" alt=""><div class="text"><h4>Display Corners</h4><p>Rounded corners for your displays.</p></div></div>
-          <div class="row"><img src="assets/modules/window-layout.png" alt=""><div class="text"><h4>Window Tiling</h4><p>Drag a window to an edge to tile it.</p></div></div>
-          <div class="row"><img src="assets/modules/quit-on-close.png" alt=""><div class="text"><h4>Quit on Close</h4><p>Apps quit when you close their last window.</p></div></div>
-          <div class="row"><img src="assets/modules/dock-click.png" alt=""><div class="text"><h4>Minimize from Dock</h4><p>Click an app’s Dock icon to minimize it.</p></div></div>
-          <div class="row"><img src="assets/modules/window-maximize.png" alt=""><div class="text"><h4>Fill Screen on Click</h4><p>The green button fills the screen.</p></div></div>
-          <div class="row"><img src="assets/modules/compact-menu-bar.png" alt=""><div class="text"><h4>Menu Bar Management</h4><p>Hide the menu bar icons you don’t need.</p></div></div>
-          <div class="row"><img src="assets/modules/system-stats.png" alt=""><div class="text"><h4>System Stats</h4><p>See how your Mac is doing.</p></div></div>
-          <div class="row"><img src="assets/modules/scroll-direction.png" alt=""><div class="text"><h4>Scroll Direction</h4><p>Reverse scrolling for the mouse only.</p></div></div>
+          <div class="row"><img src="assets/modules/radius-corner.png" alt="" width="26" height="26"><div class="text"><h4>Display Corners</h4><p>Rounded corners for your displays.</p></div></div>
+          <div class="row"><img src="assets/modules/window-layout.png" alt="" width="26" height="26"><div class="text"><h4>Window Tiling</h4><p>Drag a window to an edge to tile it.</p></div></div>
+          <div class="row"><img src="assets/modules/quit-on-close.png" alt="" width="26" height="26"><div class="text"><h4>Quit on Close</h4><p>Apps quit when you close their last window.</p></div></div>
+          <div class="row"><img src="assets/modules/dock-click.png" alt="" width="26" height="26"><div class="text"><h4>Minimize from Dock</h4><p>Click an app’s Dock icon to minimize it.</p></div></div>
+          <div class="row"><img src="assets/modules/window-maximize.png" alt="" width="26" height="26"><div class="text"><h4>Fill Screen on Click</h4><p>The green button fills the screen.</p></div></div>
+          <div class="row"><img src="assets/modules/compact-menu-bar.png" alt="" width="26" height="26"><div class="text"><h4>Menu Bar Management</h4><p>Hide the menu bar icons you don’t need.</p></div></div>
+          <div class="row"><img src="assets/modules/system-stats.png" alt="" width="26" height="26"><div class="text"><h4>System Stats</h4><p>See how your Mac is doing.</p></div></div>
+          <div class="row"><img src="assets/modules/file-converter.png" alt="" width="26" height="26"><div class="text"><h4>File Wheels</h4><p>Convert files while you drag them.</p></div></div>
+          <div class="row"><img src="assets/modules/scroll-direction.png" alt="" width="26" height="26"><div class="text"><h4>Scroll Direction</h4><p>Reverse scrolling for the mouse only.</p></div></div>
         </div>
       </div>
       <div class="group">
         <h3>Tools</h3>
         <div class="list">
-          <div class="row"><img src="assets/modules/color-picker.png" alt=""><div class="text"><h4>Color Picker</h4><p>Pick any color on your screen.</p></div></div>
-          <div class="row"><img src="assets/modules/keyboard-cleaning.png" alt=""><div class="text"><h4>Keyboard Cleaning</h4><p>Lock the keyboard while you clean it.</p></div></div>
-          <div class="row"><img src="assets/modules/keep-awake.png" alt=""><div class="text"><h4>Keep Awake</h4><p>Keep your Mac from going to sleep.</p></div></div>
-          <div class="row"><img src="assets/modules/scratchpad.png" alt=""><div class="text"><h4>Scratchpad</h4><p>Quick notes, always at hand.</p></div></div>
-          <div class="row"><img src="assets/modules/camera-preview.png" alt=""><div class="text"><h4>Camera Preview</h4><p>Check your camera before a call.</p></div></div>
-          <div class="row"><img src="assets/modules/text-capture.png" alt=""><div class="text"><h4>Text Capture</h4><p>Copy text from anywhere on your screen.</p></div></div>
-          <div class="row"><img src="assets/modules/clipboard-history.png" alt=""><div class="text"><h4>Clipboard History</h4><p>Paste again what you copied.</p></div></div>
-          <div class="row"><img src="assets/modules/shelf.png" alt=""><div class="text"><h4>Drag Shelf</h4><p>Keep what you drag, drop it later.</p></div></div>
-          <div class="row"><img src="assets/modules/keyboard-shortcuts.png" alt=""><div class="text"><h4>Keyboard Shortcuts</h4><p>Shortcuts for every module.</p></div></div>
+          <div class="row"><img src="assets/modules/color-picker.png" alt="" width="26" height="26"><div class="text"><h4>Color Picker</h4><p>Pick any color on your screen.</p></div></div>
+          <div class="row"><img src="assets/modules/keyboard-cleaning.png" alt="" width="26" height="26"><div class="text"><h4>Keyboard Cleaning</h4><p>Lock the keyboard while you clean it.</p></div></div>
+          <div class="row"><img src="assets/modules/keep-awake.png" alt="" width="26" height="26"><div class="text"><h4>Keep Awake</h4><p>Keep your Mac from going to sleep.</p></div></div>
+          <div class="row"><img src="assets/modules/scratchpad.png" alt="" width="26" height="26"><div class="text"><h4>Sticky Notes</h4><p>Paper notes that stay on top.</p></div></div>
+          <div class="row"><img src="assets/modules/microphone-mute.png" alt="" width="26" height="26"><div class="text"><h4>Microphone Management</h4><p>Turn off every microphone at once.</p></div></div>
+          <div class="row"><img src="assets/modules/camera-preview.png" alt="" width="26" height="26"><div class="text"><h4>Camera Preview</h4><p>Check your camera before a call.</p></div></div>
+          <div class="row"><img src="assets/modules/text-capture.png" alt="" width="26" height="26"><div class="text"><h4>Text Capture</h4><p>Copy text from anywhere on your screen.</p></div></div>
+          <div class="row"><img src="assets/modules/clipboard-history.png" alt="" width="26" height="26"><div class="text"><h4>Clipboard History</h4><p>Paste again what you copied.</p></div></div>
+          <div class="row"><img src="assets/modules/shelf.png" alt="" width="26" height="26"><div class="text"><h4>Drag Shelf</h4><p>Keep what you drag, drop it later.</p></div></div>
+          <div class="row"><img src="assets/modules/keyboard-shortcuts.png" alt="" width="26" height="26"><div class="text"><h4>Keyboard Shortcuts</h4><p>Shortcuts for every module.</p></div></div>
         </div>
       </div>
     </div>
-
-    <div class="soon">
+    <div class="group soon">
       <h3>Coming soon</h3>
-      <div class="tiles">
-        <div class="tile"><img src="assets/modules/display-control.png" alt=""><div><h4>Display Control</h4><p>Brightness for every display.</p></div></div>
-        <div class="tile"><img src="assets/modules/window-switcher.png" alt=""><div><h4>Window Switcher</h4><p>Switch between your windows.</p></div></div>
-        <div class="tile"><img src="assets/modules/dock-preview.png" alt=""><div><h4>Dock Preview</h4><p>See windows from the Dock.</p></div></div>
-        <div class="tile"><img src="assets/modules/dynamic-island.png" alt=""><div><h4>Dynamic Notch</h4><p>Make the notch useful.</p></div></div>
-        <div class="tile"><img src="assets/modules/file-converter.png" alt=""><div><h4>File Converter</h4><p>Convert files with a drop.</p></div></div>
+      <div class="list two">
+          <div class="row"><img src="assets/modules/display-control.png" alt="" width="26" height="26"><div class="text"><span class="badge">Soon</span><h4>Display Control</h4><p>Brightness for every display.</p></div></div>
+          <div class="row"><img src="assets/modules/window-switcher.png" alt="" width="26" height="26"><div class="text"><span class="badge">Soon</span><h4>Window Switcher</h4><p>Switch between your windows.</p></div></div>
+          <div class="row"><img src="assets/modules/dock-preview.png" alt="" width="26" height="26"><div class="text"><span class="badge">Soon</span><h4>Dock Preview</h4><p>See windows from the Dock.</p></div></div>
+          <div class="row"><img src="assets/modules/dynamic-island.png" alt="" width="26" height="26"><div class="text"><span class="badge">Soon</span><h4>Dynamic Notch</h4><p>Make the notch useful.</p></div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="cd alt">
+  <div class="wrap">
+    <p class="eyebrow">Continuous delivery</p>
+    <h2 class="display">Always getting better.</h2>
+    <p class="lead">Smart Center is updated continuously, with new modules and improvements every few days. It updates itself, then shows you what’s new.</p>
+    <div class="wn-stage" aria-hidden="true">
+      <div class="wn">
+        <div class="wbar"><i></i><i class="off"></i><i class="off"></i></div>
+        <span class="bigtile pink"><i class="sym" style="--s:url(assets/ui/sparkles.png)" aria-hidden="true"></i></span>
+        <h3>What’s New in Smart Center 1.3.0</h3>
+        <ul>
+          <li><span class="wsym"><i class="sym" style="--s:url(assets/ui/sparkles.png)" aria-hidden="true"></i></span><div><b>Convert Files While You Drag</b><p>The new File Wheels module shows a wheel while you drag files. Drop them on a format to get a converted copy next to the original.</p></div></li>
+          <li><span class="wsym"><i class="sym" style="--s:url(assets/ui/sparkles.png)" aria-hidden="true"></i></span><div><b>Scratchpad Is Now Sticky Notes</b><p>Write on a pad of paper notes and tear one off to keep it on your screen.</p></div></li>
+          <li><span class="wsym"><i class="sym" style="--s:url(assets/ui/mic.fill.png)" aria-hidden="true"></i></span><div><b>Turn Off Your Microphone Everywhere</b><p>Microphone Management turns off your Mac’s microphones for all apps at once.</p></div></li>
+          <li><span class="wsym"><i class="sym" style="--s:url(assets/ui/switch.2.png)" aria-hidden="true"></i></span><div><b>Better Controls in Control Center</b><p>Smart Center’s controls respond faster, and their symbols animate when you turn them on or off.</p></div></li>
+        </ul>
+        <div class="wbtns"><span class="wbtn">See All…</span><span class="wbtn primary">Continue</span></div>
+      </div>
+    </div>
+    <p class="stat-line">14 updates in the first month.</p>
+    <div class="facts">
+      <div class="fact"><h4>Updates on its own</h4><p>New versions download in the background and install when you’re not using the app. In About, choose whether to install them automatically.</p></div>
+      <div class="fact"><h4>See what’s new</h4><p>After an update, a window shows the highlights. The What’s New page keeps every change, version by version.</p></div>
+      <div class="fact"><h4>Released in the open</h4><p>Every version is published on GitHub with its release notes, so you can see what changed and when.</p></div>
     </div>
   </div>
 </section>
 
 <section class="end-silicon" style="text-align:center">
   <div class="wrap">
-    <img class="sh" src="assets/badge-horizontal.png" alt="Built for Apple silicon" width="1200" height="462">
+    <img class="sh" src="assets/badge-horizontal.png" alt="Built for Apple silicon" lang="en" width="1200" height="462">
     <h2 class="display">Made for Apple silicon.</h2>
     <p class="lead">Smart Center runs only on Mac computers with Apple silicon, M1 and later. It doesn’t run on Mac computers with Intel processors.</p>
   </div>
@@ -341,52 +601,5 @@
     </span>
   </div>
 </footer>
-
-<script>
-  // Carousel: scorre da solo ogni 4,5 secondi, si ferma quando il puntatore è sopra o lo si tocca;
-  // i pallini mostrano la schermata e la scelgono. Con "Riduci movimento" non scorre da solo.
-  (function () {
-    const track = document.getElementById('track');
-    const dotsBox = document.getElementById('dots');
-    const slides = Array.from(track.children);
-    let index = 0, timer = null;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const dots = slides.map((slide, i) => {
-      const b = document.createElement('button');
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-label', slide.querySelector('img').alt);
-      b.addEventListener('click', () => { go(i); restart(); });
-      dotsBox.appendChild(b);
-      return b;
-    });
-    function mark(i) { dots.forEach((d, j) => d.setAttribute('aria-current', j === i ? 'true' : 'false')); }
-    function go(i) {
-      index = (i + slides.length) % slides.length;
-      track.scrollTo({ left: slides[index].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
-      mark(index);
-    }
-    function start() { if (!reduce) timer = setInterval(() => go(index + 1), 7000); }
-    function stop() { clearInterval(timer); timer = null; }
-    function restart() { stop(); start(); }
-
-    let ticking = false;
-    track.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        index = Math.round(track.scrollLeft / track.clientWidth);
-        mark(index);
-        ticking = false;
-      });
-    });
-    track.addEventListener('mouseenter', stop);
-    track.addEventListener('mouseleave', start);
-    track.addEventListener('touchstart', stop, { passive: true });
-    track.addEventListener('touchend', () => setTimeout(start, 3000), { passive: true });
-    mark(0);
-    start();
-  })();
-</script>
 </body>
 </html>
