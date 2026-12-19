@@ -3,6 +3,33 @@
     <channel>
         <title>Smart Center</title>
         <item>
+            <title>1.3.1</title>
+            <pubDate>Sat, 19 Dec 2026 19:33:18 +0100</pubDate>
+            <sparkle:version>16</sparkle:version>
+            <sparkle:shortVersionString>1.3.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description xml:lang="en"><![CDATA[<h2>Smart Center 1.3.1</h2>
+<ul>
+  <li><b>Clipboard History</b>: pinned items now have their own section, and you can pin an item with a click.</li>
+  <li>Notes, the shelf, and other panels now close with a short animation.</li>
+  <li>Each module’s icon in the menu bar now changes while the module is on or in use.</li>
+  <li>Smart Center is more reliable with unresponsive apps, multiple user accounts, and the files it saves for you.</li>
+  <li>Other fixes and improvements.</li>
+</ul>
+]]></description>
+            <description xml:lang="it"><![CDATA[<h2>Smart Center 1.3.1</h2>
+<ul>
+  <li><b>Cronologia appunti</b>: gli elementi fissati ora hanno una sezione tutta loro, e puoi fissarne uno con un clic.</li>
+  <li>Le note, la mensola e gli altri pannelli ora si chiudono con una breve animazione.</li>
+  <li>L’icona di ogni modulo nella barra dei menu ora cambia mentre il modulo è attivo o in uso.</li>
+  <li>Smart Center è più affidabile con le app che non rispondono, con più account utente e con i file che salva per te.</li>
+  <li>Altre correzioni e miglioramenti.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.3.1/Smart-Center-1.3.1.zip" length="4803319" type="application/octet-stream" sparkle:edSignature="Zu7GU85cQRDKISoC+eUorLC+SZQlILv8XQCmPD9wFUKzMKsxfiAi6QpddkJx+FAkXCjba0wvFrSo0SGaz+DvCQ=="/>
+        </item>
+        <item>
             <title>1.3.0</title>
             <pubDate>Sat, 19 Dec 2026 00:42:00 +0100</pubDate>
             <sparkle:version>15</sparkle:version>
@@ -77,33 +104,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.2.2/Smart-Center-1.2.2.zip" length="3579417" type="application/octet-stream" sparkle:edSignature="VaUt4fb+bhdzyVOvLdv81zOE/dAFT927Rjca0ZIAM4BnggMDAumPvwIs74J3a2XWIkEcZpoYqOgwFIiufY+CDQ=="/>
-        </item>
-        <item>
-            <title>1.2.1</title>
-            <pubDate>Thu, 10 Dec 2026 22:11:44 +0100</pubDate>
-            <sparkle:version>13</sparkle:version>
-            <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description xml:lang="en"><![CDATA[<h2>Smart Center 1.2.1</h2>
-<ul>
-  <li>A downloaded update is installed when you’re not using the app, instead of waiting until you quit it.</li>
-  <li>A notification tells you when a new version is available, and you choose in About whether new versions are installed automatically.</li>
-  <li><b>Window Tiling</b>: windows stay where you leave them when you drag them to another desktop.</li>
-  <li><b>Menu Bar Management</b>: the icons you keep in the menu bar stay in view, and icons are arranged when you’re not using the mouse.</li>
-  <li><b>Menu Bar Management</b>: when you choose a Smart Center icon from the hidden icons, its menu opens right there.</li>
-</ul>
-]]></description>
-            <description xml:lang="it"><![CDATA[<h2>Smart Center 1.2.1</h2>
-<ul>
-  <li>Un aggiornamento scaricato viene installato quando non stai usando l’app, senza aspettare che tu esca.</li>
-  <li>Una notifica ti avvisa quando è disponibile una nuova versione, e scegli in Informazioni se installare automaticamente le nuove versioni.</li>
-  <li><b>Affiancamento finestre</b>: le finestre restano dove le lasci quando le trascini in un’altra scrivania.</li>
-  <li><b>Gestione barra dei menu</b>: le icone che tieni nella barra dei menu restano a vista, e le icone vengono riordinate quando non stai usando il mouse.</li>
-  <li><b>Gestione barra dei menu</b>: quando scegli un’icona di Smart Center tra le icone nascoste, il suo menu si apre lì.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.2.1/Smart-Center-1.2.1.zip" length="3320467" type="application/octet-stream" sparkle:edSignature="SHCW9TArtxqvsaI3eGY/eKq2JZ428k5AfQsCbbuzztqqYOdpaElB6OjeDYcGeXdjZnzkUIGkbBWB6zuBIiVlDg=="/>
         </item>
     </channel>
 </rss>
