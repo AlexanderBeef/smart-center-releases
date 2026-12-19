@@ -194,11 +194,11 @@
      si scorre la pagina o il carosello, poi le fa saltare. Una variabile animata la calcola la pagina a ogni
      fotogramma e non si ferma. */
   /* Due moti con durate diverse (su e giù in 7 secondi, un poco di lato in 11), così il percorso non si ripete
-     uguale e sembra sospeso nell'aria; will-change lo tiene su un livello suo, che si sposta anche di frazioni
-     di pixel invece di avanzare a scatti di un pixel. */
+     uguale e sembra sospeso nell'aria. Niente will-change: con un livello suo Safari torna a fermarlo mentre si
+     scorre (provato da Alessandro il 19-12-2026). */
   @property --fy { syntax: "<length>"; inherits: false; initial-value: 0px; }
   @property --fx { syntax: "<length>"; inherits: false; initial-value: 0px; }
-  .fl { animation: float 7s ease-in-out infinite, drift 11s ease-in-out infinite; transform: translate(var(--fx), var(--fy)); will-change: transform; }
+  .fl { animation: float 7s ease-in-out infinite, drift 11s ease-in-out infinite; transform: translate(var(--fx), var(--fy)); }
   @keyframes drift { 0%, 100% { --fx: 0px; } 50% { --fx: 3px; } }
   /* Gli elementi rimpiccioliti con zoom galleggiano dentro un contenitore grande quanto l'illustrazione, che non ha zoom */
   .flw { position: absolute; inset: 0; pointer-events: none; }
@@ -444,7 +444,7 @@
   .cloud { position: relative; width: 760px; max-width: 100%; height: 280px; margin: 0 auto 36px; }
   .cloud .ci { position: absolute; translate: -50% -50%; rotate: var(--r); }
   /* Il galleggiamento sta sull'immagine (posizione e rotazione sono del contenitore), con la stessa variabile di .fl */
-  .cloud .ci img { display: block; width: 100%; height: 100%; animation: floatc 7s ease-in-out infinite, drift 11s ease-in-out infinite; transform: translate(var(--fx), var(--fy)); will-change: transform; }
+  .cloud .ci img { display: block; width: 100%; height: 100%; animation: floatc 7s ease-in-out infinite, drift 11s ease-in-out infinite; transform: translate(var(--fx), var(--fy)); }
   @keyframes floatc { 0%, 100% { --fy: 0px; } 50% { --fy: -9px; } }
   @media (prefers-reduced-motion: reduce) { .cloud .ci img { animation: none; } }
   .end { overflow: clip; }
