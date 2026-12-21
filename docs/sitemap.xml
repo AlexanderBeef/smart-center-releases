@@ -12,4 +12,14 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://levetta.app/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://levetta.app/"/>
   </url>
+  <url>
+    <loc>https://levetta.app/privacy/</loc><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levetta.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://levetta.app/it/privacy/"/>
+  </url>
+  <url>
+    <loc>https://levetta.app/it/privacy/</loc><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levetta.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://levetta.app/it/privacy/"/>
+  </url>
 </urlset>

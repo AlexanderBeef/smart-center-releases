@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Privacy — Levetta</title>
+<meta name="description" content="Levetta doesn’t collect, send, or share any information about you or your Mac.">
+<link rel="canonical" href="https://levetta.app/privacy/">
+<link rel="alternate" hreflang="en" href="https://levetta.app/privacy/">
+<link rel="alternate" hreflang="it" href="https://levetta.app/it/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://levetta.app/privacy/">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png?v=0aed4e2a">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=98d4f744">
+<style>
+  /* ================= Colori ================= */
+  :root {
+    --bg: #ffffff; --bg-alt: #f5f5f7; --card: #ffffff;
+    --text: #1d1d1f; --text-2: #6e6e73; --text-3: #86868b;
+    --line: rgba(0, 0, 0, 0.1);
+    --blue: #0071e3; --blue-hover: #0077ed; --link: #0066cc; --eyebrow: #d70048;
+    /* Colori di sistema di macOS, come le tinte dell'app */
+    --sys-blue: #007aff; --sys-orange: #ff9500; --sys-pink: #ff2d55; --sys-gray: #8e8e93; --sys-indigo: #5e5ce6;
+    /* Interfaccia dell'app */
+    --m-box: #f5f5f7; --m-window: #ffffff; --m-label: #1d1d1f; --m-sec: rgba(0, 0, 0, 0.5); --m-sep: rgba(0, 0, 0, 0.08);
+    --m-shadow: 0 12px 32px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.08);
+    /* Liquid Glass (versione smerigliata, come i pannelli dei moduli) */
+    --glass: rgba(255, 255, 255, 0.42);
+    --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6);
+    --glass-edge: 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --bg-alt: #161617; --card: #232325;
+      --text: #f5f5f7; --text-2: #a1a1a6; --text-3: #8e8e93;
+      --line: rgba(255, 255, 255, 0.14);
+      --link: #2997ff; --eyebrow: #ff375f;
+      --sys-blue: #0a84ff; --sys-orange: #ff9f0a; --sys-pink: #ff375f; --sys-gray: #98989d; --sys-indigo: #5e5ce6;
+      --m-box: #1c1c1e; --m-window: #2c2c2e; --m-label: #f5f5f7; --m-sec: rgba(255, 255, 255, 0.55); --m-sep: rgba(255, 255, 255, 0.1);
+      --m-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
+      --glass: rgba(40, 40, 44, 0.45);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+      --glass-edge: 0 0 0 0.5px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  /* ================= Base ================= */
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+         font-size: 17px; line-height: 1.47; letter-spacing: -0.022em; -webkit-font-smoothing: antialiased; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--sys-blue); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left)); }
+  .display { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; }
+  section { padding: 88px 0; }
+  section.alt { background: var(--bg-alt); }
+  h2 { font-size: clamp(32px, 4.8vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -0.003em; text-align: center; margin: 0; text-wrap: balance; }
+  .lead { text-align: center; color: var(--text-2); font-size: clamp(19px, 2.4vw, 21px); line-height: 1.38; margin: 14px auto 0; max-width: 660px; letter-spacing: 0.011em; text-wrap: balance; }
+  .eyebrow { text-align: center; font-size: 17px; font-weight: 600; color: var(--eyebrow); margin: 0 0 8px; }
+  .meta { font-size: 14px; line-height: 1.43; color: var(--text-2); margin: 0; }
+  /* Simboli: maschere che prendono il colore del testo; l'immagine di un simbolo è circa 1,2 volte la sua grandezza in punti */
+  .sym { display: inline-block; width: 1em; height: 1em; flex: none; background: currentColor;
+         -webkit-mask: var(--s) center / contain no-repeat; mask: var(--s) center / contain no-repeat; }
+  .sym.wide { width: 1.4em; }
+  /* Vetro: sfocatura dello sfondo, riflesso in alto, bordo chiaro e ombra morbida */
+  .glass { background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%);
+           box-shadow: var(--glass-rim), var(--glass-edge), var(--m-shadow); }
+
+  /* ================= Pulsante: vetro colorato come i pulsanti di sistema di macOS 26 ================= */
+  .button { display: inline-flex; align-items: center; gap: 8px; background: var(--blue); color: #fff; font-size: 17px; letter-spacing: -0.022em;
+            padding: 11px 22px; border-radius: 980px; transition: background 0.2s;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1); }
+  .button:hover { background: var(--blue-hover); text-decoration: none; }
+  .button svg { width: 16px; height: 16px; }
+
+  /* ================= Hero ================= */
+  .hero { text-align: center; padding-top: 80px; padding-bottom: 88px; }
+  .hero img.icon { width: 120px; height: 120px; display: block; margin: 0 auto 18px; }
+  .hero h1 { font-size: clamp(44px, 7.5vw, 72px); line-height: 1.05; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
+  .hero .tagline { font-size: clamp(21px, 3vw, 28px); line-height: 1.2; font-weight: 500; color: var(--text-2); margin: 12px 0 0; letter-spacing: 0.004em; text-wrap: balance; }
+  .cta { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  /* Gratis, versione, requisiti: tre etichette */
+  .hchips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 640px; }
+  .hchips li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 980px; background: var(--bg-alt);
+               font-size: 14px; line-height: 1.3; color: var(--text); letter-spacing: -0.016em; }
+  .hchips .sym { font-size: 16px; color: var(--sys-blue); }
+
+  /* ================= Carosello dei casi d'uso ================= */
+  /* Le strisce che scorrono partono allineate alla colonna di 980; oltre i 1440 punti di finestra il margine
+     resta quello di 1440, così sugli schermi grandi non resta un vuoto a sinistra */
+  .carousel, .mrail { --pad: max(22px, calc((min(100%, 1440px) - 936px) / 2)); }
+  .carousel { margin-top: 44px; }
+  .ctrack { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+            padding: 8px var(--pad) 26px; scroll-padding-inline: var(--pad);
+            scrollbar-width: none; -ms-overflow-style: none; outline-offset: -4px; }
+  .ctrack::-webkit-scrollbar { display: none; }
+  .ucard { position: relative; isolation: isolate; flex: 0 0 372px; height: 580px; scroll-snap-align: start; background: var(--card);
+           border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04); }
+  .ucopy { padding: 32px 30px 0; }
+  .ucard h3 { font-size: 28px; line-height: 1.14; font-weight: 700; margin: 0; letter-spacing: 0.007em; text-wrap: balance; }
+  .ucopy p { font-size: 15px; line-height: 1.47; color: var(--text-2); margin: 10px 0 0; letter-spacing: -0.01em; }
+  .ushot { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; padding: 8px 0 18px; }
+  /* Il bagliore è della scheda intera, centrato dietro l'illustrazione: nessun bordo tagliato */
+  /* Niente filtro di sfocatura: i gradienti sfumano già da soli, e una sfocatura grande in ogni scheda rallentava
+     lo scorrimento del carosello e con lui il galleggiamento delle illustrazioni */
+  .ucard::before { content: ""; position: absolute; inset: -20px; z-index: -1; pointer-events: none; }
+  /* Colori pieni dietro le parti dell'app: il vetro ha qualcosa da sfocare */
+  .g-u1::before { background: radial-gradient(55% 34% at 30% 64%, rgba(255, 149, 0, 0.85), transparent 78%), radial-gradient(50% 34% at 74% 74%, rgba(52, 199, 89, 0.75), transparent 78%), radial-gradient(40% 26% at 70% 50%, rgba(255, 214, 10, 0.5), transparent 78%); }
+  .g-u2::before { background: radial-gradient(52% 36% at 28% 64%, rgba(130, 90, 255, 0.85), transparent 78%), radial-gradient(50% 34% at 74% 72%, rgba(50, 150, 255, 0.8), transparent 78%), radial-gradient(40% 26% at 60% 52%, rgba(255, 120, 200, 0.45), transparent 78%); }
+  .g-u3::before { background: radial-gradient(54% 34% at 70% 60%, rgba(255, 130, 70, 0.85), transparent 78%), radial-gradient(52% 36% at 28% 76%, rgba(90, 120, 255, 0.8), transparent 78%), radial-gradient(40% 26% at 40% 52%, rgba(255, 200, 80, 0.5), transparent 78%); }
+  .g-u4::before { background: radial-gradient(56% 34% at 64% 60%, rgba(60, 130, 255, 0.85), transparent 78%), radial-gradient(48% 34% at 28% 76%, rgba(175, 95, 255, 0.8), transparent 78%), radial-gradient(40% 26% at 30% 50%, rgba(90, 210, 240, 0.5), transparent 78%); }
+  .g-u5::before { background: radial-gradient(52% 36% at 38% 62%, rgba(255, 190, 40, 0.9), transparent 78%), radial-gradient(48% 34% at 68% 74%, rgba(255, 90, 60, 0.8), transparent 78%), radial-gradient(40% 26% at 70% 50%, rgba(255, 60, 140, 0.45), transparent 78%); }
+  .g-u6::before { background: radial-gradient(50% 34% at 32% 62%, rgba(255, 204, 0, 0.85), transparent 78%), radial-gradient(50% 36% at 70% 72%, rgba(255, 55, 120, 0.7), transparent 78%), radial-gradient(40% 26% at 56% 50%, rgba(255, 149, 0, 0.5), transparent 78%); }
+  @media (prefers-color-scheme: dark) { .ucard::before { opacity: 0.85; } .ucard { box-shadow: none; } }
+  /* Le parti che fluttuano piano; con "Riduci movimento" stanno ferme */
+  /* Il galleggiamento anima una variabile (--fy) che sposta l'elemento. Non si anima transform direttamente:
+     Safari affida quelle animazioni alla scheda grafica e, provato da Alessandro il 19-12-2026, le ferma mentre
+     si scorre la pagina o il carosello, poi le fa saltare. Una variabile animata la calcola la pagina a ogni
+     fotogramma e non si ferma. */
+  /* Due moti con durate diverse (su e giù in 7 secondi, un poco di lato in 11), così il percorso non si ripete
+     uguale e sembra sospeso nell'aria. Niente will-change: con un livello suo Safari torna a fermarlo mentre si
+     scorre (provato da Alessandro il 19-12-2026). */
+  @property --fy { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  @property --fx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  .fl { animation: float 7s ease-in-out infinite, drift 11s ease-in-out infinite; transform: translate(var(--fx), var(--fy)); }
+  @keyframes drift { 0%, 100% { --fx: 0px; } 50% { --fx: 3px; } }
+  /* Gli elementi rimpiccioliti con zoom galleggiano dentro un contenitore grande quanto l'illustrazione, che non ha zoom */
+  .flw { position: absolute; inset: 0; pointer-events: none; }
+  .flw > * { pointer-events: auto; }
+  @keyframes float { 0%, 100% { --fy: 0px; } 50% { --fy: -8px; } }
+  /* Pallini: area di tocco di 24 punti, il segno disegnato dentro */
+  .dots { display: flex; justify-content: center; margin-top: 4px; }
+  .dots button { height: 24px; min-width: 24px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; border-radius: 12px; }
+  .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 980px; background: rgba(0, 0, 0, 0.42);
+                         transition: width 0.28s cubic-bezier(0.3, 0.7, 0.2, 1), background 0.15s ease, transform 0.15s ease; }
+  .dots button { transition: min-width 0.28s cubic-bezier(0.3, 0.7, 0.2, 1); }
+  .dots button:hover::before { background: rgba(0, 0, 0, 0.65); transform: scale(1.25); }
+  .dots button:active::before { transform: scale(0.85); transition-duration: 0.28s, 0.15s, 0.06s; }
+  .dots button:focus-visible { outline: 2px solid var(--sys-blue); outline-offset: 1px; }
+  .dots button[aria-current="true"] { min-width: 40px; }
+  .dots button[aria-current="true"]::before { width: 28px; background: rgba(0, 0, 0, 0.8); }
+  .dots button[aria-current="true"]:hover::before { transform: scale(1.08); }
+  @media (prefers-color-scheme: dark) {
+    .dots button::before { background: rgba(255, 255, 255, 0.45); }
+    .dots button[aria-current="true"]::before { background: rgba(255, 255, 255, 0.88); }
+    .dots button:hover::before { background: rgba(255, 255, 255, 0.7); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ctrack { scroll-behavior: auto; } .fl { animation: none; } .dots button::before { transition: none; } }
+
+  /* ================= Illustrazioni: l'app com'è davvero ================= */
+  .comp { position: relative; color: var(--m-label); font-size: 13px; letter-spacing: -0.006em; zoom: var(--z, 1); }
+  .tb { height: 28px; display: flex; gap: 8px; align-items: center; padding: 0 12px; }
+  .tb i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .tb i:nth-child(2) { background: #febc2e; } .tb i:nth-child(3) { background: #28c840; }
+
+  /* Chiamate: la videochiamata, l'anteprima della videocamera e l'avviso del microfono */
+  .c-call { width: 330px; height: 300px; }
+  .callwin { position: absolute; left: 0; top: 34px; width: 300px; height: 186px; border-radius: 16px; background: #1c1c1e; box-shadow: var(--m-shadow); overflow: hidden; }
+  .callwin .tb { height: 26px; }
+  .people { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 8px; height: 152px; }
+  .people span { border-radius: 10px; background: #2c2c2e; display: grid; place-items: center; color: #7c7c80; font-size: 44px; }
+  .people span:first-child { background: #3a3a3c; }
+  /* L'anteprima della videocamera: uno specchio fluttuante 16:9 */
+  .mirror { position: absolute; right: 0; top: 0; width: 160px; height: 90px; border-radius: 14px; overflow: hidden; animation-delay: -3s;
+            display: grid; place-items: center; background: #2c2c2e; color: #8e8e93; font-size: 34px;
+            box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.18), var(--m-shadow); }
+  .mirror .close { position: absolute; left: 10px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  /* L'avviso: capsula di vetro chiaro, simbolo title3, testo headline (grassetto), 18 × 12 di margine */
+  .hud { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: flex; align-items: center; gap: 8px; padding: 12px 18px;
+         border-radius: 999px; white-space: nowrap; color: var(--m-label); }
+  .hud .sym { font-size: 18px; }
+  .hud b { font-weight: 700; }
+
+  /* Finestre: l'anteprima di vetro chiaro dove andrà la finestra e la finestra trascinata, che fluttuano */
+  .c-tile { width: 330px; height: 250px; }
+  .snap { position: absolute; left: 0; top: 0; width: 150px; height: 250px; border-radius: 16px;
+          background: rgba(255, 255, 255, 0.24); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.1); }
+  @media (prefers-color-scheme: dark) { .snap { background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.4); } }
+  .dwin { position: absolute; left: 104px; top: 44px; width: 220px; height: 176px; border-radius: 14px; background: var(--m-window); box-shadow: var(--m-shadow); overflow: hidden; }
+  .dwin .lines { padding: 8px 16px; display: flex; flex-direction: column; gap: 11px; }
+  .dwin .lines span { height: 9px; border-radius: 5px; background: var(--m-sep); width: 92%; }
+  .dwin .lines span.s { width: 58%; }
+  /* Un pezzo di scrivania con lo sfondo (per la barra dei menu) */
+  .screen { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), var(--m-shadow); }
+
+  /* Cronologia appunti: il pannello come nell'app (400 punti, righe da 56, riquadri da 32) */
+  .c-clip { --z: 0.8; }
+  .panel { width: 400px; border-radius: 18px; padding-bottom: 8px; }
+  .ptitle { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px 0 16px; }
+  .ptitle .close { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .ptitle .name { flex: 1; display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--m-sec); }
+  .ptitle .name .sym { font-size: 18px; }
+  /* Pulsanti della barra del pannello: tondi, di vetro, come i pulsanti delle barre di macOS 26 */
+  .ptitle .tool { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--m-sec); font-size: 13px;
+                  background: rgba(255, 255, 255, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06); }
+  @media (prefers-color-scheme: dark) { .ptitle .tool { background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1); } }
+  .search { margin: 0 10px 10px; height: 30px; border-radius: 15px; background: var(--m-sep); display: flex; align-items: center; gap: 6px; padding: 0 10px; color: var(--m-sec); }
+  .search .sym { font-size: 15px; }
+  .divider { display: block; height: 1px; background: var(--m-sep); margin-bottom: 4px; }
+  .item { display: flex; align-items: center; gap: 10px; min-height: 56px; margin: 2px 6px; padding: 0 10px; border-radius: 8px; }
+  .item.sel { background: var(--sys-blue); color: #fff; }
+  .tl { width: 32px; height: 32px; border-radius: 7.4px; display: grid; place-items: center; color: #fff; font-size: 19px; flex: none; }
+  .tl.gray { background: var(--sys-gray); } .tl.blue { background: var(--sys-blue); } .tl.orange { background: var(--sys-orange); }
+  .tl.swatch { background: var(--sys-indigo); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.2); }
+  .it { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 8px 0; }
+  .it b { font-weight: 400; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; }
+  .it small { font-size: 11px; color: var(--m-sec); display: flex; align-items: center; gap: 4px; margin-top: 1px; }
+  .item.sel small, .item.sel kbd { color: rgba(255, 255, 255, 0.85); }
+  .pin { color: var(--sys-orange); font-size: 12px; }
+  .item.sel .pin { color: #fff; }
+  .thumb { width: 56px; height: 56px; border-radius: 10px; flex: none; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15);
+           background: linear-gradient(160deg, #7cc6ff 0%, #3b82f6 45%, #f6b26b 46%, #e07a3b 100%); }
+  kbd { font: inherit; font-size: 12px; color: var(--m-sec); }
+
+  /* Barra dei menu e menu di Statistiche di sistema (320 punti) */
+  .c-stats { width: 340px; height: 300px; }
+  /* La barra dei menu: una striscia di vetro che fluttua, con le statistiche e le icone a destra */
+  .mbar { position: absolute; right: 0; top: 0; height: 32px; display: flex; align-items: center; gap: 13px; padding: 0 14px;
+          border-radius: 16px; font-weight: 500; color: var(--m-label); }
+  .mbar .stat { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+  .mbar .stat small { font-size: 7px; font-weight: 600; letter-spacing: 0.02em; }
+  .mbar .stat b { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .mbar .mbi { font-size: 16px; }
+  .mbar .clock { font-size: 13px; }
+  .smenu { position: absolute; top: 48px; left: 52px; width: 320px; zoom: 0.84; border-radius: 16px; padding: 4px 14px 8px; }
+  .smenu .sh { font-size: 13px; font-weight: 600; height: 30px; display: flex; align-items: center; }
+  .srow { height: 34px; display: flex; align-items: center; gap: 10px; }
+  .sc { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; background: var(--m-sep); flex: none; }
+  .sc.on { background: var(--sys-blue); color: #fff; }
+  .sl { flex: 1; }
+  .sv { color: var(--m-sec); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .smenu .sep { display: block; height: 1px; background: var(--m-sep); margin: 6px 0; }
+  .sapps { height: 30px; display: flex; align-items: center; justify-content: space-between; }
+  .sapps .sym { font-size: 12px; color: var(--m-sec); }
+
+  /* Ruota di conversione: base di vetro chiaro, spicchi di vetro con il bordo chiaro, uno acceso in arancione */
+  /* Tre ruote: quella di conversione davanti, le altre due dietro e più piccole */
+  .c-wheels { width: 340px; height: 330px; }
+  .wb { position: absolute; }
+  .w-tools { left: -6px; top: 0; zoom: 0.68; }
+  .w-actions { right: -6px; top: 18px; zoom: 0.68; }
+  .w-conv { left: 50%; top: 104px; margin-left: -114px; zoom: 1.1; }
+  .wheel { position: relative; width: 208px; height: 208px; }
+  .wheel .base { position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.12);
+                 -webkit-backdrop-filter: blur(12px) saturate(180%); backdrop-filter: blur(12px) saturate(180%);
+                 box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 0 0 0.5px rgba(255, 255, 255, 0.55), 0 10px 30px rgba(0, 0, 0, 0.12); }
+  .wheel .seg, .wheel .rim { position: absolute; inset: 0; }
+  .wheel .seg { background: rgba(255, 255, 255, 0.4); }   /* (prima ogni spicchio aveva la sua sfocatura: 19 sfocature per scheda, troppo pesanti mentre si scorre) */
+  .wheel .rim { background: linear-gradient(165deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.22) 45%, rgba(255, 255, 255, 0.55)); }
+  .wheel .seg.hot { background: rgba(255, 149, 0, 0.94); }
+  .wheel .rim.hot { background: linear-gradient(165deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.3)); }
+  @media (prefers-color-scheme: dark) {
+    .wheel .base { background: rgba(30, 30, 32, 0.2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 10px 30px rgba(0, 0, 0, 0.4); }
+    .wheel .seg { background: rgba(255, 255, 255, 0.12); }
+    .wheel .rim { background: linear-gradient(165deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0.2)); }
+    .wheel .seg.hot { background: rgba(255, 159, 10, 0.92); }
+  }
+  .seglab { position: absolute; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+            font-size: 9.5px; line-height: 1.12; font-weight: 600; color: var(--m-label); white-space: nowrap; }
+  .seglab .si { display: flex; align-items: center; justify-content: center; }
+  .seglab.hot { color: #fff; }
+
+  /* Note adesive: carta (uguale in chiaro e in scuro), blocchetto profondo 9 con 4 fogli, comandi in vetro trasparente */
+  .c-notes { width: 340px; height: 290px; --z: 0.92; }
+  .paper { width: 180px; height: 180px; padding: 16px; border-radius: 16px; font-size: 14px; line-height: 1.4; color: #1d1d1f; text-align: left; }
+  .paper.yellow { background: linear-gradient(#f9e789, #fff095); }
+  .paper.pink { background: linear-gradient(#f9c7d6, #ffd2e0); }
+  .pad { position: absolute; left: 0; top: 38px; width: 180px; }
+  .pad .paper { position: relative; z-index: 1; overflow: hidden;
+                box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.12); }
+  /* Il foglio in cima: luce lungo il bordo alto e l'angolo in basso a destra che si solleva appena */
+  .pad .paper::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+                        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(0, 0, 0, 0.04); }
+  .pad .paper::after { content: ""; position: absolute; right: 0; bottom: 0; width: 30px; height: 30px; pointer-events: none;
+                       background: radial-gradient(120% 120% at 100% 100%, rgba(0, 0, 0, 0.1), transparent 55%),
+                                   linear-gradient(135deg, transparent 52%, rgba(255, 255, 255, 0.75) 62%, rgba(255, 255, 255, 0) 78%); }
+  /* Il blocchetto: 4 fogli sotto, profondo 9 punti, ogni foglio un po' più scuro, con il suo bordo sottile */
+  .sheets i { position: absolute; left: 0; right: 0; top: 0; height: 180px; border-radius: 16px;
+              background: linear-gradient(#efdc7d, #f7e78e); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15), inset 0 -1px 0 rgba(255, 255, 255, 0.35); }
+  .sheets i:nth-child(1) { translate: 0.3px 2.25px; filter: brightness(0.96); z-index: 0; }
+  .sheets i:nth-child(2) { translate: -0.3px 4.5px; filter: brightness(0.915); z-index: -1; }
+  .sheets i:nth-child(3) { translate: 0.4px 6.75px; filter: brightness(0.87); z-index: -2; }
+  .sheets i:nth-child(4) { translate: -0.2px 9px; filter: brightness(0.825); z-index: -3; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15), 0 5px 10px rgba(0, 0, 0, 0.16); }
+  .pad { isolation: isolate; }
+  /* La barra dei comandi: pulsanti da 26 punti, simboli tutti alla stessa grandezza in punti */
+  .controls { position: absolute; top: -32px; left: 0; right: 0; display: flex; justify-content: space-between; z-index: 2; }
+  .controls .x, .controls .pill { height: 24px; border-radius: 12px; display: flex; align-items: center; color: #1d1d1f; font-size: 12px;
+            background: rgba(255, 255, 255, 0.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 2px 8px rgba(0, 0, 0, 0.12); }
+  .controls .x { width: 24px; justify-content: center; font-size: 11px; }
+  .controls .pill { padding: 0 2px; }
+  .controls .b { width: 26px; height: 24px; display: grid; place-items: center; }
+  .checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .checklist li { position: relative; display: flex; gap: 7px; align-items: flex-start; }
+  .checklist .ck { font-size: 16px; color: #a1a1a6; margin-top: 1px; position: relative; z-index: 1; }
+  .checklist li.done .ck { color: #007aff; }
+  .checklist li.done::before { content: ""; position: absolute; left: 3px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+  .checklist li.done span { color: #86868b; }
+  .torn { position: absolute; left: 156px; top: 108px; z-index: 3; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16); animation-delay: -3.5s; }
+
+  /* ================= Moduli: due righe di schede che scorrono di lato ================= */
+  .mrail { margin-top: 48px; }
+  .mrail + .mrail { margin-top: 20px; }
+  .rhead { padding: 0 var(--pad); }
+  .rhead h3 { font-size: 21px; font-weight: 700; margin: 0 0 0 4px; letter-spacing: 0.011em; }
+  /* Senza movimento (Riduci movimento, o prima dello script) la riga si scorre a mano */
+  .rtrack { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); }
+  .rtrack::-webkit-scrollbar { display: none; }
+  .rbelt { display: flex; gap: 16px; width: max-content; padding: 16px var(--pad) 24px; }
+  .rbelt > .stile { flex: 0 0 248px; scroll-snap-align: start; }
+  /* In movimento: la fascia è un livello suo e lo script la sposta; niente scorrimento a mano */
+  .mrail.moving .rtrack { overflow: hidden; }
+  .mrail.moving .rbelt { padding-left: 0; padding-right: 0; will-change: transform; }
+  .stile { position: relative; background: var(--m-box); border-radius: 22px; padding: 22px 20px 24px; }
+  .stile img { width: 78px; height: 78px; margin: -9px; display: block; }
+  .stile .badge { position: absolute; top: 20px; right: 18px; font-size: 11px; font-weight: 600; color: var(--text-2); background: var(--m-sep); padding: 3px 9px; border-radius: 980px; }
+  .stile h4 { font-size: 17px; line-height: 1.25; font-weight: 600; margin: 18px 0 4px; letter-spacing: -0.02em; }
+  .stile p { font-size: 14px; line-height: 1.43; color: var(--text-2); margin: 0; }
+  @media (prefers-color-scheme: dark) { .stile img { filter: drop-shadow(0 0 0.5px rgba(255, 255, 255, 0.35)); } }
+  .mi { width: 48px; height: 48px; margin: -6px; flex: none; }   /* riquadro di 36: l'immagine ha il margine per l'ombra */
+
+  /* ================= Rilascio continuo: le ultime novità ================= */
+  /* Niente riquadro: i colori fanno parte della sezione e sfumano nello sfondo */
+  .cd { padding-bottom: 130px; overflow: clip; }
+  .nstage { position: relative; margin: 64px auto 0; max-width: 880px; height: 430px; isolation: isolate; }
+  /* Colori pieni sotto le novità: il vetro delle schede li riprende */
+  .nstage::before { content: ""; position: absolute; inset: -60px -140px -10px; z-index: -1;   /* niente sfocatura: pesava a ogni scorrimento */
+            -webkit-mask: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+            -webkit-mask-composite: source-in; mask: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+            mask-composite: intersect;
+            background:
+              radial-gradient(38% 46% at 12% 22%, rgba(255, 45, 85, 0.7), transparent 80%),
+              radial-gradient(34% 42% at 46% 30%, rgba(255, 159, 10, 0.6), transparent 80%),
+              radial-gradient(36% 46% at 86% 24%, rgba(175, 82, 222, 0.6), transparent 80%),
+              radial-gradient(38% 48% at 22% 82%, rgba(48, 209, 160, 0.55), transparent 80%),
+              radial-gradient(40% 48% at 62% 78%, rgba(10, 132, 255, 0.6), transparent 80%),
+              radial-gradient(34% 40% at 92% 86%, rgba(94, 92, 230, 0.65), transparent 80%); }
+  @media (prefers-color-scheme: dark) {
+    .nstage::before { opacity: 0.85; }
+  }
+  .news { position: absolute; inset: 0; }
+  .ntile { position: absolute; width: 262px; border-radius: 22px; padding: 18px 20px 20px; }
+  .ntile:nth-child(1) { left: -28px; top: 38px; }
+  .ntile:nth-child(2) { left: 309px; top: 0; animation-delay: -1.2s; }
+  .ntile:nth-child(3) { right: -30px; top: 52px; animation-delay: -2.4s; }
+  .ntile:nth-child(4) { left: 36px; top: 246px; animation-delay: -3.6s; }
+  .ntile:nth-child(5) { left: 332px; top: 222px; animation-delay: -4.8s; }
+  .ntile:nth-child(6) { right: 4px; top: 266px; animation-delay: -6s; }
+  .nhead { display: flex; justify-content: space-between; align-items: flex-start; }
+  .nver { font-size: 12px; font-weight: 600; color: var(--text-2); background: var(--m-sep); padding: 3px 9px; border-radius: 980px; }
+  .ntile h4 { font-size: 16px; line-height: 1.25; font-weight: 600; margin: 14px 0 4px; letter-spacing: -0.02em; }
+  .ntile p { font-size: 13.5px; line-height: 1.42; color: var(--text-2); margin: 0; }
+  @media (max-width: 900px) {
+    .nstage { height: auto; }
+    .news { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .ntile { position: relative; width: auto; left: auto !important; right: auto !important; top: auto !important; }
+  }
+
+  /* ================= Riquadri (aggiornamenti e privacy) ================= */
+  .fcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; text-align: left; }
+  .fcard { background: var(--card); border-radius: 22px; padding: 28px 26px 30px; }
+  section:not(.alt) .fcard { background: var(--bg-alt); }
+  .fsym { display: block; height: 30px; width: 42px; margin-bottom: 18px; }
+  .fsym .sym { width: 100%; height: 100%; -webkit-mask-position: left center; mask-position: left center; }
+  .fsym.blue { color: var(--sys-blue); } .fsym.pink { color: var(--sys-pink); }
+  .fcard h3 { font-size: 19px; line-height: 1.25; font-weight: 700; margin: 0 0 8px; letter-spacing: 0.012em; }
+  .fcard p { font-size: 15px; line-height: 1.47; color: var(--text-2); margin: 0; letter-spacing: -0.01em; }
+  .fcard p.more { margin-top: 10px; }
+  .privacy .wrap { text-align: center; }
+  .bigtile { display: inline-grid; place-items: center; color: #fff; }
+  .bigtile.blue { width: 72px; height: 72px; border-radius: 17px; font-size: 59px; margin: 0 0 22px; background: linear-gradient(#3b9bff, #007aff); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.22); }
+  .bigtile.blue .sym { width: 0.82em; height: 0.82em; }
+
+  /* ================= Fine e footer ================= */
+  /* Chiusura: le icone di tutti i moduli che fluttuano insieme, poi il prezzo e il pulsante */
+  .end { text-align: center; }
+  .cloud { position: relative; width: 760px; max-width: 100%; height: 280px; margin: 0 auto 36px; }
+  .cloud .ci { position: absolute; translate: -50% -50%; rotate: var(--r); }
+  /* Il galleggiamento sta sull'immagine (posizione e rotazione sono del contenitore), con la stessa variabile di .fl */
+  .cloud .ci img { display: block; width: 100%; height: 100%; animation: floatc 7s ease-in-out infinite, drift 11s ease-in-out infinite; transform: translate(var(--fx), var(--fy)); }
+  @keyframes floatc { 0%, 100% { --fy: 0px; } 50% { --fy: -9px; } }
+  @media (prefers-reduced-motion: reduce) { .cloud .ci img { animation: none; } }
+  .end { overflow: clip; }
+  @media (max-width: 760px) { .cloud { width: 760px; max-width: none; left: 50%; translate: -50% 0; zoom: 0.6; height: 280px; margin-bottom: 24px; } }
+  footer { border-top: 1px solid var(--line); padding: 18px 0 36px; font-size: 12px; color: var(--text-2); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+  footer a { color: var(--text-2); }
+  footer .lang { margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--line); white-space: nowrap; }
+
+  /* ================= Larghezze ================= */
+  @media (max-width: 760px) {
+    .fcards { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .hero { padding-top: 56px; padding-bottom: 64px; }
+    .hero img.icon { width: 100px; height: 100px; }
+  }
+  @media (max-width: 560px) { .news { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    .ucard { flex-basis: calc(100vw - 40px); height: 560px; }
+    .ucopy p { font-size: 14px; }
+    .ucopy { padding: 26px 20px 0; }
+    .ucard h3 { font-size: 25px; }
+    .c-call, .c-tile, .c-notes { --z: 0.86; }
+    .c-clip { --z: 0.7; }
+    .c-wheels { --z: 0.9; }
+    .mbar .clock { display: none; }
+  }
+
+  /* Colori e file: la lente di macOS, l'avviso "copiato" e il pannello della Mensola */
+  .c-shelf { width: 330px; height: 262px; }
+  .loupe { position: absolute; left: 14px; top: 2px; width: 104px; height: 104px; border-radius: 50%; overflow: hidden; animation-delay: -2s;
+           box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 0 0 3.5px rgba(0, 0, 0, 0.18), 0 10px 26px rgba(0, 0, 0, 0.22);
+           background:
+             repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 8px),
+             repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 8px),
+             linear-gradient(135deg, #6fa6ff 0 30%, #3a7bf5 30% 62%, #2a5fd0 62% 100%); }
+  .loupe .dot { position: absolute; left: 48px; top: 48px; width: 9px; height: 9px; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px rgba(0, 0, 0, 0.5); }
+  .cphud { left: auto; right: 4px; top: 26px; bottom: auto; translate: none; animation-delay: -4s; }
+  .cphud .swatch { width: 20px; height: 20px; border-radius: 50%; background: #3a7bf5; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); flex: none; }
+  .spanel { position: absolute; left: 50%; bottom: 0; width: 400px; margin-left: -200px; zoom: 0.8; border-radius: 18px; padding-bottom: 8px; }
+  .c-shelf .ptitle { gap: 8px; }
+  .sgrid { display: grid; grid-template-columns: repeat(4, 96px); justify-content: center; padding: 0 8px; }
+  .stile2 { height: 108px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding-top: 6px; }
+  .th { width: 64px; height: 64px; border-radius: 6px; display: block; flex: none; }
+  .th.img { width: 64px; height: 48px; margin-top: 8px; background: linear-gradient(135deg, #ffcf5c, #ff7a59); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15); }
+  .th.pdf { width: 50px; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.12);
+            background-image: linear-gradient(#e14b3b, #e14b3b), repeating-linear-gradient(#d1d1d6 0 2px, transparent 2px 7px);
+            background-size: 30px 6px, 34px 34px; background-position: 10px 10px, 8px 22px; background-repeat: no-repeat; }
+  .th.photo { width: 64px; height: 48px; margin-top: 8px; background: linear-gradient(170deg, #7cc6ff 0 46%, #f4d08f 46% 100%); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15); }
+  .th.txt { width: 50px; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.12);
+            background-image: repeating-linear-gradient(#b8b8bd 0 2px, transparent 2px 7px); background-size: 34px 40px; background-position: 8px 12px; background-repeat: no-repeat; }
+  .stile2 .nm { font-size: 12px; line-height: 1.25; text-align: center; max-width: 92px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .g-u7::before { background: radial-gradient(52% 34% at 30% 58%, rgba(58, 123, 245, 0.85), transparent 78%), radial-gradient(50% 36% at 72% 74%, rgba(255, 204, 0, 0.7), transparent 78%), radial-gradient(40% 26% at 70% 44%, rgba(90, 200, 250, 0.55), transparent 78%); }
+  @media (max-width: 480px) { .c-shelf { --z: 0.88; } }
+  /* Ruote da 7 o 8 spicchi: simbolo da 13 punti, nome da 9,5 (come nell'app) */
+
+  /* ================= Telefono: meno scorrimento verticale ================= */
+  @media (max-width: 600px) {
+    /* Moduli: si scorrono con il dito, niente frecce; la scheda dopo si intravede */
+    .mrail { margin-top: 36px; }
+    .rbelt { gap: 12px; padding-top: 14px; }
+
+    /* Novità e privacy: strisce da scorrere di lato, con la scheda dopo che si intravede */
+    .news, .fcards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+              margin: -16px -22px -38px; padding: 20px 22px 52px; scroll-padding-inline: 22px; scrollbar-width: none; }
+    /* (la striscia taglia ciò che esce dai suoi bordi: il margine interno in basso lascia spazio all'ombra delle schede) */
+    .news::-webkit-scrollbar, .fcards::-webkit-scrollbar { display: none; }
+    .news > *, .fcards > * { flex: 0 0 auto; scroll-snap-align: start; }
+    .nstage { margin-top: 40px; }
+    .cd { padding-bottom: 72px; }
+    /* Dentro una striscia che scorre il vetro sfocato vede solo la striscia e disegna una fascia netta:
+       qui le schede sono solo semitrasparenti, ferme e allineate */
+    .ntile { width: 72%; animation: none; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255, 255, 255, 0.62); }
+    @media (prefers-color-scheme: dark) { .ntile { background: rgba(44, 44, 48, 0.62); } }
+    .fcards { margin-top: 36px; text-align: left; }
+    .fcard { width: 78%; padding: 22px 20px 24px; border-radius: 20px; }
+    .fsym { margin-bottom: 14px; }
+    .fcard h3 { font-size: 17px; }
+    .fcard p { font-size: 14px; }
+
+    /* Hero: i tre chip più leggeri */
+    .hchips { gap: 6px; }
+    .hchips li { font-size: 13px; padding: 5px 11px; }
+  }
+
+  /* ================= Pagina Privacy ================= */
+  .doc { max-width: 760px; padding-top: 48px; padding-bottom: 88px; }
+  .dhome { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 17px; letter-spacing: -0.02em; }
+  .dhome img { width: 40px; height: 40px; margin: -4px; }
+  .doc h1 { margin: 40px 0 12px; }
+  .doc > .lead { margin: 0 0 40px; text-align: left; }
+  .doc section { border-top: 1px solid var(--line); padding: 26px 0 8px; text-align: left; }
+  .doc h2 { font-size: 21px; line-height: 1.2; font-weight: 700; margin: 0 0 12px; letter-spacing: 0.01em; text-align: left; }
+  .doc section p { font-size: 17px; line-height: 1.5; color: var(--text-2); margin: 0 0 14px; letter-spacing: -0.015em; }
+  .doc section p b { color: var(--text); font-weight: 600; }
+  .dnote { border-top: 1px solid var(--line); padding-top: 26px; margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+
+</style>
+</head>
+<body>
+<main class="doc wrap">
+  <a class="dhome" href="../"><img src="../assets/icon.png?v=ed3e51a9" alt="" width="40" height="40">Levetta</a>
+  <h1 class="display">Privacy.</h1>
+  <p class="lead">Levetta doesn’t collect, send, or share any information about you or your Mac.</p>
+    <section><h2>No accounts, no analytics</h2><p>Levetta has no sign-in, doesn’t measure how you use it, and doesn’t use any third-party service.</p></section>
+    <section><h2>Your data stays on your Mac</h2><p>Your sticky notes, what Clipboard History keeps, and your settings are stored only on this Mac. Nothing is synced.</p></section>
+    <section><h2>Clipboard History</h2><p>It keeps the text and images you copy, and only the location of the files you copy, on this Mac. Items that apps mark as private or temporary, like passwords from a password manager, are skipped.</p></section>
+    <section><h2>Screen, camera, and microphone</h2><p><b>Menu Bar Management</b> captures only the menu bar, to show the icons of other apps, and keeps those pictures on this Mac. macOS briefly shows its recording indicator each time.</p><p><b>Text Capture</b> reads the text and QR codes in the area you select, right on your Mac, and copies the result. Nothing is sent.</p><p><b>Camera Preview</b> shows the camera only in its own window. It doesn’t record and doesn’t use the microphone.</p><p><b>Microphone Management</b> never listens to or records audio: it only turns your microphones on and off.</p><p><b>File Wheels</b> converts, compresses, and zips files on your Mac. Share and AirDrop go through macOS.</p><p><b>Drag Shelf</b> keeps the location of the files and links you set down, on this Mac.</p></section>
+    <section><h2>Permissions</h2><p>Each module asks only for the macOS permissions it needs, and you choose whether to allow them. You can change them anytime in System Settings › Privacy &amp; Security.</p></section>
+    <section><h2>Updates</h2><p>Levetta goes online only to check for updates, once a day: it reads the list of versions from levetta.app and, when you choose to install one, downloads it from GitHub. It sends nothing about you, only what every web request carries: your IP address and the app’s name and version. You can turn off automatic checks in Levetta’s settings, under About.</p></section>
+    <section><h2>Feedback and donations</h2><p><b>Suggest a Feature</b> and <b>Report a Problem</b> open your email app with a message to hello@levetta.app. Nothing leaves your Mac until you press Send.</p><p>A problem report attaches a diagnostic file: the versions of the app and macOS, your Mac model, the modules and their settings, and the app’s log from the last hour. It never includes what you copy, your notes, or file names, and you can open it in the Finder to read it first.</p><p><b>Donate</b> opens the donation page in your browser, where that service’s privacy policy applies.</p></section>
+  <p class="dnote">Questions? Write to <a href="mailto:hello@levetta.app">hello@levetta.app</a>.<br>Updated December 2026.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Alessandro Manzo. All rights reserved.</span>
+    <span>
+      <a href="./">Privacy</a> ·
+      <a href="https://github.com/AlexanderBeef/smart-center-releases/releases">All versions</a> ·
+      <a href="mailto:hello@levetta.app">Contact</a> ·
+      <a href="https://buymeacoffee.com/alexanderbeef">Donate</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="page">English</span> · <a href="../it/privacy/" data-lang="it" lang="it" hreflang="it">Italiano</a></span>
+    </span>
+  </div>
+</footer>
+<script>
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-lang]');
+    if (a) { try { localStorage.setItem('sc-lang', a.getAttribute('data-lang')); } catch (_) {} }
+  });
+</script>
+</body>
+</html>
