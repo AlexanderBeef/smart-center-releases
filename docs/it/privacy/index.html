@@ -10,6 +10,8 @@
 <link rel="alternate" hreflang="en" href="https://levetta.app/privacy/">
 <link rel="alternate" hreflang="it" href="https://levetta.app/it/privacy/">
 <link rel="alternate" hreflang="x-default" href="https://levetta.app/privacy/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png?v=0aed4e2a">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png?v=98d4f744">
 <style>
@@ -467,33 +469,61 @@
     .hchips li { font-size: 13px; padding: 5px 11px; }
   }
 
-  /* ================= Pagina Privacy ================= */
-  .doc { max-width: 760px; padding-top: 48px; padding-bottom: 88px; }
+  /* ================= Pagina Privacy: come la sezione privacy del sito, in grande ================= */
+  .pnav { padding-top: 22px; }
   .dhome { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 17px; letter-spacing: -0.02em; }
   .dhome img { width: 40px; height: 40px; margin: -4px; }
-  .doc h1 { margin: 40px 0 12px; }
-  .doc > .lead { margin: 0 0 40px; text-align: left; }
-  .doc section { border-top: 1px solid var(--line); padding: 26px 0 8px; text-align: left; }
-  .doc h2 { font-size: 21px; line-height: 1.2; font-weight: 700; margin: 0 0 12px; letter-spacing: 0.01em; text-align: left; }
-  .doc section p { font-size: 17px; line-height: 1.5; color: var(--text-2); margin: 0 0 14px; letter-spacing: -0.015em; }
-  .doc section p b { color: var(--text); font-weight: 600; }
-  .dnote { border-top: 1px solid var(--line); padding-top: 26px; margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+  .phero { text-align: center; padding-top: 56px; padding-bottom: 72px; }
+  .phero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.06; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
+  .pbody { padding-top: 64px; }
+  .pcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pcard { background: var(--card); border-radius: 22px; padding: 28px 28px 30px; }
+  .pcard.wide { grid-column: 1 / -1; }
+  .pcard h3 { font-size: 21px; line-height: 1.25; font-weight: 700; margin: 0 0 10px; letter-spacing: 0.011em; }
+  .pcard p { font-size: 16px; line-height: 1.5; color: var(--text-2); margin: 0 0 10px; letter-spacing: -0.012em; }
+  .pcard p:last-child { margin-bottom: 0; }
+  .pcard p b { color: var(--text); font-weight: 600; }
+  .prows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .prow { display: flex; gap: 14px; align-items: flex-start; background: var(--bg-alt); border-radius: 16px; padding: 16px; }
+  .prow .mi { margin-top: -4px; }
+  .prow h4 { font-size: 16px; line-height: 1.3; font-weight: 600; margin: 0 0 3px; letter-spacing: -0.015em; }
+  .prow p { font-size: 14px; line-height: 1.43; margin: 0; }
+  .pnote { text-align: center; margin: 44px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+  @media (max-width: 760px) { .pcards, .prows { grid-template-columns: 1fr; } .phero { padding-top: 40px; padding-bottom: 56px; } .pcard { padding: 24px 22px 26px; } }
 
 </style>
 </head>
 <body>
-<main class="doc wrap">
-  <a class="dhome" href="../../it/"><img src="../../assets/icon.png?v=ed3e51a9" alt="" width="40" height="40">Levetta</a>
-  <h1 class="display">Privacy.</h1>
+<nav class="pnav wrap"><a class="dhome" href="../../it/"><img src="../../assets/icon.png?v=ed3e51a9" alt="" width="40" height="40">Levetta</a></nav>
+<header class="phero wrap">
+  <span class="bigtile blue"><i class="sym" style="--s:url(../../assets/ui/hand.raised.fill.png)" aria-hidden="true"></i></span>
+  <h1 class="display">Privacy fin dall’inizio.</h1>
   <p class="lead">Levetta non raccoglie, invia né condivide alcuna informazione su di te o sul tuo Mac.</p>
-    <section><h2>Niente account, niente statistiche</h2><p>Levetta non ha accesso, non misura come la usi e non usa servizi di terzi.</p></section>
-    <section><h2>I tuoi dati restano sul Mac</h2><p>Le note adesive, ciò che conserva la Cronologia appunti e le impostazioni sono salvati solo su questo Mac. Niente viene sincronizzato.</p></section>
-    <section><h2>Cronologia appunti</h2><p>Conserva il testo e le immagini che copi, e dei file copiati solo la posizione, su questo Mac. Salta gli elementi che le app segnano come riservati o temporanei, come le password di un gestore di password.</p></section>
-    <section><h2>Schermo, fotocamera e microfono</h2><p><b>Gestione barra dei menu</b> riprende solo la barra dei menu, per mostrare le icone delle altre app, e tiene quelle immagini su questo Mac. Ogni volta macOS mostra per un attimo l’indicatore di registrazione.</p><p><b>Cattura testo</b> legge il testo e i codici QR nella zona che scegli, direttamente sul Mac, e copia il risultato. Niente viene inviato.</p><p><b>Anteprima videocamera</b> mostra la fotocamera solo nella sua finestra. Non registra e non usa il microfono.</p><p><b>Gestione microfono</b> non ascolta e non registra l’audio: accende e spegne soltanto i microfoni.</p><p><b>Ruote dei file</b> converte, comprime e crea gli archivi ZIP sul Mac. Condividi e AirDrop passano da macOS.</p><p><b>Mensola</b> tiene la posizione dei file e i link che ci appoggi, su questo Mac.</p></section>
-    <section><h2>Permessi</h2><p>Ogni modulo chiede solo i permessi di macOS che gli servono, e scegli tu se concederli. Puoi cambiarli in qualsiasi momento in Impostazioni di Sistema › Privacy e sicurezza.</p></section>
-    <section><h2>Aggiornamenti</h2><p>Levetta va su internet solo per cercare gli aggiornamenti, una volta al giorno: legge l’elenco delle versioni da levetta.app e, quando scegli di installarne una, la scarica da GitHub. Non invia nulla su di te, solo ciò che accompagna ogni richiesta web: l’indirizzo IP e il nome e la versione dell’app. Puoi disattivare la ricerca automatica nelle impostazioni di Levetta, in Informazioni.</p></section>
-    <section><h2>Feedback e donazioni</h2><p><b>Suggerisci una funzionalità</b> e <b>Segnala un problema</b> aprono l’app di posta con un messaggio a hello@levetta.app. Niente lascia il Mac finché non premi Invia.</p><p>Una segnalazione allega un file di diagnosi: le versioni dell’app e di macOS, il modello del Mac, i moduli e le loro impostazioni, e il registro dell’app dell’ultima ora. Non contiene mai ciò che copi, le tue note o i nomi dei file, e puoi aprirlo nel Finder per leggerlo prima.</p><p><b>Dona</b> apre la pagina delle donazioni nel browser, dove vale la privacy di quel servizio.</p></section>
-  <p class="dnote">Domande? Scrivi a <a href="mailto:hello@levetta.app">hello@levetta.app</a>.<br>Aggiornata a dicembre 2026.</p>
+</header>
+<main>
+<section class="alt pbody">
+  <div class="wrap">
+    <div class="pcards">
+      <div class="pcard"><span class="fsym blue"><i class="sym" style="--s:url(../../assets/ui/person.fill.png)" aria-hidden="true"></i></span><h3>Niente account, niente statistiche</h3><p>Levetta non ha accesso, non misura come la usi e non usa servizi di terzi.</p></div>
+      <div class="pcard"><span class="fsym blue"><i class="sym wide" style="--s:url(../../assets/ui/laptopcomputer.png)" aria-hidden="true"></i></span><h3>I tuoi dati restano sul Mac</h3><p>Le note adesive, ciò che conserva la Cronologia appunti e le impostazioni sono salvati solo su questo Mac. Niente viene sincronizzato.</p></div>
+      <div class="pcard"><span class="fsym blue"><i class="sym" style="--s:url(../../assets/ui/doc.on.clipboard.png)" aria-hidden="true"></i></span><h3>Cronologia appunti</h3><p>Conserva il testo e le immagini che copi, e dei file copiati solo la posizione, su questo Mac. Salta gli elementi che le app segnano come riservati o temporanei, come le password di un gestore di password.</p></div>
+      <div class="pcard"><span class="fsym blue"><i class="sym" style="--s:url(../../assets/ui/lock.fill.png)" aria-hidden="true"></i></span><h3>Scegli tu i permessi</h3><p>Ogni modulo chiede solo i permessi di macOS che gli servono, e scegli tu se concederli. Puoi cambiarli in qualsiasi momento in Impostazioni di Sistema › Privacy e sicurezza.</p></div>
+      <div class="pcard wide"><span class="fsym blue"><i class="sym" style="--s:url(../../assets/ui/eye.slash.png)" aria-hidden="true"></i></span><h3>Schermo, fotocamera e microfono</h3>
+        <div class="prows">
+          <div class="prow"><img class="mi" src="../../assets/modules/compact-menu-bar@s.png?v=b0cf8635" alt="" width="48" height="48" loading="lazy" decoding="async"><div><h4>Gestione barra dei menu</h4><p>Riprende solo la barra dei menu, per mostrare le icone delle altre app, e tiene quelle immagini su questo Mac. Ogni volta macOS mostra per un attimo l’indicatore di registrazione.</p></div></div>
+          <div class="prow"><img class="mi" src="../../assets/modules/text-capture@s.png?v=cc7742f6" alt="" width="48" height="48" loading="lazy" decoding="async"><div><h4>Cattura testo</h4><p>Legge il testo e i codici QR nella zona che scegli, direttamente sul Mac, e copia il risultato. Niente viene inviato.</p></div></div>
+          <div class="prow"><img class="mi" src="../../assets/modules/camera-preview@s.png?v=b9e195f1" alt="" width="48" height="48" loading="lazy" decoding="async"><div><h4>Anteprima videocamera</h4><p>Mostra la fotocamera solo nella sua finestra. Non registra e non usa il microfono.</p></div></div>
+          <div class="prow"><img class="mi" src="../../assets/modules/microphone-mute@s.png?v=8cba0ff2" alt="" width="48" height="48" loading="lazy" decoding="async"><div><h4>Gestione microfono</h4><p>Non ascolta e non registra l’audio: accende e spegne soltanto i microfoni.</p></div></div>
+          <div class="prow"><img class="mi" src="../../assets/modules/file-converter@s.png?v=2f61dfba" alt="" width="48" height="48" loading="lazy" decoding="async"><div><h4>Ruote dei file</h4><p>Converte, comprime e crea gli archivi ZIP sul Mac. Condividi e AirDrop passano da macOS.</p></div></div>
+          <div class="prow"><img class="mi" src="../../assets/modules/shelf@s.png?v=8c1da2a0" alt="" width="48" height="48" loading="lazy" decoding="async"><div><h4>Mensola</h4><p>Tiene la posizione dei file e i link che ci appoggi, su questo Mac.</p></div></div>
+        </div>
+      </div>
+      <div class="pcard"><span class="fsym blue"><i class="sym" style="--s:url(../../assets/ui/sparkle.png)" aria-hidden="true"></i></span><h3>Aggiornamenti</h3><p>Levetta va su internet solo per cercare gli aggiornamenti, una volta al giorno: legge l’elenco delle versioni da levetta.app e, quando scegli di installarne una, la scarica da GitHub.</p><p>Non invia nulla su di te, solo ciò che accompagna ogni richiesta web: l’indirizzo IP e il nome e la versione dell’app. Puoi disattivare la ricerca automatica nelle impostazioni di Levetta, in Informazioni.</p></div>
+      <div class="pcard"><span class="fsym blue"><i class="sym" style="--s:url(../../assets/ui/gift.fill.png)" aria-hidden="true"></i></span><h3>Feedback e donazioni</h3><p><b>Suggerisci una funzionalità</b> e <b>Segnala un problema</b> aprono l’app di posta con un messaggio a hello@levetta.app. Niente lascia il Mac finché non premi Invia.</p><p>Una segnalazione allega un file di diagnosi: le versioni dell’app e di macOS, il modello del Mac, i moduli e le loro impostazioni, e il registro dell’app dell’ultima ora. Non contiene mai ciò che copi, le tue note o i nomi dei file, e puoi aprirlo nel Finder per leggerlo prima.</p><p><b>Dona</b> apre la pagina delle donazioni nel browser, dove vale la privacy di quel servizio.</p></div>
+    </div>
+    <p class="pnote">Domande? Scrivi a <a href="mailto:hello@levetta.app">hello@levetta.app</a>.<br>Aggiornata a dicembre 2026.</p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
