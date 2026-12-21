@@ -210,12 +210,19 @@
   /* Pallini: area di tocco di 24 punti, il segno disegnato dentro */
   .dots { display: flex; justify-content: center; margin-top: 4px; }
   .dots button { height: 24px; min-width: 24px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; border-radius: 12px; }
-  .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 980px; background: rgba(0, 0, 0, 0.42); transition: width 0.35s ease, background 0.35s ease; }
+  .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 980px; background: rgba(0, 0, 0, 0.42);
+                         transition: width 0.28s cubic-bezier(0.3, 0.7, 0.2, 1), background 0.15s ease, transform 0.15s ease; }
+  .dots button { transition: min-width 0.28s cubic-bezier(0.3, 0.7, 0.2, 1); }
+  .dots button:hover::before { background: rgba(0, 0, 0, 0.65); transform: scale(1.25); }
+  .dots button:active::before { transform: scale(0.85); transition-duration: 0.28s, 0.15s, 0.06s; }
+  .dots button:focus-visible { outline: 2px solid var(--sys-blue); outline-offset: 1px; }
   .dots button[aria-current="true"] { min-width: 40px; }
   .dots button[aria-current="true"]::before { width: 28px; background: rgba(0, 0, 0, 0.8); }
+  .dots button[aria-current="true"]:hover::before { transform: scale(1.08); }
   @media (prefers-color-scheme: dark) {
     .dots button::before { background: rgba(255, 255, 255, 0.45); }
     .dots button[aria-current="true"]::before { background: rgba(255, 255, 255, 0.88); }
+    .dots button:hover::before { background: rgba(255, 255, 255, 0.7); }
   }
   @media (prefers-reduced-motion: reduce) { .ctrack { scroll-behavior: auto; } .fl { animation: none; } .dots button::before { transition: none; } }
 
@@ -374,18 +381,16 @@
   /* ================= Moduli: due righe di schede che scorrono di lato ================= */
   .mrail { margin-top: 48px; }
   .mrail + .mrail { margin-top: 20px; }
-  .rhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 var(--pad); }
+  .rhead { padding: 0 var(--pad); }
   .rhead h3 { font-size: 21px; font-weight: 700; margin: 0 0 0 4px; letter-spacing: 0.011em; }
-  .rbtns { display: flex; gap: 10px; }
-  .rbtns button { width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer;
-                  background: var(--m-box); color: var(--text); font-size: 15px; transition: opacity 0.2s ease, background 0.2s ease; }
-  .rbtns button:hover:not(:disabled) { background: var(--m-sep); }
-  .rbtns button:disabled { opacity: 0.35; cursor: default; }
-  .rprev .sym { transform: scaleX(-1); }
-  .rtrack { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
-            padding: 16px var(--pad) 24px; scroll-padding-inline: var(--pad); scrollbar-width: none; outline-offset: -4px; }
+  /* Senza movimento (Riduci movimento, o prima dello script) la riga si scorre a mano */
+  .rtrack { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); }
   .rtrack::-webkit-scrollbar { display: none; }
-  .rtrack > .stile { flex: 0 0 236px; scroll-snap-align: start; }
+  .rbelt { display: flex; gap: 16px; width: max-content; padding: 16px var(--pad) 24px; }
+  .rbelt > .stile { flex: 0 0 248px; scroll-snap-align: start; }
+  /* In movimento: la fascia è un livello suo e lo script la sposta; niente scorrimento a mano */
+  .mrail.moving .rtrack { overflow: hidden; }
+  .mrail.moving .rbelt { padding-left: 0; padding-right: 0; will-change: transform; }
   .stile { position: relative; background: var(--m-box); border-radius: 22px; padding: 22px 20px 24px; }
   .stile img { width: 78px; height: 78px; margin: -9px; display: block; }
   .stile .badge { position: absolute; top: 20px; right: 18px; font-size: 11px; font-weight: 600; color: var(--text-2); background: var(--m-sep); padding: 3px 9px; border-radius: 980px; }
@@ -513,9 +518,7 @@
   @media (max-width: 600px) {
     /* Moduli: si scorrono con il dito, niente frecce; la scheda dopo si intravede */
     .mrail { margin-top: 36px; }
-    .rbtns { display: none; }
-    .rtrack { gap: 12px; padding-top: 14px; }
-    .rtrack > .stile { flex-basis: 64%; }
+    .rbelt { gap: 12px; padding-top: 14px; }
 
     /* Novità e privacy: strisce da scorrere di lato, con la scheda dopo che si intravede */
     .news, .fcards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
@@ -611,9 +614,9 @@
     <h2 class="display">Tutto ciò che ti serve.<br>Niente di più.</h2>
     <p class="lead">Ogni modulo fa una cosa sola, e la fa bene.</p>
   </div>
-  <div class="mrail" data-rail>
-    <div class="rhead"><h3>Sistema</h3><span class="rbtns"><button type="button" class="rprev" aria-label="Precedenti" disabled><i class="sym" style="--s:url(../assets/ui/chevron.right.png)" aria-hidden="true"></i></button><button type="button" class="rnext" aria-label="Successivi"><i class="sym" style="--s:url(../assets/ui/chevron.right.png)" aria-hidden="true"></i></button></span></div>
-    <div class="rtrack" tabindex="0" role="group" aria-label="Sistema">
+  <div class="mrail" data-rail data-dir="-1">
+    <div class="rhead"><h3>Sistema</h3></div>
+    <div class="rtrack" role="group" aria-label="Sistema"><div class="rbelt">
       <div class="stile"><img src="../assets/modules/radius-corner@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Angoli arrotondati</h4><p>Lo schermo prende gli stessi angoli morbidi delle finestre.</p></div>
       <div class="stile"><img src="../assets/modules/window-layout@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Affiancamento finestre</h4><p>Trascina una finestra verso un bordo o un angolo e si sistema da sola.</p></div>
       <div class="stile"><img src="../assets/modules/quit-on-close@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Esci alla chiusura</h4><p>Chiudi l’ultima finestra e l’app esce. Niente più app aperte per niente.</p></div>
@@ -621,16 +624,16 @@
       <div class="stile"><img src="../assets/modules/window-maximize@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Riempi schermo al clic</h4><p>Il pulsante verde allarga la finestra fino ai bordi, senza passare a tutto schermo.</p></div>
       <div class="stile"><img src="../assets/modules/compact-menu-bar@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Gestione barra dei menu</h4><p>Nascondi le icone delle app che non usi e tieni in ordine la barra dei menu.</p></div>
       <div class="stile"><img src="../assets/modules/system-stats@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Statistiche di sistema</h4><p>CPU, GPU, memoria, disco e rete, sempre sotto controllo nella barra dei menu.</p></div>
-      <div class="stile"><img src="../assets/modules/file-converter@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Ruote dei file</h4><p>Mentre trascini dei file, premi un tasto per convertire immagini, PDF, audio e video, o per comprimerli e condividerli.</p></div>
+      <div class="stile"><img src="../assets/modules/file-converter@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Ruote dei file</h4><p>Mentre trascini dei file, premi un tasto per convertirli, comprimerli o condividerli.</p></div>
       <div class="stile"><img src="../assets/modules/scroll-direction@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Direzione di scorrimento</h4><p>Scorri con il mouse in un verso e con il trackpad nell’altro.</p></div>
       <div class="stile"><img src="../assets/modules/display-control@64.png" alt="" width="78" height="78" loading="lazy" decoding="async"><span class="badge">In arrivo</span><h4>Controllo monitor</h4><p>Luminosità, contrasto e volume dei monitor esterni, con i tasti del Mac.</p></div>
       <div class="stile"><img src="../assets/modules/window-switcher@64.png" alt="" width="78" height="78" loading="lazy" decoding="async"><span class="badge">In arrivo</span><h4>Selettore finestre</h4><p>Passa da una finestra all’altra, non solo da un’app all’altra.</p></div>
       <div class="stile"><img src="../assets/modules/dock-preview@64.png" alt="" width="78" height="78" loading="lazy" decoding="async"><span class="badge">In arrivo</span><h4>Anteprima Dock</h4><p>Passa il puntatore su un’icona nel Dock e vedi le finestre dell’app.</p></div>
-    </div>
+    </div></div>
   </div>
-  <div class="mrail" data-rail>
-    <div class="rhead"><h3>Strumenti</h3><span class="rbtns"><button type="button" class="rprev" aria-label="Precedenti" disabled><i class="sym" style="--s:url(../assets/ui/chevron.right.png)" aria-hidden="true"></i></button><button type="button" class="rnext" aria-label="Successivi"><i class="sym" style="--s:url(../assets/ui/chevron.right.png)" aria-hidden="true"></i></button></span></div>
-    <div class="rtrack" tabindex="0" role="group" aria-label="Strumenti">
+  <div class="mrail" data-rail data-dir="1">
+    <div class="rhead"><h3>Strumenti</h3></div>
+    <div class="rtrack" role="group" aria-label="Strumenti"><div class="rbelt">
       <div class="stile"><img src="../assets/modules/color-picker@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Selettore colore</h4><p>Un clic su qualsiasi pixel e il codice del colore è già copiato.</p></div>
       <div class="stile"><img src="../assets/modules/keyboard-cleaning@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Pulizia tastiera</h4><p>Blocca i tasti e pulisci la tastiera senza scrivere per sbaglio.</p></div>
       <div class="stile"><img src="../assets/modules/keep-awake@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Mantieni attivo</h4><p>Il Mac resta attivo quando vuoi, a orari stabiliti o mentre usi un’app.</p></div>
@@ -641,7 +644,7 @@
       <div class="stile"><img src="../assets/modules/clipboard-history@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Cronologia appunti</h4><p>Tutto ciò che copi, pronto da incollare di nuovo. Le password restano fuori.</p></div>
       <div class="stile"><img src="../assets/modules/shelf@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Mensola</h4><p>Un posto dove appoggiare file e immagini mentre li trascini.</p></div>
       <div class="stile"><img src="../assets/modules/dynamic-island@64.png" alt="" width="78" height="78" loading="lazy" decoding="async"><span class="badge">In arrivo</span><h4>Dynamic Notch</h4><p>Musica, timer e altro, nello spazio intorno al notch.</p></div>
-    </div>
+    </div></div>
   </div>
   
 </section>
@@ -733,15 +736,22 @@
     function start() { if (!stopped && !timer && !motion.matches) timer = setInterval(next, 7000); }
     function stop() { clearInterval(timer); timer = null; }
     function stopForGood() { stopped = true; stop(); }
+    // Il pallino segue lo scorrimento mentre avviene (con il trackpad, il dito o la tastiera), non solo alla fine.
+    // Quando il carosello si muove da solo o per un pallino, il pallino giusto è già acceso: niente passaggi intermedi.
+    function nearest() {
+      var x = track.scrollLeft, best = 0;
+      if (x >= maxLeft() - 4) return cards.length - 1;
+      cards.forEach(function (c, i) { if (Math.abs(offset(i) - x) < Math.abs(offset(best) - x)) best = i; });
+      return best;
+    }
+    var ticking = false;
     track.addEventListener('scroll', function () {
+      if (!programmatic && !ticking) {
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; if (!programmatic) { index = nearest(); mark(index); } });
+      }
       clearTimeout(settle);
-      settle = setTimeout(function () {
-        if (programmatic) { programmatic = false; return; }
-        var x = track.scrollLeft, best = 0;
-        if (x >= maxLeft() - 4) best = cards.length - 1;
-        else cards.forEach(function (c, i) { if (Math.abs(offset(i) - x) < Math.abs(offset(best) - x)) best = i; });
-        index = best; mark(index);
-      }, 140);
+      settle = setTimeout(function () { programmatic = false; index = nearest(); mark(index); }, 140);
     }, { passive: true });
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
       track.addEventListener(type, stopForGood, { passive: true });
@@ -759,27 +769,62 @@
 <script>
   (function () {
     var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-rail]'), function (rail) {
-      var track = rail.querySelector('.rtrack'), prev = rail.querySelector('.rprev'), next = rail.querySelector('.rnext');
-      function step() {
-        var cards = track.children, w = cards[0].getBoundingClientRect().width;
-        var gap = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft - w : 0;
-        var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-        var n = Math.max(1, Math.floor((track.clientWidth - 2 * pad + gap) / (w + gap)));
-        return n * (w + gap);
+    var SPEED = 26;   // punti al secondo
+    var rails = Array.prototype.map.call(document.querySelectorAll('[data-rail]'), function (rail) {
+      var track = rail.querySelector('.rtrack'), belt = rail.querySelector('.rbelt');
+      var originals = Array.prototype.slice.call(belt.children);
+      var r = { rail: rail, track: track, belt: belt, dir: +rail.getAttribute('data-dir'), o: 0, v: SPEED, hold: false, seen: true, clones: [] };
+      function clone(before) {
+        originals.forEach(function (el) {
+          var c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
+          if (before) belt.insertBefore(c, originals[0]); else belt.appendChild(c);
+          r.clones.push(c);
+        });
       }
-      function update() {
-        var max = track.scrollWidth - track.clientWidth;
-        prev.disabled = track.scrollLeft <= 4;
-        next.disabled = track.scrollLeft >= max - 4;
-      }
-      function go(dir) { track.scrollBy({ left: dir * step(), behavior: motion.matches ? 'auto' : 'smooth' }); }
-      prev.addEventListener('click', function () { go(-1); });
-      next.addEventListener('click', function () { go(1); });
-      track.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      update();
+      r.layout = function () {
+        r.clones.forEach(function (c) { c.remove(); }); r.clones = [];
+        if (motion.matches) { rail.classList.remove('moving'); belt.style.transform = ''; return; }
+        rail.classList.add('moving');
+        var first = originals[0], last = originals[originals.length - 1];
+        var gap = parseFloat(getComputedStyle(belt).columnGap) || 0;
+        r.W = last.offsetLeft + last.offsetWidth + gap - first.offsetLeft;   // una serie intera, con lo spazio dopo
+        clone(true);
+        var need = Math.ceil(track.clientWidth / r.W) + 1;
+        for (var i = 0; i < need; i++) clone(false);
+        r.pad = rail.querySelector('.rhead').getBoundingClientRect().left - track.getBoundingClientRect().left
+                + parseFloat(getComputedStyle(rail.querySelector('.rhead')).paddingLeft);
+        draw(r);
+      };
+      function hold(on) { r.hold = on; }
+      track.addEventListener('mouseenter', function () { hold(true); });
+      track.addEventListener('mouseleave', function () { hold(false); });
+      track.addEventListener('touchstart', function () { hold(true); }, { passive: true });
+      track.addEventListener('touchend', function () { setTimeout(function () { hold(false); }, 1200); }, { passive: true });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { r.seen = e[0].isIntersecting; }).observe(track);
+      return r;
     });
+    function draw(r) {
+      var o = ((r.o % r.W) + r.W) % r.W;
+      r.belt.style.transform = 'translate3d(' + (r.pad - r.W - o).toFixed(2) + 'px,0,0)';
+    }
+    var last = 0;
+    function frame(now) {
+      var dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now;
+      if (!motion.matches) rails.forEach(function (r) {
+        if (!r.seen || !r.W) return;
+        var target = r.hold ? 0 : SPEED;
+        r.v += (target - r.v) * Math.min(1, dt * 3);
+        r.o -= r.dir * r.v * dt;
+        draw(r);
+      });
+      requestAnimationFrame(frame);
+    }
+    function relayout() { rails.forEach(function (r) { r.layout(); }); }
+    relayout();
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(relayout, 150); });
+    if (motion.addEventListener) motion.addEventListener('change', relayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    requestAnimationFrame(frame);
   })();
 </script>
 </body>
