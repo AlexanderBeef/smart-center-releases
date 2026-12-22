@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://levetta.app/</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <loc>https://levetta.app/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://levetta.app/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://levetta.app/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://levetta.app/"/>
   </url>
   <url>
-    <loc>https://levetta.app/it/</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <loc>https://levetta.app/it/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://levetta.app/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://levetta.app/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://levetta.app/"/>
   </url>
   <url>
-    <loc>https://levetta.app/privacy/</loc><changefreq>yearly</changefreq><priority>0.3</priority>
+    <loc>https://levetta.app/privacy/</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://levetta.app/privacy/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://levetta.app/it/privacy/"/>
   </url>
   <url>
-    <loc>https://levetta.app/it/privacy/</loc><changefreq>yearly</changefreq><priority>0.3</priority>
+    <loc>https://levetta.app/it/privacy/</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://levetta.app/privacy/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://levetta.app/it/privacy/"/>
   </url>

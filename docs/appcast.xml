@@ -1,0 +1,39 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Levetta</title>
+        <item>
+            <title>1.4.0</title>
+            <pubDate>Tue, 22 Dec 2026 16:36:42 +0100</pubDate>
+            <sparkle:version>17</sparkle:version>
+            <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description xml:lang="en"><![CDATA[<h2>Levetta 1.4</h2>
+<ul>
+  <li><b>A new name</b>: the app is now called Levetta and has a new icon. Everything else is right where you left it.</li>
+  <li><b>Menu bar icon</b>: choose the icon Levetta shows in the menu bar, in General settings.</li>
+  <li><b>Feedback</b>: report a problem or suggest a feature from the new Feedback page in Settings.</li>
+  <li><b>Support Levetta</b>: Levetta is free. If you find it useful, you can now support it with a donation.</li>
+  <li><b>Sticky Notes</b>: drag a note onto the open pad to put it back on top. Sticky Notes now also lets you know if a note can’t be saved.</li>
+  <li><b>Display Corners</b>: displays whose corners are already rounded are left alone.</li>
+  <li>You’re now told when an update couldn’t be installed.</li>
+  <li>Other fixes and improvements.</li>
+</ul>
+]]></description>
+            <description xml:lang="it"><![CDATA[<h2>Levetta 1.4</h2>
+<ul>
+  <li><b>Un nuovo nome</b>: l’app ora si chiama Levetta e ha una nuova icona. Tutto il resto è dove l’hai lasciato.</li>
+  <li><b>Icona nella barra dei menu</b>: scegli nelle impostazioni Generali quale icona Levetta mostra nella barra dei menu.</li>
+  <li><b>Feedback</b>: segnala un problema o suggerisci una funzionalità dalla nuova pagina Feedback delle impostazioni.</li>
+  <li><b>Sostieni Levetta</b>: Levetta è gratuita. Se ti è utile, ora puoi sostenerla con una donazione.</li>
+  <li><b>Note adesive</b>: trascina una nota sul blocchetto aperto per rimetterla in cima. Ora “Note adesive” ti avvisa anche se una nota non può essere salvata.</li>
+  <li><b>Angoli arrotondati</b>: gli schermi che hanno già gli angoli arrotondati non vengono toccati.</li>
+  <li>Ora ricevi un avviso quando un aggiornamento non è stato installato.</li>
+  <li>Altre correzioni e miglioramenti.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.4.0/Levetta-1.4.0.zip" length="5484994" type="application/octet-stream" sparkle:edSignature="hZB5Nw0xvl3ejsSc8TeHUzxWMxZukBaaFjxFnpJ9MAyAC8z0YsDuF/RUMzSB6jLW2i6UfbMlV0KdlHADyLXKDQ=="/>
+        </item>
+    </channel>
+</rss>
