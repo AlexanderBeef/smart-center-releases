@@ -2,6 +2,8 @@
 
 The best utilities for your Mac, in one place.
 
+**[levetta.app](https://levetta.app/)** · [Italiano](https://levetta.app/it/)
+
 Levetta lives in the menu bar and brings together a set of small tools, called modules.
 Turn on the ones you need, and use them from its settings, the menu bar, or Control Center
 (on macOS 26 or later).

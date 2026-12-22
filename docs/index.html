@@ -16,7 +16,7 @@
     }
     document.addEventListener('click', save);
     document.addEventListener('auxclick', save);
-    if (/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent)) return;
+    if (/bot|crawl|spider|slurp|preview|lighthouse|inspectiontool/i.test(navigator.userAgent)) return;
     if (/[?&]lang=en\b/.test(location.search)) return;
     var lang = null;
     try { lang = localStorage.getItem(KEY); } catch (_) {}
@@ -36,7 +36,7 @@
   (function () {
     var force = /[?&]intro\b/.test(location.search), seen = null;
     try { seen = sessionStorage.getItem('lv-intro'); } catch (_) { seen = '1'; }
-    if (!force && (seen || location.hash || /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))) return;
+    if (!force && (seen || location.hash || /bot|crawl|spider|slurp|preview|lighthouse|inspectiontool/i.test(navigator.userAgent))) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate || !window.Promise) return;
     var root = document.documentElement, intro = window.lvIntro = { img: {} };
     root.classList.add('intro');
@@ -122,7 +122,8 @@
   "author": {
     "@type": "Person",
     "name": "Alessandro Manzo"
-  }
+  },
+  "sameAs": "https://github.com/AlexanderBeef/smart-center-releases"
 }
 </script>
 <style>
