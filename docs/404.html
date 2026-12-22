@@ -70,14 +70,18 @@
             padding: 11px 22px; border-radius: 980px; transition: scale 0.3s cubic-bezier(0.3, 1.4, 0.5, 1), background 0.2s;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1); }
   /* Uguale per tutti i pulsanti: cresce appena al passaggio, si schiaccia al clic */
-  .button:hover { background: var(--blue-hover); text-decoration: none; scale: 1.03; }
-  .button:active { scale: 0.97; transition-duration: 0.12s; }
+  .button { position: relative; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+  .button::after { content: ""; position: absolute; inset: -7px; border-radius: inherit; }   /* si prende anche toccando appena fuori */
+  .button:hover { text-decoration: none; }
+  @media (hover: hover) { .button:hover { background: var(--blue-hover); scale: 1.03; } }
+  .button.press { background: var(--blue-hover); scale: 0.96; transition-duration: 0.1s; }
   .button svg { width: 16px; height: 16px; }
 
   /* Pulsante secondario: chiaro, testo del colore del testo. Senza sfocatura dello sfondo: sopra i bagliori Safari poteva non disegnarlo */
   .button.soft { background: var(--card); color: var(--text); font-weight: 500;
                  box-shadow: 0 0 0 0.5px var(--line), 0 4px 14px rgba(0, 0, 0, 0.08); }
-  .button.soft:hover { background: var(--m-hover); }
+  @media (hover: hover) { .button.soft:hover { background: var(--m-hover); } }
+  .button.soft.press { background: var(--m-press); }
 
   /* ================= Hero ================= */
   .hero { text-align: center; padding-top: 112px; padding-bottom: 120px; }
@@ -179,6 +183,7 @@
   .dots button { transition: min-width 0.28s cubic-bezier(0.3, 0.7, 0.2, 1); }
   .dots button:hover::before { background: rgba(0, 0, 0, 0.65); transform: scale(1.25); }
   .dots button:active::before { transform: scale(0.85); transition-duration: 0.28s, 0.15s, 0.06s; }
+  .dots button { position: relative; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }  .dots button::after { content: ""; position: absolute; inset: -11px 0; }
   .dots button:focus-visible { outline: 2px solid var(--sys-blue); outline-offset: 1px; }
   .dots button[aria-current="true"] { min-width: 40px; }
   .dots button[aria-current="true"]::before { width: 28px; background: rgba(0, 0, 0, 0.8); }
@@ -435,7 +440,7 @@
   @media (max-width: 760px) { .cloud { width: 760px; max-width: none; left: 50%; translate: -50% 0; zoom: 0.6; height: 280px; margin-bottom: 24px; } }
   footer { border-top: 1px solid var(--line); padding: 18px 0 36px; font-size: 12px; color: var(--text-2); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
-  footer a { color: var(--text-2); }
+  footer a { color: var(--text-2); padding: 12px 4px; margin: 0 -4px; }   /* bersagli comodi per il dito, senza spostare nulla */
   footer .lang { margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--line); white-space: nowrap; }
 
   /* ================= Larghezze ================= */
@@ -528,7 +533,7 @@
                  background: linear-gradient(160deg, var(--bar-hi), var(--bar-lo) 32%, var(--bar-lo) 68%, var(--bar-hi));
                  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
   .stuck .pbar::after { opacity: 1; }
-  .pbar .button { font-size: 15px; line-height: 1.2; padding: 8px 16px; white-space: nowrap; }
+  .pbar .button { font-size: 15px; line-height: 1.2; padding: 8px 16px; white-space: nowrap; }  .pbar .button::after { inset: -10px -10px -10px -14px; }
   :root { --bar: rgba(255, 255, 255, 0.2); --bar-in: rgba(255, 255, 255, 0.75); --bar-edge: rgba(0, 0, 0, 0.1); --bar-hi: #fff; --bar-lo: rgba(255, 255, 255, 0.35); }
   @media (prefers-color-scheme: dark) { :root { --bar: rgba(30, 30, 34, 0.22); --bar-in: rgba(255, 255, 255, 0.1); --bar-edge: rgba(0, 0, 0, 0.5); --bar-hi: rgba(255, 255, 255, 0.6); --bar-lo: rgba(255, 255, 255, 0.12); } }
   @media (prefers-reduced-transparency: reduce) { :root { --bar: var(--card); } }
@@ -540,7 +545,7 @@
   @media (prefers-reduced-motion: reduce) { .pnav.late, .pbar, .pbar::after { transition: none !important; animation: none !important; } }
   html:has(.pnav) { scroll-padding-top: 76px; }
   .dhome { display: flex; align-items: center; font-weight: 600; font-size: 17px; letter-spacing: -0.02em; line-height: 1.2; }
-  .dhome a { color: var(--text); padding: 6px 0 6px 10px; }
+  .dhome a { color: var(--text); padding: 15px 16px 15px 10px; }
   .dhome a:hover { text-decoration: none; }
   .dhome .lvb { flex: none; margin: -4px; border-radius: 10px; }
   .dhome .lvb::after { content: ""; position: absolute; inset: -4px 0 -4px -4px; }   /* un bersaglio comodo per il dito */
@@ -576,8 +581,8 @@
     .mgrid .stile.go:hover { scale: 1.025; background: var(--m-hover); box-shadow: 0 0 0 0.5px var(--m-sep), 0 6px 16px rgba(0, 0, 0, 0.09); }
     .mgrid .stile.go:hover > img { scale: 1.06; }
   }
-  .stile.go.press, .mgrid .stile.go:active { scale: 0.97; background: var(--m-press); box-shadow: none; transition-duration: 0.12s; }
-  .stile.go.press > img, .mgrid .stile.go:active > img { scale: 1; }
+  .stile.go.press, .mgrid .stile.go.press { scale: 0.97; background: var(--m-press); box-shadow: none; transition-duration: 0.12s; }
+  .stile.go.press > img, .mgrid .stile.go.press > img { scale: 1; }
   @media (prefers-reduced-motion: reduce) { .stile.go, .stile.go > img { scale: none !important; } }
   .stile.go h4 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
   .stile h4 a:focus-visible { outline: none; }
@@ -614,7 +619,7 @@
   .mfaq .pcards, .mgrid { margin-top: 44px; }
   .mfaq .pcard h3 { font-size: 19px; }
   .mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .mall { display: inline-flex; align-items: center; gap: 5px; font-size: 17px; }
+  .mall { display: inline-flex; align-items: center; gap: 5px; font-size: 17px; padding: 10px 16px; margin: -10px -16px; }
   .mall .sym { font-size: 12px; }
   @media (max-width: 760px) {
     .mhero { padding-top: 24px; padding-bottom: 40px; }
@@ -688,8 +693,9 @@
 
   /* Sezione privacy della home: il pulsante che porta all'informativa, sul fondo bianco (nero) della sezione */
   .pcta { position: relative; z-index: 1; margin-top: 32px; }
-  .pcta .button.soft { background: var(--m-box); box-shadow: none; } .pcta .button.soft:hover { background: var(--m-press); }
-  @media (prefers-color-scheme: dark) { .pcta .button.soft:hover { background: var(--m-hover); } }
+  .pcta .button.soft { background: var(--m-box); box-shadow: none; } .pcta .button.soft.press { background: var(--m-press); }
+  @media (hover: hover) { .pcta .button.soft:hover { background: var(--m-press); } }
+  @media (prefers-color-scheme: dark) and (hover: hover) { .pcta .button.soft:hover { background: var(--m-hover); } }
   @media (max-width: 600px) { .pcta { margin-top: 20px; } }
 
   /* ================= Pagina Novità ================= */
@@ -736,6 +742,33 @@
     .nside { position: static; padding: 0 4px; display: flex; align-items: baseline; justify-content: space-between; } .nside h2 { font-size: 34px; margin: 0; }
     .ncard { padding: 8px; border-radius: 22px; } .nrows { grid-template-columns: 1fr; }
     .ncta { margin-top: 16px; }
+  }
+
+  /* ================= iPhone Duo e schermi con proporzioni simili =================
+     Misure di Safari 27.1: chiuso 382 × 580 e 594 × 368, aperto 669 × 867 e 951 × 585 (con le barre in vista) */
+  /* Aperto in verticale: c'è posto per affiancare */
+  @media (min-width: 620px) and (max-width: 760px) {
+    .fcards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .fcard { padding: 22px 18px 24px; }
+    .pcards, .prows, .nlgrid, .nrows { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nrow.glass { flex-direction: column; padding: 18px; }
+    .mstage { height: 420px; --sh: 300; }
+  }
+  /* Aperto in orizzontale, e finestre basse: la prima sezione lascia intravedere la successiva, le schede ci stanno intere */
+  @media (max-height: 660px) and (min-width: 761px) {
+    .hero { padding-top: 76px; padding-bottom: 72px; }
+    .ucard { height: 510px; } .ushot { zoom: 0.84; }
+  }
+  /* Telefoni in orizzontale: schede larghe con il testo a sinistra, illustrazioni alte quanto lo spazio che resta */
+  @media (max-height: 480px) and (min-width: 540px) {
+    section { padding: 52px 0; }
+    .hero { padding-top: 40px; padding-bottom: 44px; } .hero img.icon { width: 84px; height: 84px; } .hero .lvb { margin-bottom: 10px; }
+    .hero h1 { font-size: 48px; } .hero .tagline { font-size: 21px; margin-top: 6px; } .hero .cta { margin-top: 18px; gap: 10px; }
+    .carousel { margin-top: 28px; }
+    .ucard { flex-direction: row; flex-basis: min(540px, calc(100vw - 54px)); height: 292px; }
+    .ucopy { flex: 0 0 47%; padding: 26px 0 0 26px; } .ucard h3 { font-size: 22px; } .ushot { min-width: 0; zoom: 0.74; }
+    .ucard::before { left: 34%; -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }   /* i colori restano dietro l'illustrazione, il testo sul fondo pulito */
+    .phero { padding-top: 16px; padding-bottom: 32px; }
+    .mstage { height: 292px; --sh: 226; }
   }
 
   .nf { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; padding-bottom: 60px; }
@@ -892,6 +925,18 @@
     if (theme.forced()) load();
     else if (document.readyState === 'complete') load(); else window.addEventListener('load', function () { setTimeout(load, 300); });
   }); })();
+</script>
+<script>
+  (function () {
+    var el = null, at = 0;
+    function off(e) { var b = el; el = null; if (b) setTimeout(function () { if (b !== el) b.classList.remove('press'); }, Math.max(0, 160 - (performance.now() - at))); }
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return; off();
+      el = e.target.closest && e.target.closest('.button, .mgrid .stile.go'); if (el) { at = performance.now(); el.classList.add('press'); }
+    });
+    ['pointerup', 'pointercancel', 'dragstart'].forEach(function (n) { document.addEventListener(n, off); });
+    window.addEventListener('pagehide', off);
+  })();
 </script>
 </body>
 </html>
