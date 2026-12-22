@@ -16,6 +16,20 @@
     document.addEventListener('auxclick', save);
   })();
 </script>
+<script>
+  // Apertura: si decide qui, prima che la pagina si veda. Se qualcosa va storto la pagina compare comunque.
+  (function () {
+    var force = /[?&]intro\b/.test(location.search), seen = null;
+    try { seen = sessionStorage.getItem('lv-intro'); } catch (_) { seen = '1'; }
+    if (!force && (seen || location.hash || /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate || !window.Promise) return;
+    var root = document.documentElement, intro = window.lvIntro = { img: {} };
+    root.classList.add('intro');
+    var src = {"base": "../assets/intro/base.png?v=8080f038", "lever": "../assets/intro/lever.png?v=9b923a57", "ring": "../assets/intro/shadow-ring.png?v=2e554a43", "tile": "../assets/intro/shadow-tile.png?v=19afb9fe"};
+    for (var k in src) { intro.img[k] = new Image(); intro.img[k].src = src[k]; }
+    intro.guard = setTimeout(function () { root.classList.remove('intro'); intro.off = true; }, 4000);
+  })();
+</script>
 <title>Levetta — Utility gratuite per il Mac</title>
 <meta name="description" content="App gratuita per la barra dei menu del Mac: affiancamento finestre, cronologia appunti, note adesive, conversione dei file e altro. Per Mac con chip M1 o più recente.">
 <meta name="author" content="Alessandro Manzo">
@@ -157,6 +171,25 @@
   .hero img.icon { width: 120px; height: 120px; display: block; margin: 0 auto 18px; }
   .hero h1 { font-size: clamp(44px, 7.5vw, 72px); line-height: 1.05; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
   .hero .tagline { font-size: clamp(21px, 3vw, 28px); line-height: 1.2; font-weight: 500; color: var(--text-2); margin: 12px 0 0; letter-spacing: 0.004em; text-wrap: balance; }
+  /* Apertura (INTRO_JS): finché non parte si vede solo lo sfondo; gli strati della levetta sono in proporzione a 1024 */
+  .intro .hero { position: relative; }
+  .intro .hero > * { opacity: 0; }
+  .intro main, .intro footer { visibility: hidden; }
+  .intro.intro-on .hero > * { opacity: 1; }
+  .intro.intro-on .hero > img.icon { opacity: 0; }
+  .intro.intro-on main, .intro.intro-on footer { visibility: visible; }
+  .intro .cta { pointer-events: none; }
+  .lv { position: absolute; z-index: 1; will-change: transform; }
+  .lv div, .lv img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lv .off { filter: saturate(0) brightness(1.06); }
+  .lv .c1 { clip-path: ellipse(21.289% 14.648% at 49.414% 62.891%); }
+  .lv .c2 { clip-path: inset(9.766% round 18.066%); }
+  .lv .s1 { transform: translate(4.492%, 2.93%); }
+  .lv .s2 { transform: translate(5.859%, 4.297%); }
+  .lv .s1 img, .lv .s2 img, .lv > img:last-child { transform-origin: 49.805% 62.305%; will-change: transform; }
+  .lv i { position: absolute; left: 38.477%; top: 55.957%; width: 21.875%; height: 14.258%; border-radius: 50%; background: #17181b; }
+  .lvwave { position: fixed; z-index: -1; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; border-radius: 50%; pointer-events: none;
+            background: radial-gradient(closest-side, transparent 72%, rgba(10, 132, 255, 0.28) 88%, transparent 100%); }
   .cta { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
   /* Gratis, versione, requisiti: tre etichette */
   .hchips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 640px; }
@@ -733,6 +766,101 @@
     </span>
   </div>
 </footer>
+<script>
+  (function () {
+    var intro = window.lvIntro; if (!intro || intro.off) return;
+    var root = document.documentElement, hero = document.querySelector('.hero');
+    var icon = hero.querySelector('.icon'), title = hero.querySelector('h1'), tag = hero.querySelector('.tagline'), cta = hero.querySelector('.cta');
+    clearTimeout(intro.guard);
+    function show() { root.classList.remove('intro', 'intro-on'); }
+
+    var keys = Object.keys(intro.img);
+    var ready = Promise.all(keys.map(function (k) { return intro.img[k].decode(); })).then(function () { return true; });
+    var late = new Promise(function (ok) { setTimeout(function () { ok(false); }, 1500); });
+    Promise.race([ready, late]).catch(function () { return false; }).then(function (ok) {
+      if (!ok || window.scrollY > 0) return show();
+      if (!document.hidden) return play();
+      document.addEventListener('visibilitychange', function go() {       // aperta in un pannello dietro: aspetta di essere vista
+        if (document.hidden) return; document.removeEventListener('visibilitychange', go); play();
+      });
+    });
+
+    // Una parola per volta, da sfocata a nitida
+    function words(el) {
+      var html = el.innerHTML, out = [];
+      var list = el.textContent.trim().split(/\s+/); el.textContent = '';
+      list.forEach(function (w, i) {
+        if (i) el.appendChild(document.createTextNode(' '));
+        var s = document.createElement('span'); s.textContent = w; s.style.display = 'inline-block';
+        el.appendChild(s); out.push(s);
+      });
+      return { list: out, undo: function () { el.innerHTML = html; } };
+    }
+
+    function play() {
+      var vh = window.innerHeight, all = [], CUBIC = 'cubic-bezier(0.65, 0, 0.35, 1)', OUT = 'cubic-bezier(0.22, 1, 0.36, 1)', MOVE = 'cubic-bezier(0.6, 0, 0.1, 1)';
+      function anim(el, frames, delay, duration, easing) {
+        var a = el.animate(frames, { delay: delay, duration: duration, easing: easing || 'linear', fill: 'both' }); all.push(a); return a;
+      }
+      // Dove sta ogni cosa alla fine, e dove sta all'inizio: levetta grande e testi, al centro della finestra
+      var I = icon.getBoundingClientRect(), H = title.getBoundingClientRect(), T = tag.getBoundingClientRect(), box = hero.getBoundingClientRect();
+      var text = T.bottom - H.top, gap = H.top - I.bottom;
+      var k = Math.max(1, Math.min(2.2, (vh * 0.86 - text - gap) / I.height)), size = I.width * k;
+      var top = Math.max(16, (vh - size - gap - text) / 2 - vh * 0.02);
+      var up = top + size + gap - H.top;                                  // di quanto i testi partono più in basso
+      var FLIP = 1500, SNAP = 420, GO = FLIP + 330, LAND = 950;
+
+      var lv = document.createElement('div'); lv.className = 'lv'; lv.setAttribute('aria-hidden', 'true');
+      lv.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (I.left + I.width / 2 - size / 2 - box.left) + 'px;top:' + (top - box.top) + 'px';
+      lv.innerHTML = '<div class="off"></div><div class="c1"><div class="s1"></div></div><div class="c2"><div class="s2"></div></div><i></i>';
+      function put(sel, k) { var im = intro.img[k].cloneNode(); im.alt = ''; (sel ? lv.querySelector(sel) : lv).appendChild(im); return im; }
+      lv.insertBefore(intro.img.base.cloneNode(), lv.firstChild);
+      put('.off', 'base'); var s1 = put('.s1', 'ring'), s2 = put('.s2', 'tile'), arm = put('', 'lever');
+      var wave = document.createElement('div'); wave.className = 'lvwave'; wave.setAttribute('aria-hidden', 'true');
+      wave.style.left = (I.left + I.width / 2) + 'px'; wave.style.top = (top + size / 2) + 'px';
+      hero.appendChild(wave); hero.appendChild(lv);
+      var w1 = words(title), w2 = words(tag);
+
+      // 1. La levetta spenta, da sola
+      anim(lv, [{ opacity: 0 }, { opacity: 1 }], 0, 350);
+      // 2. I testi, sotto
+      w1.list.concat(w2.list).forEach(function (s, i) {
+        anim(s, [{ opacity: 0, filter: 'blur(12px)', transform: 'translateY(12px)' }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }], 380 + (i ? 110 : 0) + i * 50, 500, OUT);
+      });
+      // 3. Lo scatto: la leva passa a destra e l'icona si accende
+      [arm, s1, s2].forEach(function (el) { anim(el, [{ transform: 'rotate(-26deg)' }, { transform: 'rotate(26deg)' }], FLIP, SNAP, CUBIC); });
+      anim(lv.querySelector('.off'), [{ opacity: 1 }, { opacity: 0 }], FLIP, SNAP, CUBIC);
+      anim(wave, [{ opacity: 0, transform: 'scale(' + (size * 0.8 / 1000) + ')' }, { opacity: 1, offset: 0.06 }, { opacity: 0, transform: 'scale(' + (size * 5.4 / 1000) + ')' }], FLIP + 150, GO + LAND - FLIP - 150, 'cubic-bezier(0.3, 0.6, 0.5, 1)');
+      // 4. Tutto va al suo posto
+      anim(lv, [{ transform: 'none' }, { transform: 'translateY(' + (I.top + I.height / 2 - top - size / 2) + 'px) scale(' + (1 / k) + ')' }], GO, LAND, MOVE);
+      [title, tag].forEach(function (el) { anim(el, [{ transform: 'translateY(' + up + 'px)' }, { transform: 'none' }], GO, LAND, MOVE); });
+      anim(cta, [{ transform: 'translateY(' + (up + 40) + 'px)' }, { transform: 'none' }], GO, LAND, MOVE);
+      anim(cta, [{ opacity: 0 }, { opacity: 1 }], GO + 330, 500);
+      Array.prototype.forEach.call(document.querySelectorAll('main > section, footer'), function (el) {
+        var y = el.getBoundingClientRect().top; if (y < vh) anim(el, [{ transform: 'translateY(' + (vh - Math.min(y, first(y)) + 24) + 'px)' }, { transform: 'none' }], GO, LAND, MOVE);
+      });
+      var y0; function first(y) { if (y0 === undefined) y0 = y; return y0; }
+      root.classList.add('intro-on');
+
+      // Un gesto qualsiasi: si arriva subito in fondo, senza salti
+      function hurry() { all.forEach(function (a) { a.updatePlaybackRate(5); }); }
+      function still(e) { e.preventDefault(); hurry(); }
+      window.addEventListener('wheel', still, { passive: false }); window.addEventListener('touchmove', still, { passive: false });
+      ['pointerdown', 'keydown', 'resize'].forEach(function (t) { window.addEventListener(t, hurry); });
+      var done = false;
+      function end() {
+        if (done) return; done = true;
+        show(); w1.undo(); w2.undo(); all.forEach(function (a) { a.cancel(); }); lv.remove(); wave.remove();
+        window.removeEventListener('wheel', still); window.removeEventListener('touchmove', still);
+        ['pointerdown', 'keydown', 'resize'].forEach(function (t) { window.removeEventListener(t, hurry); });
+        try { sessionStorage.setItem('lv-intro', '1'); } catch (_) {}
+      }
+      // Finisce quando ogni cosa è arrivata
+      Promise.all(all.map(function (a) { return a.finished; })).then(end, end);
+      setTimeout(end, 6000);
+    }
+  })();
+</script>
 <script>
   (function () {
     var track = document.getElementById('ctrack'), box = document.getElementById('dots');

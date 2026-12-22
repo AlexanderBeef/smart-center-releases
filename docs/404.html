@@ -77,6 +77,25 @@
   .hero img.icon { width: 120px; height: 120px; display: block; margin: 0 auto 18px; }
   .hero h1 { font-size: clamp(44px, 7.5vw, 72px); line-height: 1.05; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
   .hero .tagline { font-size: clamp(21px, 3vw, 28px); line-height: 1.2; font-weight: 500; color: var(--text-2); margin: 12px 0 0; letter-spacing: 0.004em; text-wrap: balance; }
+  /* Apertura (INTRO_JS): finché non parte si vede solo lo sfondo; gli strati della levetta sono in proporzione a 1024 */
+  .intro .hero { position: relative; }
+  .intro .hero > * { opacity: 0; }
+  .intro main, .intro footer { visibility: hidden; }
+  .intro.intro-on .hero > * { opacity: 1; }
+  .intro.intro-on .hero > img.icon { opacity: 0; }
+  .intro.intro-on main, .intro.intro-on footer { visibility: visible; }
+  .intro .cta { pointer-events: none; }
+  .lv { position: absolute; z-index: 1; will-change: transform; }
+  .lv div, .lv img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lv .off { filter: saturate(0) brightness(1.06); }
+  .lv .c1 { clip-path: ellipse(21.289% 14.648% at 49.414% 62.891%); }
+  .lv .c2 { clip-path: inset(9.766% round 18.066%); }
+  .lv .s1 { transform: translate(4.492%, 2.93%); }
+  .lv .s2 { transform: translate(5.859%, 4.297%); }
+  .lv .s1 img, .lv .s2 img, .lv > img:last-child { transform-origin: 49.805% 62.305%; will-change: transform; }
+  .lv i { position: absolute; left: 38.477%; top: 55.957%; width: 21.875%; height: 14.258%; border-radius: 50%; background: #17181b; }
+  .lvwave { position: fixed; z-index: -1; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; border-radius: 50%; pointer-events: none;
+            background: radial-gradient(closest-side, transparent 72%, rgba(10, 132, 255, 0.28) 88%, transparent 100%); }
   .cta { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
   /* Gratis, versione, requisiti: tre etichette */
   .hchips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 640px; }
