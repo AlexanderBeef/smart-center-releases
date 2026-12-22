@@ -1,109 +1,39 @@
 <?xml version="1.0" standalone="yes"?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
-        <title>Smart Center</title>
+        <title>Levetta</title>
         <item>
-            <title>1.3.1</title>
-            <pubDate>Sat, 19 Dec 2026 19:33:18 +0100</pubDate>
-            <sparkle:version>16</sparkle:version>
-            <sparkle:shortVersionString>1.3.1</sparkle:shortVersionString>
+            <title>1.4.0</title>
+            <pubDate>Tue, 22 Dec 2026 16:36:42 +0100</pubDate>
+            <sparkle:version>17</sparkle:version>
+            <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description xml:lang="en"><![CDATA[<h2>Smart Center 1.3.1</h2>
+            <description xml:lang="en"><![CDATA[<h2>Levetta 1.4</h2>
 <ul>
-  <li><b>Clipboard History</b>: pinned items now have their own section, and you can pin an item with a click.</li>
-  <li>Notes, the shelf, and other panels now close with a short animation.</li>
-  <li>Each module’s icon in the menu bar now changes while the module is on or in use.</li>
-  <li>Smart Center is more reliable with unresponsive apps, multiple user accounts, and the files it saves for you.</li>
+  <li><b>A new name</b>: the app is now called Levetta and has a new icon. Everything else is right where you left it.</li>
+  <li><b>Menu bar icon</b>: choose the icon Levetta shows in the menu bar, in General settings.</li>
+  <li><b>Feedback</b>: report a problem or suggest a feature from the new Feedback page in Settings.</li>
+  <li><b>Support Levetta</b>: Levetta is free. If you find it useful, you can now support it with a donation.</li>
+  <li><b>Sticky Notes</b>: drag a note onto the open pad to put it back on top. Sticky Notes now also lets you know if a note can’t be saved.</li>
+  <li><b>Display Corners</b>: displays whose corners are already rounded are left alone.</li>
+  <li>You’re now told when an update couldn’t be installed.</li>
   <li>Other fixes and improvements.</li>
 </ul>
 ]]></description>
-            <description xml:lang="it"><![CDATA[<h2>Smart Center 1.3.1</h2>
+            <description xml:lang="it"><![CDATA[<h2>Levetta 1.4</h2>
 <ul>
-  <li><b>Cronologia appunti</b>: gli elementi fissati ora hanno una sezione tutta loro, e puoi fissarne uno con un clic.</li>
-  <li>Le note, la mensola e gli altri pannelli ora si chiudono con una breve animazione.</li>
-  <li>L’icona di ogni modulo nella barra dei menu ora cambia mentre il modulo è attivo o in uso.</li>
-  <li>Smart Center è più affidabile con le app che non rispondono, con più account utente e con i file che salva per te.</li>
+  <li><b>Un nuovo nome</b>: l’app ora si chiama Levetta e ha una nuova icona. Tutto il resto è dove l’hai lasciato.</li>
+  <li><b>Icona nella barra dei menu</b>: scegli nelle impostazioni Generali quale icona Levetta mostra nella barra dei menu.</li>
+  <li><b>Feedback</b>: segnala un problema o suggerisci una funzionalità dalla nuova pagina Feedback delle impostazioni.</li>
+  <li><b>Sostieni Levetta</b>: Levetta è gratuita. Se ti è utile, ora puoi sostenerla con una donazione.</li>
+  <li><b>Note adesive</b>: trascina una nota sul blocchetto aperto per rimetterla in cima. Ora “Note adesive” ti avvisa anche se una nota non può essere salvata.</li>
+  <li><b>Angoli arrotondati</b>: gli schermi che hanno già gli angoli arrotondati non vengono toccati.</li>
+  <li>Ora ricevi un avviso quando un aggiornamento non è stato installato.</li>
   <li>Altre correzioni e miglioramenti.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.3.1/Smart-Center-1.3.1.zip" length="4803319" type="application/octet-stream" sparkle:edSignature="Zu7GU85cQRDKISoC+eUorLC+SZQlILv8XQCmPD9wFUKzMKsxfiAi6QpddkJx+FAkXCjba0wvFrSo0SGaz+DvCQ=="/>
-        </item>
-        <item>
-            <title>1.3.0</title>
-            <pubDate>Sat, 19 Dec 2026 00:42:00 +0100</pubDate>
-            <sparkle:version>15</sparkle:version>
-            <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description xml:lang="en"><![CDATA[<h2>Smart Center 1.3</h2>
-<ul>
-  <li><b>File Wheels</b>: a new module that shows a wheel while you drag files. Press a key, then drop them to convert photos, videos, audio, and PDFs, compress them, or share them.</li>
-  <li><b>Sticky Notes</b>: Scratchpad is now Sticky Notes. Write on a pad of paper notes and tear one off to keep it on your screen. Choose each note’s color and size, and show it on all desktops. Your Scratchpad note is on the pad.</li>
-  <li><b>Microphone Management</b>: a new module that lets you choose which microphone your Mac uses and turn microphones off for all apps at once. See the microphone’s state in the menu bar and Control Center.</li>
-  <li><b>Control Center</b>: Smart Center’s controls respond faster and work better, and their symbols animate when you turn them on or off.</li>
-  <li><b>Camera Preview</b>: when more than one camera is connected, choose which one to show right in the preview window.</li>
-  <li><b>Text Capture</b>: now shows how to select and how to cancel, and opens on the desktop you’re working on.</li>
-  <li><b>Keyboard Cleaning</b>: while the keyboard is locked, the screen dims and a notice shows how to unlock it. You can also unlock it from Control Center.</li>
-  <li><b>Menu Bar Management</b>: on macOS 15 and earlier, you can also hide Focus, AirDrop, Time Machine and other macOS icons.</li>
-  <li><b>Quit on Close</b>: improvements for macOS 15 and earlier.</li>
-  <li>After an update, Smart Center shows you what’s new.</li>
-  <li>After moving to the Applications folder, Smart Center offers to move its disk image to the Trash.</li>
-  <li>Other fixes and improvements.</li>
-</ul>
-]]></description>
-            <description xml:lang="it"><![CDATA[<h2>Smart Center 1.3</h2>
-<ul>
-  <li><b>Ruote dei file</b>: un nuovo modulo che mostra una ruota mentre trascini i file. Premi un tasto, poi rilasciali per convertire foto, video, audio e PDF, comprimerli o condividerli.</li>
-  <li><b>Note adesive</b>: “Taccuino” diventa “Note adesive”. Scrivi su un blocchetto di foglietti e staccane uno per tenerlo sullo schermo. Scegli colore e dimensione di ogni nota e mostrala su tutte le scrivanie. La nota che avevi in “Taccuino” è sul blocchetto.</li>
-  <li><b>Gestione microfono</b>: un nuovo modulo che ti fa scegliere quale microfono usa il Mac e disattivare i microfoni per tutte le app in una volta. Vedi lo stato del microfono nella barra dei menu e in Centro di Controllo.</li>
-  <li><b>Centro di Controllo</b>: i controlli di Smart Center rispondono più in fretta e funzionano meglio, e i loro simboli si animano quando li attivi o li disattivi.</li>
-  <li><b>Anteprima videocamera</b>: se è collegata più di una fotocamera, scegli quale mostrare direttamente nella finestra di anteprima.</li>
-  <li><b>Cattura testo</b>: ora mostra come selezionare e come annullare, e si apre sulla scrivania su cui stai lavorando.</li>
-  <li><b>Pulizia tastiera</b>: mentre la tastiera è bloccata, lo schermo si scurisce e un avviso mostra come sbloccarla. Puoi sbloccarla anche da Centro di Controllo.</li>
-  <li><b>Gestione barra dei menu</b>: su macOS 15 e versioni precedenti puoi nascondere anche Full immersion, AirDrop, Time Machine e altre icone di macOS.</li>
-  <li><b>Esci alla chiusura</b>: miglioramenti per macOS 15 e versioni precedenti.</li>
-  <li>Dopo un aggiornamento, Smart Center ti mostra le novità.</li>
-  <li>Dopo lo spostamento nella cartella Applicazioni, Smart Center propone di spostare l’immagine disco nel Cestino.</li>
-  <li>Altre correzioni e miglioramenti.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.3.0/Smart-Center-1.3.0.zip" length="4647553" type="application/octet-stream" sparkle:edSignature="qeJ5FPchjXoLz5kc84QbvFQ5vXbsFuTraI/l4CNX08eWwJNlSw29h69fu2nIkcoGpSim/MVqKnpcQKsmlxPoAA=="/>
-        </item>
-        <item>
-            <title>1.2.2</title>
-            <pubDate>Tue, 15 Dec 2026 20:08:45 +0100</pubDate>
-            <sparkle:version>14</sparkle:version>
-            <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description xml:lang="en"><![CDATA[<h2>Smart Center 1.2.2</h2>
-<ul>
-  <li>Search in the settings window: find a module by its name or by what it does.</li>
-  <li>A notification tells you when a module turns off because it can no longer use a permission.</li>
-  <li><b>System Stats</b>: a notification tells you when one of your Mac’s stats passes the limit you choose.</li>
-  <li><b>System Stats</b>: on supported Mac models, see how hot the chip is, right in the menu bar.</li>
-  <li><b>System Stats</b>: apps that stay in the menu bar are now listed in Running Apps too.</li>
-  <li><b>Scratchpad</b>: add titles, bulleted lists and checklists to your notes. Text you paste in Markdown appears formatted.</li>
-  <li><b>Fill Screen on Click</b>: windows can return to the size they had on each display when you move them in Mission Control. Turn this on in the settings.</li>
-  <li><b>Fill Screen on Click</b>: also works on a window you’ve just moved to another desktop.</li>
-  <li><b>Keep Awake</b>: a notification tells you when your Mac is no longer kept awake because the battery is low.</li>
-</ul>
-]]></description>
-            <description xml:lang="it"><![CDATA[<h2>Smart Center 1.2.2</h2>
-<ul>
-  <li>Cerca nella finestra delle impostazioni: trova un modulo dal nome o da quello che fa.</li>
-  <li>Una notifica ti avvisa quando un modulo si disattiva perché non può più usare un permesso.</li>
-  <li><b>Statistiche di sistema</b>: una notifica ti avvisa quando una delle statistiche del Mac supera il limite che scegli.</li>
-  <li><b>Statistiche di sistema</b>: sui Mac supportati, vedi quanto è caldo il chip direttamente nella barra dei menu.</li>
-  <li><b>Statistiche di sistema</b>: in App in esecuzione ora sono elencate anche le app che restano nella barra dei menu.</li>
-  <li><b>Taccuino</b>: aggiungi alle tue note titoli, elenchi puntati ed elenchi di controllo. Il testo in Markdown che incolli appare formattato.</li>
-  <li><b>Riempi schermo al clic</b>: le finestre possono tornare alle dimensioni che avevano su ogni schermo quando le sposti con Mission Control. Attiva l’opzione nelle impostazioni.</li>
-  <li><b>Riempi schermo al clic</b>: funziona anche su una finestra appena spostata su un’altra scrivania.</li>
-  <li><b>Mantieni attivo</b>: una notifica ti avvisa quando il Mac non viene più tenuto attivo perché la batteria è quasi scarica.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.2.2/Smart-Center-1.2.2.zip" length="3579417" type="application/octet-stream" sparkle:edSignature="VaUt4fb+bhdzyVOvLdv81zOE/dAFT927Rjca0ZIAM4BnggMDAumPvwIs74J3a2XWIkEcZpoYqOgwFIiufY+CDQ=="/>
+            <enclosure url="https://github.com/AlexanderBeef/smart-center-releases/releases/download/v1.4.0/Levetta-1.4.0.zip" length="5484994" type="application/octet-stream" sparkle:edSignature="hZB5Nw0xvl3ejsSc8TeHUzxWMxZukBaaFjxFnpJ9MAyAC8z0YsDuF/RUMzSB6jLW2i6UfbMlV0KdlHADyLXKDQ=="/>
         </item>
     </channel>
 </rss>
