@@ -388,8 +388,11 @@
   .rtrack::-webkit-scrollbar { display: none; }
   .rbelt { display: flex; gap: 16px; width: max-content; padding: 16px var(--pad) 24px; }
   .rbelt > .stile { flex: 0 0 248px; scroll-snap-align: start; }
-  /* In movimento: la fascia è un livello suo e lo script la sposta; niente scorrimento a mano */
-  .mrail.moving .rtrack { overflow: hidden; }
+  /* In movimento: la fascia è un livello suo e lo script la sposta, da sola o seguendo trackpad, mouse, dito e frecce */
+  .mrail.moving .rtrack { overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; -webkit-user-select: none; user-select: none; }
+  .mrail.moving.grabbing .rtrack { cursor: grabbing; }
+  .mrail.moving .stile img { pointer-events: none; }
+  .rtrack:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; border-radius: 22px; }
   .mrail.moving .rbelt { padding-left: 0; padding-right: 0; will-change: transform; }
   .stile { position: relative; background: var(--m-box); border-radius: 22px; padding: 22px 20px 24px; }
   .stile img { width: 78px; height: 78px; margin: -9px; display: block; }
@@ -638,7 +641,7 @@
   </div>
   <div class="mrail" data-rail data-dir="-1">
     <div class="rhead"><h3>Il Mac, come dovrebbe essere</h3></div>
-    <div class="rtrack" role="group" aria-label="Il Mac, come dovrebbe essere"><div class="rbelt">
+    <div class="rtrack" role="group" tabindex="0" aria-label="Il Mac, come dovrebbe essere"><div class="rbelt">
       <div class="stile"><img src="../assets/modules/radius-corner@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Angoli arrotondati</h4><p>Lo schermo prende gli stessi angoli morbidi delle finestre.</p></div>
       <div class="stile"><img src="../assets/modules/window-layout@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Affiancamento finestre</h4><p>Trascina una finestra verso un bordo o un angolo e si sistema da sola.</p></div>
       <div class="stile"><img src="../assets/modules/quit-on-close@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Esci alla chiusura</h4><p>Chiudi l’ultima finestra e l’app esce. Niente più app aperte per niente.</p></div>
@@ -656,7 +659,7 @@
   </div>
   <div class="mrail" data-rail data-dir="1">
     <div class="rhead"><h3>Strumenti sempre pronti</h3></div>
-    <div class="rtrack" role="group" aria-label="Strumenti sempre pronti"><div class="rbelt">
+    <div class="rtrack" role="group" tabindex="0" aria-label="Strumenti sempre pronti"><div class="rbelt">
       <div class="stile"><img src="../assets/modules/color-picker@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Selettore colore</h4><p>Un clic su qualsiasi pixel e il codice del colore è già copiato.</p></div>
       <div class="stile"><img src="../assets/modules/keyboard-cleaning@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Pulizia tastiera</h4><p>Blocca i tasti e pulisci la tastiera senza scrivere per sbaglio.</p></div>
       <div class="stile"><img src="../assets/modules/keep-awake@s.png" alt="" width="78" height="78" loading="lazy" decoding="async"><h4>Mantieni attivo</h4><p>Il Mac resta attivo quando vuoi, a orari stabiliti o mentre usi un’app.</p></div>
@@ -796,7 +799,8 @@
     var rails = Array.prototype.map.call(document.querySelectorAll('[data-rail]'), function (rail) {
       var track = rail.querySelector('.rtrack'), belt = rail.querySelector('.rbelt');
       var originals = Array.prototype.slice.call(belt.children);
-      var r = { rail: rail, track: track, belt: belt, dir: +rail.getAttribute('data-dir'), o: 0, v: SPEED, hold: false, seen: true, clones: [] };
+      var r = { rail: rail, track: track, belt: belt, dir: +rail.getAttribute('data-dir'), o: 0, v: SPEED, seen: true, clones: [],
+                hover: false, keys: false, drag: null, fling: 0, wait: 0, goal: null, until: 0 };
       function clone(before) {
         originals.forEach(function (el) {
           var c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
@@ -818,11 +822,64 @@
                 + parseFloat(getComputedStyle(rail.querySelector('.rhead')).paddingLeft);
         draw(r);
       };
-      function hold(on) { r.hold = on; }
-      track.addEventListener('mouseenter', function () { hold(true); });
-      track.addEventListener('mouseleave', function () { hold(false); });
-      track.addEventListener('touchstart', function () { hold(true); }, { passive: true });
-      track.addEventListener('touchend', function () { setTimeout(function () { hold(false); }, 1200); }, { passive: true });
+      // Puntatore sopra: la riga si ferma. Solo per il mouse: un tocco lascerebbe il «sopra» acceso.
+      track.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') r.hover = true; });
+      track.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !r.drag) leave(); });
+      function leave() { r.hover = r.keys = false; r.goal = null; r.until = 0; }   // un lancio in corso finisce da solo, poi la riga riparte
+
+      // Trackpad: il gesto orizzontale sposta la riga (l'inerzia arriva già dal sistema), quello verticale resta alla pagina.
+      var axis = '', wheelAt = 0;
+      track.addEventListener('wheel', function (e) {
+        if (motion.matches || e.ctrlKey) return;
+        var x = Math.abs(e.deltaX), y = Math.abs(e.deltaY);
+        if (e.timeStamp - wheelAt > 120 || !axis || x > 2 * y || y > 2 * x) axis = x > y ? 'x' : 'y';
+        wheelAt = e.timeStamp;
+        if (axis !== 'x') return;
+        e.preventDefault();
+        r.goal = null; r.fling = 0; r.v = 0;
+        r.o += e.deltaX * (e.deltaMode === 1 ? 16 : 1);
+        r.until = performance.now() + 300;
+      }, { passive: false });
+
+      // Trascinamento, con il mouse o con il dito
+      track.addEventListener('pointerdown', function (e) {
+        if (motion.matches || r.drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        r.drag = { id: e.pointerId, x: e.clientX, past: [[e.timeStamp, e.clientX]] };
+        r.goal = null; r.fling = 0; r.v = 0;
+        if (e.pointerType === 'mouse') { track.setPointerCapture(e.pointerId); rail.classList.add('grabbing'); }
+      });
+      track.addEventListener('pointermove', function (e) {
+        var d = r.drag; if (!d || e.pointerId !== d.id) return;
+        r.o -= e.clientX - d.x; d.x = e.clientX;
+        d.past.push([e.timeStamp, e.clientX]);
+        while (d.past.length > 2 && e.timeStamp - d.past[0][0] > 100) d.past.shift();
+      });
+      function drop(e) {
+        var d = r.drag; if (!d || e.pointerId !== d.id) return;
+        r.drag = null; rail.classList.remove('grabbing');
+        var p = d.past[0], dt = e.timeStamp - p[0], still = e.timeStamp - d.past[d.past.length - 1][0] > 80;
+        var b = track.getBoundingClientRect();
+        var inside = e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
+        if (e.pointerType === 'mouse' && !inside) leave();
+        if (e.type === 'pointerup' && !still && dt > 0) r.fling = Math.max(-3000, Math.min(3000, -(d.x - p[1]) / dt * 1000));
+        r.wait = e.pointerType === 'mouse' ? 0 : 1200;   // dopo un tocco lascia il tempo di leggere
+        r.until = performance.now() + r.wait;
+      }
+      track.addEventListener('pointerup', drop);
+      track.addEventListener('pointercancel', drop);
+      track.addEventListener('lostpointercapture', drop);
+
+      // Tastiera: le frecce portano la scheda accanto all'inizio della riga
+      track.addEventListener('focus', function () { if (track.matches(':focus-visible')) r.keys = true; });
+      track.addEventListener('blur', function () { r.keys = false; });
+      track.addEventListener('keydown', function (e) {
+        var way = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!way || motion.matches || e.metaKey || e.ctrlKey || e.altKey) return;
+        e.preventDefault();
+        var step = r.W / originals.length, at = (r.goal === null ? r.o : r.goal) / step;
+        r.goal = (way > 0 ? Math.floor(at + 0.01) + 1 : Math.ceil(at - 0.01) - 1) * step;
+        r.keys = true; r.fling = 0; r.v = 0;
+      });
       if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { r.seen = e[0].isIntersecting; }).observe(track);
       return r;
     });
@@ -835,8 +892,15 @@
       var dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now;
       if (!motion.matches) rails.forEach(function (r) {
         if (!r.seen || !r.W) return;
-        var target = r.hold ? 0 : SPEED;
-        r.v += (target - r.v) * Math.min(1, dt * 3);
+        if (r.goal !== null) {
+          r.o += (r.goal - r.o) * (1 - Math.exp(-dt * 9));
+          if (Math.abs(r.goal - r.o) < 0.3) { r.o = r.goal; r.goal = null; }
+        } else if (r.fling) {
+          r.o += r.fling * dt; r.fling *= Math.exp(-dt / 0.35); r.until = performance.now() + r.wait;
+          if (Math.abs(r.fling) < 8) r.fling = 0;
+        }
+        var held = r.hover || r.keys || r.drag || r.fling || r.goal !== null || performance.now() < r.until;
+        r.v += ((held ? 0 : SPEED) - r.v) * Math.min(1, dt * 3);
         r.o -= r.dir * r.v * dt;
         draw(r);
       });

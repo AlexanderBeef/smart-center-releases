@@ -314,8 +314,11 @@
   .rtrack::-webkit-scrollbar { display: none; }
   .rbelt { display: flex; gap: 16px; width: max-content; padding: 16px var(--pad) 24px; }
   .rbelt > .stile { flex: 0 0 248px; scroll-snap-align: start; }
-  /* In movimento: la fascia è un livello suo e lo script la sposta; niente scorrimento a mano */
-  .mrail.moving .rtrack { overflow: hidden; }
+  /* In movimento: la fascia è un livello suo e lo script la sposta, da sola o seguendo trackpad, mouse, dito e frecce */
+  .mrail.moving .rtrack { overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; -webkit-user-select: none; user-select: none; }
+  .mrail.moving.grabbing .rtrack { cursor: grabbing; }
+  .mrail.moving .stile img { pointer-events: none; }
+  .rtrack:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; border-radius: 22px; }
   .mrail.moving .rbelt { padding-left: 0; padding-right: 0; will-change: transform; }
   .stile { position: relative; background: var(--m-box); border-radius: 22px; padding: 22px 20px 24px; }
   .stile img { width: 78px; height: 78px; margin: -9px; display: block; }
