@@ -967,6 +967,19 @@
     var bar = document.querySelector('.pnav'), first = bar.classList.contains('late') && document.querySelector('.hero .button');
     function stuck() { bar.classList.toggle('stuck', first ? first.getBoundingClientRect().bottom < 40 : window.scrollY > 6); }
     window.addEventListener('scroll', stuck, { passive: true }); window.addEventListener('resize', stuck); stuck();
+    // Nella home il nome riporta in cima, scorrendo. Il passo è nostro: quello di Safari dura 0,2 s e sembra uno scatto
+    if (first) bar.querySelector('.dhome a').addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
+      var from = window.scrollY, time = Math.min(1100, 500 + from * 0.15), t0 = 0, stop = false, STOP = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return window.scrollTo(0, 0);
+      function halt() { stop = true; STOP.forEach(function (n) { window.removeEventListener(n, halt); }); }
+      STOP.forEach(function (n) { window.addEventListener(n, halt, { passive: true }); });
+      requestAnimationFrame(function step(now) {
+        if (stop) return; t0 = t0 || now; var k = Math.min(1, (now - t0) / time);
+        window.scrollTo(0, from * (1 - (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2)));
+        if (k < 1) requestAnimationFrame(step); else halt();
+      });
+    });
   })();
 </script>
 <script>
