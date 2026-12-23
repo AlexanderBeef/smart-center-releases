@@ -938,5 +938,15 @@
     window.addEventListener('pagehide', off);
   })();
 </script>
+<script>
+  // Link per gruppi: il gruppo vale solo per questa visita, in questa scheda, e cambia solo il nome del file da scaricare
+  (function () {
+    var G = {"academy": "Academy"}, m = /[?&]g=([a-z]+)/.exec(location.search), g = m && m[1];
+    try { if (g && G.hasOwnProperty(g)) sessionStorage.setItem('lv-g', g); else g = sessionStorage.getItem('lv-g'); } catch (_) {}
+    if (!g || !G.hasOwnProperty(g)) return;
+    function swap() { document.querySelectorAll('a[href$="/Levetta.dmg"]').forEach(function (a) { a.href = a.href.replace(/Levetta\.dmg$/, 'Levetta-' + G[g] + '.dmg'); }); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap); else swap();
+  })();
+</script>
 </body>
 </html>
